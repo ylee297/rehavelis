@@ -1,0 +1,39 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json
+
+# Environment and secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Claude Code local settings and skills (kept out of the repository by the owner's choice)
+.claude/settings.local.json
+.claude/skills/
+
+# Frontend (apps/web)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# Backend (apps/api)
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log

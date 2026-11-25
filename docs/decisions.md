@@ -1,0 +1,953 @@
+# Decision Log
+
+This document records the architectural and technical decisions made for this project.
+
+**Status values**
+
+- **Confirmed**: Decided. Changing it requires explicit approval from the project owner.
+- **Proposed**: Recommended, but not finalized.
+- **Working Assumption**: Assumed for ongoing design discussions. It is not a final decision.
+- **TBD**: Not yet decided.
+- **Deferred**: Will be discussed separately later. Do not start work on it.
+
+When a decision changes, update its entry here and update any affected documentation.
+
+This document also holds the **single consolidated backlog** of unresolved decisions ([Unresolved Decision Backlog](#unresolved-decision-backlog)). Other documents link to it instead of keeping their own lists.
+
+Where no reason or trade-off was given in the original discussion, the entry says so. It does not guess.
+
+---
+
+## Confirmed Decisions
+
+### D-01: Next.js instead of a client-only React application
+
+- **Status:** Confirmed
+- **Decision:** Use Next.js with TypeScript for the frontend.
+- **Reason:** SEO is an important requirement. Next.js can generate pages that search engines can index. A client-only React application cannot do this as well.
+- **Trade-offs:** None discussed beyond the rendering choice in D-02.
+
+### D-02: Static Export instead of runtime server-side rendering
+
+- **Status:** Confirmed
+- **Decision:** Deploy the frontend as a Next.js Static Export. Use SSG for public educational content and CSR for interactive features. There is no Next.js runtime server in production.
+- **Reason:** Most physiotherapy educational content does not need to change in real time. Static generation gives the SEO benefits of Next.js without operating a Next.js production server. It also lets the frontend deploy independently of the backend.
+- **Trade-offs:**
+  - Educational content must be regenerated and redeployed when it changes.
+  - Next.js features that need a running server cannot be used.
+
+### D-03: FastAPI as a separate backend
+
+- **Status:** Confirmed
+- **Decision:** Use FastAPI (Python) as a separate backend application. It owns business logic, REST APIs, assessment logic, conditional flows, safety screening, result generation, and database access.
+- **Reason:** It keeps business logic in one place and separate from the static frontend. It also matches the plan for the project owner to implement the backend and build Python and FastAPI expertise.
+- **Trade-offs:** None discussed. Next.js must not duplicate backend logic or provide runtime business API endpoints.
+
+### D-04: PostgreSQL as the database
+
+- **Status:** Confirmed
+- **Decision:** Use PostgreSQL as the primary database.
+- **Reason:** No specific reason was recorded in the original discussion.
+- **Trade-offs:** None discussed.
+
+### D-05: AWS as the cloud provider
+
+- **Status:** Confirmed
+- **Decision:** Host the platform on AWS.
+- **Reason:** The project owner already has experience with AWS.
+- **Trade-offs:** None discussed.
+
+### D-06: Amazon RDS for PostgreSQL
+
+- **Status:** Confirmed
+- **Decision:** Use Amazon RDS for PostgreSQL in production. Use AWS-managed PostgreSQL. Do not deploy or manage a PostgreSQL Docker container in production.
+- **Reason:** No specific reason was recorded. It follows from D-04 and D-05.
+- **Trade-offs:** None discussed.
+
+### D-07: Single Git monorepo with separate applications
+
+- **Status:** Confirmed
+- **Decision:** Keep the frontend and backend in one Git repository as separate applications with independent dependencies and deployment processes.
+- **Scope:** This decision is about how source code is stored. It is separate from how the backend is structured (see D-15).
+- **Reason:** No specific reason was recorded in the original discussion.
+- **Trade-offs:** None discussed.
+
+### D-08: npm for frontend dependencies
+
+- **Status:** Confirmed
+- **Decision:** Use npm as the frontend package manager.
+- **Reason:** No specific reason was recorded in the original discussion.
+- **Trade-offs:** None discussed.
+
+### D-09: uv for backend dependencies
+
+- **Status:** Confirmed
+- **Decision:** Use uv as the backend package manager.
+- **Reason:** No specific reason was recorded in the original discussion.
+- **Trade-offs:** None discussed.
+
+### D-10: No dedicated monorepo management tooling
+
+- **Status:** Confirmed
+- **Decision:** Do not use Nx, Turborepo, pnpm workspaces, or similar tools.
+- **Reason:** The frontend and backend are independent applications with their own package managers, so a monorepo framework is not needed. This is consistent with keeping the architecture simple.
+- **Trade-offs:** None discussed.
+
+### D-11: Shoulder-first MVP
+
+- **Status:** Confirmed
+- **Decision:** The MVP supports shoulder assessment only. Knee and hip/pelvis are planned for later.
+- **Reason:** No specific reason was recorded in the original discussion.
+- **Trade-offs:** The architecture and assessment engine must still allow new body regions to be added without redesigning the entire system.
+
+### D-12: No user authentication in the MVP
+
+- **Status:** Superseded by D-50 on 2026-11-25. Kept for history.
+- **Decision:** No registration, login, or persistent user profile in the MVP.
+- **Reason:** It supports the goal of collecting and storing as little personal health information as possible.
+- **Trade-offs:** Assessment history and personalization are not available until optional accounts are added later.
+
+### D-13: General injury-category results
+
+- **Status:** Confirmed
+- **Decision:** MVP results are given at a general injury-category level, for example "Possible rotator cuff-related shoulder pain". They do not include definitive diagnoses or unsupported numerical probabilities.
+- **Reason:** The platform must not claim to give definitive medical diagnoses or replace professional care.
+- **Trade-offs:** Detailed anatomical assessment is deferred to the future.
+
+### D-14: No payments in the MVP
+
+- **Status:** Confirmed
+- **Decision:** The platform is free at launch and has no payment or subscription functionality.
+- **Reason:** No specific reason was recorded. A freemium or subscription model may be considered in the future.
+- **Trade-offs:** None discussed.
+
+### D-15: Modular monolith backend
+
+- **Status:** Confirmed (previously proposed as P-18)
+- **Decision:** Organize the FastAPI backend into independent functional modules inside a single deployable backend application. Do not use microservices.
+- **Scope:** This decision is about how the backend application is structured and deployed. It is separate from the monorepo decision (D-07), which is about how source code is stored.
+- **Reason:**
+  - Lower development and operational complexity.
+  - Easier maintenance for a single developer.
+  - Clear separation of domain responsibilities.
+  - No unnecessary communication between distributed services.
+  - Room to add functionality in the future.
+- **Trade-offs:** None discussed. The detailed module structure will be decided in a later development phase.
+
+### D-16: Local development environment
+
+- **Status:** Superseded by D-58 on 2026-11-25. Kept for history. (Previously proposed as P-05, for local PostgreSQL.)
+- **Decision:**
+
+  | Component | Local setup | Docker |
+  |---|---|---|
+  | Frontend | Next.js, run natively with npm | No |
+  | Backend | FastAPI, run natively with uv | No |
+  | Database | PostgreSQL via Docker Compose | Yes |
+
+  The frontend and backend are not containerized in the standard local workflow.
+- **Reason:** It makes development and debugging simpler, while keeping the local database isolated and reproducible.
+- **Trade-offs:** None discussed.
+
+### D-17: Docker for the production backend
+
+- **Status:** Confirmed (previously proposed as P-06)
+- **Decision:** In production, package FastAPI as a Docker image containing the Python runtime, dependencies, and application code. Docker is not used for frontend hosting or for the production database.
+- **Reason:** It makes deployments more consistent and reproducible and makes rollback easier.
+- **Trade-offs:** None discussed.
+
+### D-18: Amazon EC2 for backend hosting
+
+- **Status:** Confirmed (previously proposed as P-07)
+- **Decision:** Run the Dockerized FastAPI backend on Amazon EC2 as a single deployable application.
+- **Reason:** No specific reason was recorded beyond D-05 and D-17.
+- **Trade-offs:** None discussed.
+
+### D-19: Amazon S3 + CloudFront for frontend hosting
+
+- **Status:** Confirmed (previously proposed as P-08 and P-09)
+- **Decision:** Deploy the static assets from Next.js Static Export to Amazon S3 and deliver them through Amazon CloudFront. There is no Next.js production server and no Docker for the frontend.
+- **Reason:** It hosts the static export without running a Next.js production server, as described in D-02.
+- **Trade-offs:** None discussed.
+
+### D-20: DB-driven assessment engine
+
+- **Status:** Confirmed
+- **Decision:** Use a DB-driven assessment engine instead of a hardcoded or hybrid design. FastAPI provides one generic, reusable engine. It loads assessment definitions and rules from PostgreSQL, validates answers, interprets rules, chooses the next question or movement test, evaluates safety screening rules (which take priority), evaluates results, and resolves the assessment version. PostgreSQL is the source of truth for assessment content. Body-region-specific clinical decision rules must not be hardcoded in Python.
+- **Reason:** To support new body regions and assessment flows by changing database content, without changing the core engine.
+- **Trade-offs:** This only works while the existing engine capabilities are sufficient. No other trade-offs were discussed. Rule representation (relational vs. JSONB), the interpreter implementation, and the schema are still TBD.
+
+### D-21: Assessment version management
+
+- **Status:** Confirmed
+- **Decision:** Version assessment content and clinical rules with a Draft → Published → Archived lifecycle.
+  - Published content is never changed directly. Changes create a new version.
+  - All content within a version stays consistent: questions, answer options, movement tests, branching rules, decision tree definitions, knowledge-based rules (see D-26), clinical rules, safety rules, and result definitions.
+  - An assessment uses the same version from start to finish. Publishing a new version must not silently change an assessment that is in progress.
+  - A version found to have a safety issue must be able to be stopped from further use.
+  - Under D-40 (formerly W-01), the frontend keeps the version in its state and sends it with assessment API requests. The backend validates and resolves it.
+- **Reason:** No separate reason was recorded beyond the principles above: keeping assessments consistent and being able to stop an unsafe version.
+- **Trade-offs:** None discussed. The detailed versioning schema and implementation are still TBD.
+
+### D-22: Monorepo directory layout
+
+- **Status:** Confirmed (resolves former T-07)
+- **Decision:** Put the frontend in `apps/web` (Next.js, npm) and the backend in `apps/api` (FastAPI, uv). `docs/`, `README.md`, and `CLAUDE.md` stay at the repository root. The modular monolith (D-15) applies only inside `apps/api`. D-59 adds `.devcontainer/` at the root.
+- **Reason:** No specific reason was recorded in the original discussion.
+- **Trade-offs:** None discussed. The internal folder structure of each application is confirmed in D-61.
+
+### D-23: Visual-first assessment with user-friendly pain location selection
+
+- **Status:** Confirmed
+- **Decision:** Build the assessment around visuals instead of a question-heavy questionnaire. The user selects a general body region on a whole-body muscular anatomy illustration, then selects the approximate pain area on a closer, still simplified illustration of that region (D-28). Users are never asked to identify individual muscles, tendons, or other structures, and the selectable areas are not divided more finely than needed.
+- **Reason:** Users should not need anatomical or medical knowledge to complete an assessment. Simplicity and accessibility come first.
+- **Trade-offs:** Mandatory safety screening must never be removed to simplify the experience. The detailed UI design, the individual screens, and how the illustrations and clickable areas are implemented are still TBD.
+
+### D-24: Movement test-oriented assessment with minimal additional questions
+
+- **Status:** Confirmed
+- **Decision:** Movement tests are the main way users interact with the assessment. Additional questions are asked only when they are clinically necessary. Safety screening runs before any movement test.
+- **Reason:** Keep unnecessary questions to a minimum and keep the experience simple and accessible.
+- **Trade-offs:** None discussed.
+
+### D-25: Separating pain location from underlying causes
+
+- **Status:** Confirmed
+- **Decision:** A selected pain location is the starting point of the assessment, not confirmation of an injured structure. The system distinguishes body regions, user-selected pain locations, anatomical structures, possible conditions or pain categories, and referred pain or other sources. Pain locations and conditions have a many-to-many relationship. Alternative sources of pain are considered when reviewed clinical knowledge supports them.
+- **Reason:** One pain location can be linked to several possible conditions, and one condition can cause symptoms in several locations. Treating the pain location as the injured structure would therefore be unreliable.
+- **Trade-offs:** None discussed.
+
+### D-26: Combined DB-driven assessment engine (decision tree + knowledge-based rule engine)
+
+- **Status:** Confirmed. This refines the internal approach of D-20, and D-20 itself is unchanged.
+- **Decision:** The DB-driven engine combines two approaches, both stored as structured data in PostgreSQL and run by FastAPI's generic execution engine:
+  - **Decision tree:** initial progression, mandatory safety screening, essential steps, controlled transitions between major stages, and ending the assessment early when safety concerns are found.
+  - **Knowledge-based rule engine:**
+    - Finding possible conditions from pain locations
+    - Considering referred and alternative pain sources
+    - Evaluating responses and movement test results
+    - Weighing supporting and weakening findings
+    - Choosing additional tests or questions
+    - Deciding whether enough information has been collected
+    - Returning an inconclusive result when it has not
+- **Execution principles:**
+  - Safety comes first.
+  - The same inputs on the same rule version give the same result.
+  - Judgment never rests only on pain location or on a single test.
+  - Results state their uncertainty and limitations.
+  - No definitive diagnoses and no unvalidated numerical probabilities.
+  - Body-region-specific clinical rules are not hardcoded in Python.
+- **Reason:** The decision tree gives the assessment a predictable, controlled base. The rule engine means not every possible assessment sequence has to be defined by hand.
+- **Trade-offs:** Dynamic progression must stay within clinically reviewed and validated rules. The following are still TBD:
+  - The rule interpreter
+  - The data structures for the decision tree and the rules
+  - The test selection algorithm
+  - Condition evaluation and prioritization
+  - The completion criteria
+- **Versioning:** This is compatible with D-21. Decision tree definitions and knowledge-based rules are part of the assessment version.
+
+### D-27: Four logical data domains in PostgreSQL
+
+- **Status:** Confirmed
+- **Decision:** Organize the data architecture into four logical domains inside the existing PostgreSQL database:
+  1. **Anatomy:** body regions, user-selectable pain locations, anatomical structures, and anatomical illustrations.
+  2. **Clinical Knowledge:** reusable clinical knowledge that supports the assessment. Its composition is confirmed in D-34.
+  3. **Assessment:** assessment definitions, decision trees, knowledge-based rules, safety rules, questions, and result definitions. The combined engine (D-26) is unchanged. Clarified by D-35: clinical interpretation rules are stored in Clinical Knowledge, and Assessment references them. "Knowledge-based rules" here now means progression rules only, which stay in Assessment. The owner confirmed this reading on 2026-11-24.
+  4. **Content Management:** assessment content, versions, media assets, clinical reviews, and publication status.
+- **Scope:** These are logical domains. They are not separate services, not separate databases, and not finalized schemas. No additional infrastructure.
+- **Reason:** No specific reason was recorded beyond organizing the data architecture.
+- **Trade-offs:** None discussed.
+
+### D-28: Simplified anatomical illustrations for user interaction
+
+- **Status:** Confirmed. This refines D-23.
+- **Decision:** Illustrations that users interact with are greatly simplified:
+  - They use recognizable muscular anatomy.
+  - They avoid excessive anatomical detail.
+  - Pain areas are simple and clearly distinguishable.
+  - Users are never asked to identify individual muscles, tendons, or other structures.
+  - User experience comes before anatomical granularity.
+  - Pain locations stay separate from possible underlying causes (D-25).
+- **Reason:** Users should be able to select their approximate pain location without medical or anatomical knowledge. Simpler illustrations are easier to use.
+- **Trade-offs:** None discussed. The illustration style, the interactive implementation, and how clickable areas are represented are TBD. SVG-based illustrations are proposed (P-24).
+
+### D-29: Reusable clinical entities with many-to-many relationships
+
+- **Status:** Confirmed
+- **Decision:** Movement tests and conditions are independent, reusable clinical concepts.
+  - Movement tests and conditions have a many-to-many relationship.
+  - Pain locations and possible conditions have a many-to-many relationship.
+  - Movement test definitions, instructions, and media are not duplicated for each condition.
+  - The clinical meaning of a movement test response depends on its context.
+- **Reason:** A movement test can be relevant to several conditions, and a condition can need several movement tests.
+- **Trade-offs:** None discussed. The relational schema, association entities, and foreign key constraints are TBD.
+
+### D-30: Clinical findings separated from movement tests
+
+- **Status:** Confirmed
+- **Decision:** A **movement test** is an assessment procedure. A **clinical finding** is an observation or response collected during an assessment. Possible examples:
+  - Pain during movement, or no pain
+  - Limited movement
+  - Pain in another location
+  - Unable to perform the movement
+  - An uncertain response
+
+  The engine must be able to interpret findings on their own. Clinical rules can use findings to support a possible condition, weaken it, or leave it inconclusive.
+- **Reason:** No separate reason was recorded beyond this distinction between procedures and observations.
+- **Trade-offs:** No unvalidated diagnostic probabilities and no arbitrary clinical scoring systems. The finding structure and how responses are represented are TBD.
+
+### D-31: Clinical knowledge kept separate from the assessment flow
+
+- **Status:** Confirmed
+- **Decision:** These two stay logically separate:
+  - **Clinical knowledge** is reusable information about possible conditions, relevant symptoms and findings, movement tests, pain patterns, clinical evidence, and clinical limitations and contraindications.
+  - **Assessment flow** is how that knowledge is applied during an assessment: progression, mandatory safety screening, question and movement test selection, conditional transitions, completion, and stopping for safety.
+
+  The combined engine uses stored clinical knowledge without tying it to a single assessment flow.
+- **Reason:** No separate reason was recorded beyond keeping knowledge reusable.
+- **Trade-offs:** None discussed.
+
+### D-32: Conceptual entity relationship model (direction only)
+
+- **Status:** Confirmed as an architectural direction
+- **Decision:** Keep the conceptual relationships between these entities: Body Regions, Pain Locations, Anatomical Structures, Conditions, Movement Tests, Clinical Findings, Clinical Rules, Evidence Sources, and Assessment Definitions. See [architecture.md § 8.2](architecture.md#82-shared-clinical-knowledge-base-confirmed).
+- **Scope:** This is **not** a finalized ERD or physical schema. Entity names are conceptual. Table names, columns, keys, constraints, indexes, and association tables are TBD.
+- **Reason:** No specific reason was recorded.
+- **Trade-offs:** None discussed.
+
+### D-33: Shared Clinical Knowledge Base
+
+- **Status:** Confirmed. This promotes the core of P-20. The knowledge composition is confirmed in D-34.
+- **Decision:** Use one Shared Clinical Knowledge Base instead of a separate clinical knowledge database for each body region. Individual assessments reference the shared knowledge they need. The architecture must support:
+  - Reusing clinical knowledge, movement tests, findings, and evidence across body regions
+  - Relationships across body regions, including referred pain and alternative pain sources
+  - Clinical interpretation that depends on context
+  - Assessment flows specific to each body region
+  - Growth beyond the shoulder MVP
+- **Version requirement:** Changes to shared clinical knowledge must not silently change how already-published assessments behave. All D-21 principles still apply. Version-specific references are proposed (P-25).
+- **Reason:** It allows reuse across regions, handles cross-region relationships such as referred pain, and avoids duplicating clinical data.
+- **Design concerns:** The detailed design must avoid:
+  - Unnecessary coupling between body-region assessments
+  - Unintended effects when shared knowledge changes
+  - Reusing context-dependent rules where they do not apply
+  - Inconsistent knowledge versions
+  - Excessive relationship complexity
+  - Over-engineering for future regions
+  - Unnecessary data duplication
+
+  The detailed implementation needs further design review (T-29).
+
+### D-34: Clinical Knowledge domain composition
+
+- **Status:** Confirmed (resolves former T-28).
+- **Boundary principle:** Content that is true no matter which assessment uses it belongs to **Clinical Knowledge**. Content about order, timing, stopping, or presentation belongs to **Assessment**.
+- **Decision:** The Clinical Knowledge domain contains these kinds of knowledge:
+
+  | Kind of knowledge | Domain | Notes |
+  |---|---|---|
+  | Conditions and pain categories | Clinical Knowledge | Granularity follows the result level (FR-AR-1). Detailed classification is T-24. |
+  | Movement tests (procedures) | Clinical Knowledge | Demonstration media belong to Content Management. Classification is T-25. |
+  | Clinical findings (observations) | Clinical Knowledge | Kept separate from movement tests (D-30). Structure is T-27. |
+  | Pain location ↔ condition relationships, pain patterns, referred pain patterns | Clinical Knowledge | Pain locations themselves belong to Anatomy. Representation is T-26. |
+  | Contraindications | Clinical Knowledge | The safety rules that apply them belong to Assessment (D-27). |
+  | Interpretation rules (finding ↔ condition) | Clinical Knowledge | Assessments only reference them (D-35). |
+  | Evidence sources | Clinical Knowledge (provisional) | The representation is T-21 (Deferred). Review status belongs to Content Management. |
+  | Anatomical structures | Anatomy | Already assigned by D-27. |
+  | Rehabilitation exercises | Clinical Knowledge | Added by D-39. Exercise videos belong to Content Management. |
+
+- **Classification:** Start with a minimal, flat classification for the MVP. Deeper hierarchies are decided after real clinical data is understood (DF-01, T-24, T-25).
+- **Not decided here:** Specific conditions and movement tests, detailed representations, and schemas remain TBD.
+- **Reason:** A middle scope keeps clinical knowledge reusable (D-33) without over-engineering for future regions.
+- **Trade-offs:** A broader Clinical Knowledge domain gives more reuse but more dependencies and version management complexity. A narrower one is simpler but leads to duplication across assessments.
+
+### D-35: Interpretation rules live in the Clinical Knowledge domain
+
+- **Status:** Confirmed (resolves former T-43).
+- **Decision:**
+  - Clinical interpretation rules (a finding supports, weakens, or leaves a condition inconclusive) are stored in the **Clinical Knowledge** domain. Each rule records the context in which it applies.
+  - The **Assessment** domain only **references** these rules. An assessment cannot modify a shared rule inside its own definition. If an assessment needs a different interpretation, a new rule with its own context is added to Clinical Knowledge and reviewed.
+  - Rules about progression stay in Assessment: decision trees, test and question selection, safety rules, completion, and result presentation (D-27, D-31).
+- **Versioning:** Published assessments must keep using the rule versions they were published with (FR-AE-16, D-21). How the references are pinned is TBD (T-11). The options discussed are:
+  - Pinning a whole knowledge base release
+  - Pinning each rule version individually
+  - A hybrid: the system collects the applicable rules automatically for a draft, reviewers confirm the list, and the list with rule versions is frozen at publication
+- **Reasons:**
+  - Each rule is defined, linked to evidence, and reviewed once, then reused (D-33).
+  - Recording the applicable context reduces the risk of reusing context-dependent rules where they do not apply (D-33).
+  - Updates to shared knowledge never silently change published assessments.
+  - As more body regions are added, a single rule change could affect many assessments. Pinning keeps that change reviewed instead of automatic.
+- **Trade-offs:**
+  - Knowledge updates reach published assessments only after a new assessment version is created, reviewed, and published. This adds manual work that grows with the number of regions. Safety problems can still be stopped immediately (FR-AE-9).
+  - Mitigations to consider in T-11: impact lookup ("which assessments use this rule version"), update notices, bulk draft creation, and possibly exempting changes with no clinical meaning (for example typo fixes) from re-pinning.
+  - In the shoulder-only MVP there is one assessment, so this cost is expected to be small.
+- **Alternatives considered:** Storing rules in each assessment (duplication, inconsistent interpretations, conflicts with D-33). Applying the latest shared rules automatically without pinning (unreviewed changes reach users, conflicts with FR-AE-16).
+
+### D-36: One pain location per assessment
+
+- **Status:** Confirmed (resolves former T-38). Date: 2026-11-24.
+- **Decision:** The user selects exactly one pain location per assessment. The assessment and its result, including any rehabilitation guidance, relate to that one location.
+- **Consequences:** The engine receives a single pain location. A user with pain in another location starts a separate assessment. Body side is not distinguished (D-38).
+- **Reason:** The platform shows one rehabilitation guidance at a time.
+- **History:** An earlier draft of this entry on the same day recorded multiple selection because of a misunderstanding. The owner corrected it before it was synced.
+
+### D-37: English by default, designed for multiple languages
+
+- **Status:** Confirmed (resolves former T-40). Date: 2026-11-24.
+- **Decision:**
+  - The default supported language is English.
+  - The architecture must allow more languages to be added later without a redesign. This applies to the frontend UI text and to the assessment and educational content stored in the database.
+- **Not decided here:** Which other languages are added and when, the frontend internationalization approach and library (a new dependency needs approval), and how translated content is represented and versioned (T-44).
+- **Reason:** The audience is global (see requirements § 2).
+
+### D-38: No left/right distinction; both sides highlight together
+
+- **Status:** Confirmed (resolves former T-37). Date: 2026-11-24.
+- **Decision:** The user does not choose between the left and right side. On the body map, hovering over a shoulder makes both shoulders active, and selecting it selects both together.
+- **Consequences:** The engine does not receive a body side. Assessment content and rehabilitation guidance are not side-specific.
+- **Reason:** No reason recorded.
+
+### D-39: Rehabilitation exercise recommendations based on the assessment result
+
+- **Status:** Confirmed (resolves former T-01). Date: 2026-11-24.
+- **Decision:**
+  - The MVP recommends rehabilitation exercises, shown as videos.
+  - Recommendations come from the **assessment result**, which combines the selected pain location with the findings from safety screening and movement tests. They are never based on the pain location alone (FR-PL-1, FR-AE-13).
+  - Recommendations stay at the general category level of the result (FR-AR-1, FR-AR-2). They are not personalized. Personalized rehabilitation guidance remains a Future item.
+  - No exercises are recommended when safety concerns are found or when the result is inconclusive. In those cases the result points the user to professional care.
+  - Rehabilitation exercises are reusable knowledge in the Clinical Knowledge domain (this extends D-34). Exercise videos are media in Content Management.
+- **Not decided here:** The actual exercises, their videos, and how videos are produced and hosted. These are clinical content and wait for DF-01 and professional review (T-34).
+- **Reason:** One assessment leads to one rehabilitation guidance (D-36). Basing it on the full result instead of the location alone follows the confirmed clinical safety requirements.
+
+### D-40: Stateless server with browser storage for in-progress assessments
+
+- **Status:** Confirmed (resolves former T-13; promotes W-01). Date: 2026-11-24.
+- **Definition of stateless:** The server does not remember a user's assessment between requests. The browser sends everything the server needs with each request. The server evaluates it, returns the next step or the result, and keeps nothing.
+- **Decision:**
+  - **Server:** User answers, assessment sessions, results, and history are not stored in PostgreSQL. The database holds only shared content, rules, and media information.
+  - **Browser:** The in-progress assessment (answers, progress, and the content version) is stored in the user's browser, so the user can continue after a refresh or after closing the tab.
+  - ~~User registration and authentication remain out of MVP scope (D-12).~~ Amended by D-50: optional login exists, and logged-in users can save completed results on the server. The engine itself stays stateless, and anonymous use is unchanged.
+  - Sensitive assessment data must not be persisted by accident through server logs or caching.
+- **Consequences:**
+  - Assessment data stays on the user's device. This keeps server-side privacy risk low, but anyone using the same browser could see it.
+  - The stored progress includes the content version (FR-AE-8). If that version was disabled for safety (FR-AE-9), resuming must not continue with it.
+  - There is no cross-device history and no server-side analytics of results.
+- **Not decided here (T-45):** The browser storage mechanism, how long data is kept, whether the result is also kept after completion, how users clear it, and what notice users are given.
+- **Reason:** The owner chose browser storage over pure in-memory state so users can resume an assessment, while keeping the server stateless.
+
+### D-41: Public educational content scope, storage, and disclaimers
+
+- **Status:** Confirmed (resolves former T-35). Date: 2026-11-24.
+- **Page types (MVP):**
+  - Homepage
+  - Body region information
+  - Condition information
+  - General education (for example posture, injury prevention, when to see a professional)
+  - Information pages (for example about, disclaimer, privacy)
+- **Not public:** There is no public exercise library. Rehabilitation exercise videos are shown only after an assessment is completed, as part of its result and rehabilitation guidance (D-39). They are not published as public, indexable pages. Without user accounts this is a navigation and indexing restriction, not access control.
+- **Scope:** Shoulder-related content only in the MVP. Other regions are added after the shoulder flow is validated.
+- **Linking:** The assessment result links to the rehabilitation information for that result. The rehabilitation information page is **not public**: it is part of the post-assessment flow and is not indexed. Information pages do not link into the assessment in the MVP. The entry point is the body map UI (click a region, then assess).
+- **Storage:** Educational content is stored in PostgreSQL (Content Management domain) and can reuse Clinical Knowledge such as condition names. The Next.js Static Export reads it at build time. Changes need a rebuild and redeploy. The build-time pipeline is TBD (T-46).
+- **Disclaimers and positioning:**
+  - Pages and results clearly state that the platform is not a medical diagnosis and that a professional opinion may be needed.
+  - Product positioning (owner): the platform makes the kind of self-assessment guidance people find on YouTube or blogs more accessible and faster, in a structured form. It is not a doctor's diagnosis.
+  - The existing rule still applies: clinical content is reviewed by qualified professionals before public release. Disclaimers do not replace that review.
+- **Reason:** Start small with the shoulder, check the flow, then expand. DB storage was chosen so educational content can share clinical knowledge and the content workflow.
+
+### D-42: Clinical finding structure
+
+- **Status:** Confirmed (resolves former T-27). Date: 2026-11-24.
+- **Decision:**
+  - **Response format:** Users answer by choosing from fixed options, for example no pain, pain, cannot move fully, cannot perform, or not sure. No numerical scales.
+  - **"Not sure" and "cannot perform"** are always offered. How the engine treats them is part of T-20.
+  - **Observation plus test context:** Observation types (for example "pain") are a shared vocabulary. A finding is the combination of the test it came from and the observation. Interpretation rules refer to that combination (D-35).
+  - **Additional attributes:** A finding can carry additional attributes, for example where it hurts or in which part of the movement. Which attributes are asked for each test is decided with the clinical content and still follows FR-UX-2 (ask only what is clinically necessary).
+  - **Safety screening** responses are recorded with the same finding structure. Safety rules in Assessment evaluate them.
+- **Reason:** Fixed options keep rules simple and avoid scoring. Additional attributes were chosen because they will be needed later and help a more accurate assessment.
+
+### D-43: Movement test classification and required information
+
+- **Status:** Confirmed (resolves the structure part of T-25). Date: 2026-11-24.
+- **Decision:**
+  - Tests are classified with flat tags, not a tree. In the MVP the only tag dimension is **body region**.
+  - Every test must have: user instructions, a demonstration video (Content Management), its possible findings (D-42), and contraindications.
+  - **Tests that are hard to do alone:** instead of recording a suitability value for every test, only tests that are hard to perform without help are marked. For a marked test, the user is not asked to perform it. The platform shows a message recommending that a professional perform this test. Which tests are marked is a professional review judgment (FR-AE-5).
+  - Optional: required equipment or starting position.
+  - Instructions are side-neutral, for example "use the arm that hurts" (D-38).
+- **Still open:** Which tests are in the MVP (T-25, after DF-01).
+- **Reason:** Clinician-administered tests may not work the same way in unsupervised self-assessment. The owner preferred marking only the hard tests and pointing users to a professional, over a suitability value on every test.
+
+### D-44: Pain pattern and referred pain representation
+
+- **Status:** Confirmed (resolves former T-26). Date: 2026-11-24.
+- **Decision:**
+  - **Pain location to condition:** a plain link only, with no strength or likelihood labels. Judgment comes from findings and rules, not from the link (FR-AE-13).
+  - **Pain patterns** cover location only. Pain characteristics are not part of the pain pattern. (Attributes of test findings are covered by D-42.)
+  - **Alternative sources:** a separate relationship records that pain at a location may come from another region or cause (FR-PL-4).
+  - When an alternative source is possible, the assessment can recommend further tests that check whether that source is likely.
+- **MVP flow for alternative sources:** The assessment of the selected region runs to the end, including its result and rehabilitation exercises (which still follow D-39). After that, the platform recommends looking into the related region or cause. It does not start a full assessment of another region in the MVP (D-11, FR-BM-4).
+- **Post-launch review (T-47):** The owner wants to revisit this flow after launch.
+- **Reason:** Plain links avoid unvalidated likelihoods. Checking alternative sources follows FR-PL-4.
+
+### D-45: Condition classification
+
+- **Status:** Confirmed (resolves the structure part of T-24). Date: 2026-11-24.
+- **Decision:**
+  - **Granularity:** general injury categories, matching FR-AR-1.
+  - **Hierarchy:** flat in the MVP. A parent group can be added later if needed.
+  - **Special outcomes** (inconclusive, referral for safety reasons, possible pain from elsewhere) are result types in the Assessment domain, not conditions.
+  - Every condition has: a plain-language display name (translatable, D-37), an internal clinical name, a description linked to the public condition page (D-41), related pain locations (D-44), related rehabilitation exercises (D-39), contraindications, and evidence sources (representation T-21, Deferred).
+- **Future direction (owner):** After the platform is validated and physicians are involved, results may become more specific than general categories. This would require revisiting FR-AR-2 and is not part of the MVP.
+- **Still open:** Which conditions are in the MVP (T-24, after DF-01).
+- **Reason:** Category-level results follow the confirmed result requirements.
+
+### D-46: Shared Clinical Knowledge Base architecture (conceptual)
+
+- **Status:** Confirmed (resolves former T-29). Date: 2026-11-24. Conceptual only; no tables or schema.
+- **Decision:**
+  1. **One shared space with region tags:** All clinical knowledge lives in one shared space. Body regions are tags (an item can have several), not partitions.
+  2. **Applicable context uses fixed fields:** The context of an interpretation rule (D-35) is expressed with a fixed set of fields, not free-form condition expressions. In the MVP the fields are body region and, when needed, pain location. More fields can be added later.
+  3. **Each knowledge item is versioned and reviewed on its own:** Every knowledge item has its own version and its own Draft → Published → Archived status. This makes rule version pinning possible (D-35). The detailed mechanism is T-11.
+  4. **Clinically meaningful relationships are knowledge items:** Pain location to condition links, alternative source links, and interpretation rules each have their own evidence, review, and version. Simple links (for example a test to its video) are plain links.
+  5. **Shared, not copied:** Tests and conditions are shared as they are. Differences in meaning between regions are expressed through the context of interpretation rules. If a test procedure is different, it is a different test.
+- **MVP principle:** The shared structure is in place, but only shoulder content is filled in. The only cross-region feature is the alternative source link (D-44).
+- **Reason:** It addresses the design concerns in D-33: no per-region duplication, explicit context to prevent wrong reuse, per-item versions to prevent silent changes, and limited cross-region features to avoid over-engineering.
+
+### D-47: Conceptual relationships between knowledge items
+
+- **Status:** Confirmed (resolves former T-30). Date: 2026-11-25. Conceptual only; keys and association tables are part of T-03.
+- **Decision:**
+  - **Body region to pain location:** one-to-many. Each pain location belongs to exactly one region. Boundary cases are handled by alternative source links (D-44).
+  - **Anatomical structures:** not used for engine judgment in the MVP. A condition may reference structures for its description only.
+  - **Interpretation rule:** one rule uses exactly one finding (test plus observation, D-42) and affects exactly one condition. Combining several rules is the job of candidate evaluation (T-19).
+  - **Many-to-many:** rehabilitation exercise to condition; contraindication to test and to exercise; evidence source to knowledge item.
+  - Already confirmed and unchanged: pain location to condition and test to condition are many-to-many (D-29).
+- **Possible extension:** Clinically, a combination of findings can matter more than one finding. If needed later, rules may be extended to combine findings. This would affect T-10 and review effort.
+- **Reason:** Simple, reviewable relationships for the MVP. Proposed by Claude Code and accepted by the owner as recommended.
+
+### D-48: How assessments reference clinical knowledge
+
+- **Status:** Confirmed (resolves former T-31). Date: 2026-11-25.
+- **Decision:**
+  - **One assessment per body region** in the MVP (one shoulder assessment).
+  - An assessment **directly references** interpretation rules and the movement tests it may present. Conditions and rehabilitation exercises are reached through the existing links.
+  - Every knowledge item an assessment uses, directly or through links, is pinned to a version (FR-AE-16). How pinning works is T-11.
+  - **Result text:** condition results reuse the condition's own display name and description (D-45). Only special outcome texts (inconclusive, safety referral, possible pain from elsewhere) are defined in Assessment.
+- **Reason:** Short assessment definitions without duplicated content. Proposed by Claude Code and accepted by the owner as recommended.
+
+### D-49: Knowledge version pinning, safety disabling, and publication rules
+
+- **Status:** Confirmed (resolves former T-11). Date: 2026-11-25.
+- **Decision:**
+  - **Pinning (hybrid):** When an assessment draft is prepared, the system collects the applicable knowledge items automatically. Reviewers confirm the list. At publication, the list of items and their exact versions is frozen in the assessment version (D-35, D-46).
+  - **Version numbers:** Knowledge items use semantic versioning: MAJOR.MINOR.PATCH.
+    - **MAJOR:** the clinical meaning changes (for example a rule's direction or context, a test procedure, or a contraindication). Adopting it needs a new assessment version and review.
+    - **MINOR:** content is added without changing meaning (for example a new evidence source or a fuller description). Adopted through a new assessment version.
+    - **PATCH:** no change in meaning (for example a typo or wording polish). Published assessments follow PATCH updates automatically, under two conditions: a PATCH may change only user-facing text that the engine does not use for judgment, and a reviewer must confirm that the meaning is unchanged. Anything used by engine logic (rules, findings, context) can never change in a PATCH.
+  - **Impact lookup:** A lookup shows which assessment versions use a given knowledge item version. It is available only in an admin interface. No automatic notifications or bulk tools in the MVP.
+  - **Safety disabling:** "Disabled for safety" is a separate state from Archived. Archived means replaced; published assessments keep using their pinned version. Disabled means unsafe; every assessment version that uses the disabled item version is blocked immediately, including in-progress assessments resumed from browser storage (FR-AE-9, D-40).
+  - **Publication rule:** An assessment version can be published only when every knowledge item version it uses is Published.
+  - **Educational content (D-41)** uses the same Draft → Published → Archived flow. Builds use Published content only.
+- **Reason:** The hybrid keeps authoring simple while published assessments stay explicit and stable. A separate disabled state keeps safety stops immediate without blocking normal replacement. Semantic versioning was the owner's idea; automatic PATCH updates reduce re-publishing for typo fixes without changing engine behavior (FR-AE-16).
+
+### D-50: Optional user login with saved assessment history
+
+- **Status:** Confirmed. Date: 2026-11-25. Supersedes D-12 and amends D-40.
+- **Decision:**
+  - The MVP has **optional** user login. Every core feature (assessment, result, rehabilitation information) works without logging in.
+  - **Logged-in users** can save completed assessment results on the server and view their past results later.
+  - **Anonymous users** work exactly as in D-40: nothing is stored on the server, and the in-progress assessment lives in the browser.
+  - The assessment engine stays stateless for every request. Saving a completed result is a separate step from running the assessment.
+  - Screens and features may later be shown or hidden by login state with feature flags. Feature flags hide or show UI only; anything restricted must also be enforced by the backend.
+- **Not decided here:**
+  - T-49: Authentication method (own implementation or an external service; a new dependency or service needs approval) and what account data is collected.
+  - T-50: Feature flag approach.
+  - T-51: What exactly is saved (results only, or answers too), retention, deletion by the user, consent, and how the content version of a saved result is shown.
+- **Consequences:**
+  - The server stores health-related data for logged-in users. Health data is treated as sensitive in many jurisdictions, so the privacy, legal, and security work (T-02, T-14) becomes more important and must be finished before public release.
+  - "Optional user accounts" and "previous assessment history" move from Future into the MVP. Personal profiles and personalized rehabilitation guidance stay Future.
+- **Reason:** The owner chose this so that login has a clear benefit (seeing past results), over adding login with no features (option B) or deferring it (option A).
+
+### D-51: Amazon Cognito for user authentication
+
+- **Status:** Confirmed (resolves the method part of T-49). Date: 2026-11-25.
+- **Decision:** User login (D-50) uses Amazon Cognito.
+- **Notes:**
+  - Cognito is an AWS service, consistent with D-05.
+  - The frontend signs in on the client side, which works with the Static Export (no Next.js server).
+  - FastAPI verifies the Cognito-issued token on every request that needs a logged-in user (for example saving or viewing history).
+- **Account data:** email only (D-53).
+- **Still open (T-49):** The frontend sign-in library and the backend token verification library (new dependencies need approval), and the Cognito region (relevant to T-02).
+- **Reason:** The owner's choice.
+
+### D-52: Saved assessment history for logged-in users
+
+- **Status:** Confirmed (resolves most of T-51). Date: 2026-11-25.
+- **Decision:**
+  - **What is saved:** completed results only. Answers and in-progress data are never saved on the server.
+  - A saved result stores structured references, not copied text: the result (condition or special outcome type), the assessment version, and the completion date. Because published content is immutable, the saved result can be shown again from that exact version.
+  - **Retention:** saved results are deleted automatically one year after they were saved.
+  - **User deletion:** users can delete any saved result at any time. Deleting the account deletes all of the user's saved results.
+  - **Result ID:** each saved result gets a random, non-guessable ID (for example a UUID), not a user ID plus a counter. An ID built from the user ID and a counter would reveal the user ID and the number of assessments and would be easy to guess. Access is always checked against the logged-in user in the backend.
+  - **Content version display:** assessment versions use MAJOR.MINOR.PATCH like knowledge items (D-49). A saved result shows the assessment name, version, and date, for example "Shoulder assessment v1.2.0, 2027-03-14". If that version was later disabled for safety, the saved result shows a notice.
+- **Consent:** see D-53.
+- **Reason:** Results only and a fixed retention keep the stored health data small. The owner proposed "userId_incrementnumber" for the version display and allowed Claude Code's recommendation instead; the recommendation separates the record ID from the content version for the reasons above.
+
+### D-53: Login details: feature flags, account data, and consent
+
+- **Status:** Confirmed (resolves former T-50 and T-51, and the account data part of T-49). Date: 2026-11-25. Proposed by Claude Code and accepted by the owner as recommended.
+- **Feature flags (T-50):** The backend keeps the list of flags (in the database or configuration) and serves it through an API. The frontend loads the flags at startup and shows or hides screens by login state. Any restricted feature is checked again by the backend with the same flag. No external flag service or new dependency in the MVP; a managed service can be considered later if the number of flags grows.
+- **Account data (T-49):** Email only.
+- **Consent (T-51):** Before a user saves a result for the first time, the platform asks for explicit consent, explaining that results are kept for one year and can be deleted at any time. A user who declines can still use every other feature; results are just not saved.
+- **Reason:** Smallest amount of personal data, no new services, and flags that can change without a redeploy.
+
+### D-54: Candidate condition evaluation
+
+- **Status:** Confirmed (resolves former T-19). Date: 2026-11-25. Proposed by Claude Code and accepted by the owner.
+- **Decision:**
+  - **Qualitative states, no scores:** Each candidate condition has a state from a fixed set: candidate (no decisive evidence yet), supported, weakened, or undetermined. No points, weights, or probabilities are calculated.
+  - **Criteria as data:** The criteria for moving a condition between states are defined per condition in Clinical Knowledge, versioned and reviewed by professionals (D-20, D-35, D-46). The actual criteria are clinical content and wait for DF-01.
+  - **Engine safeguard:** The engine never marks a condition as supported unless findings from at least two different movement tests support it, whatever the criteria data says (FR-AE-13).
+  - **Conflicting evidence:** When a condition has both supporting and weakening findings, the condition's criteria decide. If the criteria do not cover the case, the condition is not moved to supported (conservative default).
+  - **Several supported conditions:** The engine first tries further tests that can tell them apart (T-18). If more than one is still supported when the assessment ends, all are shown as possibilities, no rehabilitation exercises are shown, and the user is guided to professional care (D-36, D-39, FR-AR-6). When to stop trying is part of T-20.
+  - **Display:** Users see only the qualitative state (for example "possible"). Counts of findings and internal evaluation details are never shown.
+- **Reason:** Meets the confirmed rules against arbitrary scoring and unvalidated probabilities, keeps clinical criteria in reviewed data, and states uncertainty honestly.
+
+### D-55: Next test selection
+
+- **Status:** Confirmed (resolves former T-18). Date: 2026-11-25. Proposed by Claude Code and accepted by the owner as recommended.
+- **Decision:**
+  - **Ordered list plus skipping:** Each assessment has a reviewed, data-defined order of tests (and questions). The engine follows that order and skips items that cannot change anything (D-26 combined approach).
+  - **Skipping rule:** A test is skipped when no interpretation rule links it to any remaining candidate condition. The engine decides this from rule data only.
+  - **Telling candidates apart:** When several conditions are supported (D-54), tests with rules for two or more of the supported conditions are presented first.
+  - **Contraindications:** Before any test is presented, the engine checks its contraindications against the responses so far, including safety screening. A test whose contraindication applies is never presented (FR-AE-3).
+  - **Tests that are hard to do alone (D-43):** The user is not asked to perform the test. The platform recommends a professional, records the test as "not performed (professional recommended)", and repeats this note on the result screen. It produces no finding.
+  - **Questions:** Questions produce findings (D-42) and are selected the same way. The order puts tests first; questions are included only when clinically necessary (FR-UX-2, FR-UX-3).
+  - **Maximum number of tests:** Each assessment has a maximum number of tests as data. Reaching it hands over to the completion decision (T-20). This is a product setting for the user experience, not a clinical score. The value is set with the content.
+- **Reason:** Reviewable, explainable progression that avoids unnecessary tests and keeps safety checks on every step.
+
+### D-56: Assessment completion and result mapping
+
+- **Status:** Confirmed (resolves former T-20). Date: 2026-11-25. Proposed by Claude Code and accepted by the owner as recommended.
+- **When to stop:** The assessment continues until nothing more can change. It stops when any of these is true: a safety concern is found; every remaining test would be skipped (D-55); the maximum number of tests is reached (D-55); or the user stops.
+- **Result mapping at the end:**
+
+  | Candidate states at the end | Result | Rehabilitation exercises |
+  |---|---|---|
+  | Exactly one supported | That condition category | Shown (D-39) |
+  | Two or more supported | All shown as possibilities, with professional guidance | Not shown (D-54) |
+  | None supported, and an alternative source link applies | Possible pain from elsewhere, with the related region recommended | Not shown |
+  | None supported | Inconclusive | Not shown |
+  | Stopped for a safety concern | Professional care guidance | Not shown |
+  | Stopped by the user | No result | Not shown |
+
+  If one condition is supported and an alternative source link also applies, the condition result and its rehabilitation come first, then the related region is recommended (D-44).
+- **Uncertain responses:** "Not sure", "cannot perform", and "not performed (professional recommended)" neither support nor weaken a condition unless a rule says so. There is no numeric threshold for these responses. The result lists the tests that could not be confirmed as a limitation (FR-AR-6).
+- **Inconclusive screen:** a plain-language reason (for example "your answers were not enough to narrow down the cause"), the list of tests that could not be confirmed, a recommendation to see a professional, and an option to start again. No rehabilitation exercises (D-39).
+- **Interrupted or stopped assessments:**
+  - Closing the tab or refreshing: the user can continue from browser storage (D-40). If the stored content version was disabled for safety, it does not continue (D-49).
+  - Choosing to stop the assessment: it ends with no result. Because it is not a completed result, nothing is saved, even for logged-in users (D-52).
+- **Reason:** Results are more reliable when remaining tests cannot change them, and the maximum test count keeps the assessment short.
+
+### D-57: Engine data representation and rule interpreter
+
+- **Status:** Confirmed (resolves former T-16, T-17, T-05, and T-10). Date: 2026-11-25. Conceptual; tables and columns are part of T-03. Proposed by Claude Code and accepted by the owner as recommended.
+- **Decision tree (T-16):** The decision tree covers only the high-level stage flow (for example start, safety screening, test loop, result) and the conditions for moving between stages (for example "safety concern found → stop"). The order inside the test loop is handled by D-55. Stage types are a small fixed set known to the engine; how stages connect is defined by assessment data, so new regions need data, not code (FR-AE-6).
+- **Rules (T-17):** All rules are structured records, not free-form expressions or code.
+  - Interpretation rule: finding, condition, direction (supports, weakens, inconclusive), and context fields (D-35, D-46, D-47).
+  - Condition criteria (D-54) and safety rules: each chooses one of a small set of rule types known to the engine and fills in its values (for example "at least N supporting findings from different tests and no weakening finding").
+  - New rule types are added to the engine when needed. This is an engine capability, not clinical content.
+- **Representation (T-05):** Relational by default for anything that needs integrity or querying: knowledge items, versions, links, and assessment references (D-47, D-48, D-49). JSONB only for small, variable payloads, such as finding attributes (D-42) and rule-type values. FastAPI validates JSONB content.
+- **Interpreter (T-10):** A small interpreter written in Python. No rule engine library and no new dependency.
+  - The engine core is a pure function: input = the pinned assessment version data plus the findings so far; output = candidate states, the next step, or the result.
+  - The core does no database reads or writes. This keeps it deterministic (FR-AE-12), stateless (D-40), and easy to test.
+  - Published content is immutable, so the server may cache it. User responses are never cached.
+- **Reason:** Small, reviewable structures; no clinical logic in code (D-20); integrity where it matters; flexibility where it is cheap; no new dependencies.
+
+### D-58: VS Code Dev Containers with Docker Compose for local development
+
+- **Status:** Confirmed. Date: 2026-11-25. Supersedes D-16.
+- **Decision:** The primary local development environment is **VS Code Dev Containers** backed by **Docker Compose**. Development of the frontend and the backend, and the local PostgreSQL database, run in containers.
+  - npm (frontend) and uv (backend) remain the package managers, used inside the containers (D-08, D-09).
+  - Production is unchanged: frontend on S3 + CloudFront without Docker (D-19), backend as a Docker container on EC2 (D-17), database on RDS without a container (D-06).
+- **Not decided here (T-52):** The container layout (one workspace container with Node.js and Python, or separate containers per application), how Dev Container and Compose files are placed in the repository (related to T-08 and the root layout in D-22), whether running natively without containers stays allowed as a secondary option, and how the development backend image relates to the production backend image.
+- **Reason:** No reason recorded.
+- **Trade-offs (discussed before the decision):** Local and production environments become closer and setup is reproducible. Hot reload needs volume mounts, file syncing on macOS can be slower, and debugger setup takes extra configuration.
+
+### D-59: Dev Container details
+
+- **Status:** Confirmed (resolves former T-52). Date: 2026-11-25. Proposed by Claude Code and accepted by the owner as recommended.
+- **Decision:**
+  - **Layout:** one workspace container with both Node.js and Python tooling, plus a PostgreSQL container, started by Docker Compose. The whole monorepo opens in one VS Code window.
+  - **Location:** the Dev Container configuration and its Compose file live in `.devcontainer/` at the repository root. This adds one folder to the root layout in D-22.
+  - **Supported workflow:** the Dev Container is the only officially supported local workflow. Running natively without containers is not documented or maintained.
+  - **Images:** the development and production backend images are separate. The development image includes development tools and hot reload; the production image stays small. Both use the same Python version and the same uv dependency files to keep differences minimal.
+- **Reason:** One window for the whole monorepo is the simplest VS Code setup, and one supported workflow means one set of docs and configuration to maintain.
+
+### D-60: Remaining proposed technologies
+
+- **Status:** Confirmed (resolves former T-41). Date: 2026-11-25. The owner accepted Claude Code's recommendation.
+- **Confirmed for use from the start of coding:**
+  - P-01 Tailwind CSS (frontend styling)
+  - P-02 SQLAlchemy (ORM), P-03 Alembic (migrations), P-04 Psycopg (PostgreSQL driver)
+  - P-16 OpenAPI (API contract; FastAPI generates it)
+  - P-17 TypeScript types generated from OpenAPI. The specific generator tool is a new dependency and is approved when it is introduced.
+- **Confirmed as direction; installed and configured at deployment time:**
+  - P-10 Amazon S3 (media storage), P-11 Nginx (reverse proxy), P-12 Amazon Route 53 (DNS), P-13 GitHub Actions (CI/CD), P-14 Amazon CloudWatch (monitoring), P-15 AWS Secrets Manager (secrets)
+- **Still proposed:** P-19 Terraform (T-42) and P-24 SVG illustrations (T-22).
+- **Other tools:** Linters, formatters, test tools, and the Cognito libraries (T-49) are approved one by one when they are needed.
+- **Reason:** The first group is needed to start coding and to draft the schema. The second group is needed only for deployment, and all fit the AWS setup (D-05).
+
+### D-61: Internal folder structure of `apps/web` and `apps/api`
+
+- **Status:** Confirmed (resolves former T-08). Date: 2026-11-25. Proposed by Claude Code and accepted by the owner as recommended.
+- **Frontend (`apps/web`):**
+  - Next.js **App Router**, compatible with Static Export (no server features).
+  - Code under `src/`, organized **by feature** (`features/body-map`, `features/assessment`, `features/results`, `features/rehab`, `features/account`) with a `shared/` folder for common UI, generated API types, and utilities.
+  - Routes under `src/app/[locale]/` from the start, with English only for now (D-37). Locale in the URL avoids changing URLs when languages are added. This does not decide the i18n library (T-44).
+  - Two route groups: `(public)` for SSG pages that are indexed (home, shoulder information, condition information, general education, information pages) and `(app)` for CSR pages that are not indexed (assessment, result, non-public rehabilitation information, history, account).
+  - Admin pages are not included; the owner will design them (T-48).
+- **Backend (`apps/api`), modular monolith:**
+  - Modules under `app/`: `core` (settings, database connection, shared security), `anatomy`, `clinical_knowledge`, `assessment` (including the pure engine core, D-57), `content` (versions, publication, safety disabling, media, educational content), and `accounts` (Cognito token checks, saved history, feature flags).
+  - Each module uses the same parts: API routes, Pydantic schemas, SQLAlchemy models, and service logic.
+  - **Module boundary:** a module never uses another module's database models directly. It calls that module's service functions.
+  - Tests in `apps/api/tests/`. Migrations in `apps/api/alembic/` with one migration history.
+  - Production Dockerfile at `apps/api/Dockerfile`. The development container definition lives in `.devcontainer/` (D-59).
+- **Reason:** Feature folders keep related code together; the `[locale]` segment protects SEO when languages are added; backend modules follow the confirmed logical domains (D-27).
+
+### D-62: Runtime versions
+
+- **Status:** Confirmed. Date: 2026-11-25.
+- **Decision:** Use the current stable versions: **Node.js 26** (Active LTS since 2026-10-28) and **Python 3.15** (stable since 2026-10-09). The exact patch versions are pinned when the Dev Container is set up (D-59).
+- **Note:** Python 3.15 is recent. If a confirmed library (D-60) does not support it yet, report it to the owner before falling back to Python 3.14.
+- **Reason:** The owner asked for the current stable versions.
+
+### D-63: Interactive body map implementation (SVG)
+
+- **Status:** Confirmed (resolves former T-22; confirms P-24). Date: 2026-11-25. Proposed by Claude Code and accepted by the owner.
+- **Decision:**
+  - **Inline SVG as React components.** Each selectable area is a DOM element, so click, hover, keyboard, and screen readers work natively, and the map scales cleanly. Not an image map, canvas, or 3D.
+  - **Artwork separated from hit areas.** The SVG has a decorative artwork layer (not clickable) and a separate layer of simple, large, transparent hit areas. This keeps areas easy to tap (FR-BM-5) and no finer than needed (FR-BM-6), and lets the artwork change (T-36) without changing the hit areas.
+  - **Both shoulders together (D-38):** left and right shapes share one key, so hovering or selecting one highlights both.
+  - **Accessibility:** areas are reachable with Tab and selectable with Enter or Space, and each has a readable name. On touch screens, the first tap highlights an area and a second tap or a confirm button selects it. The conformance level is T-39.
+  - **Keys match the backend:** each hit area's key equals the pain location key in the Anatomy domain. The frontend only sends the selected key; the backend decides what it means.
+  - **Location of the SVG (MVP):** the SVG lives in `apps/web`. Moving it to Content Management media (served at build time) is considered when more regions are added.
+  - **Placeholder first:** until illustrations are acquired (T-34, Deferred) and the style is chosen (T-36), the map uses simple placeholder shapes.
+- **Reason:** Native interactivity and accessibility, clean scaling, and the simplest start for a shoulder-only MVP.
+
+### D-64: Front and back views shown together; one body type
+
+- **Status:** Confirmed. Date: 2026-11-25.
+- **Decision:**
+  - The whole-body map shows the **front and back views side by side from the start**. There is no front/back toggle.
+  - There is **one body type**. No male/female toggle.
+  - At the region step, a region's areas are highlighted together across both views (for example, hovering over a shoulder in the front view also highlights the shoulders in the back view), consistent with D-38.
+- **Reference:** The owner shared a reference image (for reference only, see D-65) showing a simplified muscular figure in front and back views side by side, with flat gray muscle regions outlined in white on a dark background. MuscleWiki was named as a general interaction reference. Only interaction patterns are taken as reference; no third-party artwork is copied (T-34, T-36).
+- **Reason:** Back-of-shoulder pain must be selectable without an extra step. One body type keeps illustration work small.
+
+### D-65: Illustration style direction
+
+- **Status:** Confirmed (resolves former T-36). Date: 2026-11-25.
+- **Decision:** The body illustrations follow the style of the owner's reference image: a dark background, a simplified muscular figure, flat gray muscle regions, and white outlines, with front and back views side by side (D-64).
+- **Reference only:** The reference image is not used as artwork and must not be reproduced exactly. Our own illustrations are made in this style. The final artwork is still acquired later (T-34, Deferred); until then, placeholder shapes in this style are used.
+- **Interaction note:** The figure is drawn with muscle regions, but users select regions and pain areas, never individual muscles (FR-BM-6, D-28). Hit areas stay separate from the artwork (D-63).
+- **Reason:** The owner chose this reference as the direction.
+
+---
+
+## Working Assumptions
+
+These are assumed for ongoing design discussions. They are **not** confirmed decisions. Do not treat them as final.
+
+### W-01: Stateless assessment (no persisted user assessment data)
+
+- **Status:** Superseded by D-40 on 2026-11-24. Kept for history.
+- **Assumption:**
+  - User answers and assessment progress are kept temporarily in React state.
+  - FastAPI processes the submitted answers, evaluates the assessment, and returns the results to the frontend.
+  - User answers, assessment sessions, results, and history are not persisted in PostgreSQL.
+  - User registration and authentication remain out of MVP scope (see D-12).
+  - Sensitive assessment data must not be persisted by accident through application logs or caching.
+- **Open:** The final storage policy for assessment sessions and results is TBD (T-13). The detailed privacy and security architecture is TBD.
+
+---
+
+## Proposed Decisions
+
+These were discussed and recommended, but each one still needs approval from the project owner. No reasons or trade-offs were recorded for individual items unless noted.
+
+| ID | Area | Proposed Technology | Notes |
+|---|---|---|---|
+| P-01 | Frontend styling | Tailwind CSS | Confirmed by D-60 |
+| P-02 | Database ORM | SQLAlchemy | Confirmed by D-60 |
+| P-03 | Database migrations | Alembic | Confirmed by D-60 |
+| P-04 | PostgreSQL driver | Psycopg | Confirmed by D-60 |
+| P-10 | Media storage | Amazon S3 | Confirmed as direction by D-60; set up at deployment |
+| P-11 | Reverse proxy | Nginx | Confirmed as direction by D-60; set up at deployment |
+| P-12 | DNS | Amazon Route 53 | Confirmed as direction by D-60; set up at deployment |
+| P-13 | CI/CD | GitHub Actions | Confirmed as direction by D-60; set up at deployment |
+| P-14 | Monitoring | Amazon CloudWatch | Confirmed as direction by D-60; set up at deployment |
+| P-15 | Secret management | AWS Secrets Manager | Confirmed as direction by D-60; set up at deployment |
+| P-16 | API contract | OpenAPI | Confirmed by D-60 |
+| P-17 | Frontend API types | TypeScript types generated from OpenAPI | Confirmed by D-60 (generator tool approved when introduced) |
+| P-19 | Infrastructure as code | Terraform | May be considered later. Not required for the MVP. |
+
+**Moved to Confirmed:** P-05 → D-16, P-06 → D-17, P-07 → D-18, P-08 and P-09 → D-19, P-18 → D-15.
+
+### Proposed architectural directions
+
+#### P-20: Clinical Knowledge Base in PostgreSQL
+
+- **Status:** Superseded by D-27 and D-33.
+- **Original direction:** A conceptual Clinical Knowledge Base inside the existing PostgreSQL database, with no separate server.
+- **What changed:** The shared knowledge base is now confirmed (D-33). The categories this entry originally listed are now spread across the logical domains (D-27):
+  - Body regions, pain locations, and anatomical structures belong to **Anatomy**.
+  - Completion rules belong to the **Assessment** flow (D-31).
+  - The current candidate categories for the Clinical Knowledge domain are:
+    - Conditions and pain categories
+    - Pain patterns and referred pain patterns
+    - Movement tests
+    - Clinical findings
+    - Contraindications
+    - Clinical evidence
+  - These categories were finalized in D-34.
+
+#### P-21: AI-assisted clinical content development workflow
+
+- **Status:** Proposed. Putting it into practice is **Deferred** (see [Deferred Discussions](#deferred-discussions)).
+- **Direction:**
+  1. Collect research and guidelines from sources such as PubMed, clinical practice guidelines, JOSPT, APTA, PEDro, Cochrane Library, and NICE, with Physiopedia as a supplementary resource only. Clinical practice guidelines, systematic reviews, and peer-reviewed research come first.
+  2. Use AI-assisted research and information extraction.
+  3. Convert the results into structured knowledge and rule drafts.
+  4. Get review from qualified clinical professionals.
+  5. Validate the rules, the safety restrictions, and whether the movement tests suit self-assessment.
+  6. Publish the result as a new assessment version.
+- **Constraints:**
+  - AI-generated clinical information is never treated as automatically validated.
+  - The limits of applying tests that clinicians normally administer to unsupervised self-assessment must be considered.
+- **Open:** The detailed clinical review workflow is TBD.
+
+#### P-22: Clinical evidence traceability
+
+- **Status:** Proposed
+- **Direction:** Clinical knowledge and assessment rules should be traceable to their supporting evidence.
+- **Open:** The evidence storage structure is TBD.
+
+#### P-23: Runtime assessment without LLM integration (MVP)
+
+- **Status:** Proposed
+- **Direction:** In the MVP, AI is used during content development, not as the runtime assessment engine. At runtime, the engine runs reviewed, versioned, DB-driven rules. The current MVP architecture does not need a runtime LLM integration, a RAG pipeline, or a vector database.
+- **Constraints:** No additional AI infrastructure without explicit approval. AI-assisted interactions with users may be considered separately in the future.
+
+#### P-24: SVG-based interactive anatomical illustrations
+
+- **Status:** Confirmed by D-63 on 2026-11-25
+- **Direction:** Implement the interactive body map and pain area selection with SVG-based illustrations.
+- **Open:** Not confirmed. The implementation technology and how clickable areas are represented are TBD (T-22).
+
+#### P-25: Version-specific references to shared clinical knowledge
+
+- **Status:** Superseded by D-49 on 2026-11-25 (adopted with the hybrid pinning approach). Kept for history.
+- **Direction:** Assessment definitions reference specific versions of shared clinical knowledge. This way, changes to shared knowledge do not silently change how already-published assessments behave (D-33).
+- **Open (historical):** Entity-level versioning, dependency management, and the publication mechanism were TBD (T-11). Resolved by D-49.
+
+---
+
+## Deferred Discussions
+
+### DF-01: Clinical data acquisition and construction
+
+- **Status:** Deferred. This will be discussed separately. **Do not start collecting or generating clinical content.**
+- **Covers:**
+  - Clinical literature acquisition
+  - Clinical data extraction
+  - AI-assisted clinical research
+  - Structuring clinical knowledge
+  - Evidence representation
+  - Review by clinical professionals
+  - Clinical content validation
+  - Acquiring anatomical illustrations and movement test media
+- **Note:** The AI-assisted content development workflow (P-21) is still a proposed approach. It is not an implementation decision.
+
+---
+
+## Unresolved Decision Backlog
+
+This is the single consolidated list of open decisions. Existing IDs are kept so earlier references still work. Items marked **(Deferred)** belong to DF-01.
+
+The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
+
+**Resolved items:** T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65.
+
+### Clinical Knowledge
+
+| ID | Decision |
+|---|---|
+| T-24 | Which conditions are in the MVP (the classification structure is resolved by D-45) |
+| T-25 | Which movement tests are in the MVP (the classification structure is resolved by D-43) |
+
+### Database Architecture
+
+| ID | Decision |
+|---|---|
+| T-03 | Detailed database schema and final ERD: tables, columns, keys, constraints, indexes, and association tables. T-12 is merged into this item. |
+
+### Assessment Engine
+
+| ID | Decision |
+|---|---|
+
+### Clinical Data and Content
+
+| ID | Decision |
+|---|---|
+| T-32 | Clinical data acquisition strategy **(Deferred)** |
+| T-33 | Scope of AI-assisted clinical research **(Deferred)** |
+| T-06 | Clinical professional review process, workflow, and reviewers **(Deferred)** |
+| T-21 | How clinical evidence is represented and stored **(Deferred)** |
+| T-34 | Acquiring anatomical illustrations and movement test media, including video source, production, and hosting **(Deferred)** |
+| T-46 | Build-time pipeline for educational content stored in the database: how the Static Export build reads it, and what triggers a rebuild (D-41) |
+
+### UI and UX
+
+| ID | Decision |
+|---|---|
+| T-23 | Detailed UI design and individual assessment screens |
+| T-39 | Accessibility standard or conformance level |
+| T-44 | Internationalization approach: frontend i18n library, how translated content is stored and versioned, and which languages are added after English (D-37) |
+
+### Infrastructure and Other
+
+| ID | Decision |
+|---|---|
+| T-04 | API design and endpoints |
+| T-45 | Browser storage details for in-progress assessments: mechanism, retention, keeping results after completion, clearing, and user notice (D-40) |
+| T-48 | Admin interface for content management: authoring, review, publication, safety disabling, and impact lookup (D-49), including how admins are authenticated. The owner will design the admin dashboard and pages later |
+| T-49 | Authentication details (D-51): frontend sign-in and backend token verification libraries (new dependencies), and Cognito region |
+| T-09 | Production API access: CloudFront routing and domain configuration |
+| T-14 | Security, privacy, and compliance architecture and requirements |
+| T-02 | Privacy and compliance approach and applicable legal requirements for a global audience |
+| T-15 | Environment configuration (including staging) and deployment workflows |
+| T-42 | Infrastructure as code (Terraform may be considered later; not required for the MVP) |
+
+### Post-launch Review
+
+These items are intentionally left for after launch. Do not design them for the MVP.
+
+| ID | Decision |
+|---|---|
+| T-47 | Revisit the alternative-source flow (D-44): whether, after the selected region's result and rehabilitation, the platform should continue into a full assessment of the related region or cause |
+
+---
+
+## Proposed Next Discussion Order
+
+This is a **proposed** order for discussion, not a finalized implementation roadmap. Clinical data requirements should be understood before the physical database schema is finalized.
+
+1. Clinical Knowledge composition: done (D-34, D-35, D-42 to D-45). The MVP lists of conditions and tests (T-24, T-25) wait for DF-01.
+2. Clinical data acquisition and construction strategy (DF-01)
+3. Detailed Shared Clinical Knowledge Base architecture: done (D-46)
+4. Entity relationships: done (D-47, D-48)
+5. Detailed version management: done (D-49)
+6. Decision tree and knowledge-based rule engine design: done (D-54 to D-57)
+7. Final database schema and ERD (T-03; T-05 resolved by D-57)
+8. API design (T-04)
