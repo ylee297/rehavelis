@@ -6,7 +6,9 @@ Persistent instructions for Claude Code sessions in this repository.
 
 This is a web-based physiotherapy and injury assessment platform. The MVP covers **shoulder assessment only**. It does not provide definitive medical diagnoses and does not replace professional care.
 
-**Current phase:** Documentation complete. Application code has not been started.
+**Current phase:** Implementation started. The Dev Container (D-58, D-59, D-66) and `apps/web` (D-67) are set up. `apps/api` has not been created yet; the project owner mainly implements the backend.
+
+Next.js in `apps/web` is version 16 and differs from older versions. Before writing frontend code, read the relevant guide in `apps/web/node_modules/next/dist/docs/` (see `apps/web/AGENTS.md`).
 
 ## Required Reading
 

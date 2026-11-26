@@ -762,6 +762,18 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Local database credentials live in `.devcontainer/.env` (ignored by git). Only `.devcontainer/.env.example` is committed.
 - **Reason:** Local development should match the production major version (D-06). The owner asked for current stable versions (D-62).
 
+### D-67: `apps/web` initialization settings
+
+- **Status:** Confirmed. Date: 2026-11-26. The owner approved creating the app with create-next-app defaults.
+- **Decision:**
+  - Created with create-next-app: **Next.js 16.4.6**, React 19.3.0, TypeScript, App Router, Tailwind CSS 4.3.3, ESLint 9 with `eslint-config-next`, `src/` directory, import alias `@/*`, Turbopack.
+  - `output: "export"` (D-02) and `trailingSlash: true`, so every page is written as `<path>/index.html`, which works on S3 + CloudFront without rewrite rules.
+  - `cacheComponents` and `partialPrefetching`, enabled by default in this Next.js version, are **turned off**. They rely on Partial Prerendering, which needs a server; the build fails with them in export mode.
+  - The root layout is `src/app/[locale]/layout.tsx` with `generateStaticParams` returning the supported locales (`src/shared/i18n/locales.ts`, English only).
+  - `/` is a tiny page in `src/app/(root)/` that sends the browser to `/en/` with a meta refresh, because Static Export cannot use server redirects. A hosting-level redirect may replace it (T-09, T-15).
+  - Pages in the `(app)` group set `robots: noindex, nofollow` (D-41).
+- **Reason:** Follows D-02, D-37, D-41, D-60, D-61, and the Next.js 16 internationalization guide bundled with the package.
+
 ---
 
 ## Working Assumptions
