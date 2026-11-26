@@ -878,6 +878,22 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Django's login uses cookies. Serving the frontend and the API under the same domain (for example `/api` routed through CloudFront) keeps this simple (T-09, T-54).
 - **Reason:** One system for users, admins, and permissions removes the Cognito integration and token verification work (T-49). Email-only optional login is well covered by django-allauth.
 
+### D-74: First database schema draft
+
+- **Status:** Confirmed as a draft. Date: 2026-11-26. Implements the first part of T-03; the final schema waits for real clinical data (DF-01). Proposed by Claude Code and accepted by the owner as recommended.
+- **Decision:**
+  - **Typed tables per kind of knowledge**, not one generic table. Django Admin gets a suitable form for each kind, and the database keeps strong integrity (D-57).
+  - **Identity plus version tables** for every clinical knowledge item (D-46, D-49), for example `Condition` and `ConditionVersion`. The identity holds only a stable key. The version holds the content, `major`/`minor`/`patch` as three integer columns, and a status (draft, published, archived, disabled). Non-draft versions cannot be edited; only their status can change.
+  - **Rules and links point to identities**, not versions. The assessment version pins the exact knowledge versions it uses with many-to-many relations (D-48, D-49), which also gives the impact lookup.
+  - **Anatomy** (`BodyRegion`, `PainLocation`) has no versions; keys are stable.
+  - **Stage flow (D-57), MVP form:** an ordered step list with a stage (safety or test) plus safety stop rules, instead of generic decision tree tables. Tree tables are added if branching becomes more complex.
+  - **Later:** evidence sources (T-21), educational content (D-41), translations (T-44), and account tables (D-52, D-53).
+- **Tables:**
+  - `anatomy`: BodyRegion, PainLocation.
+  - `clinical_knowledge`: Condition, MovementTest, ObservationType (no versions), InterpretationRule, PainLocationLink, AlternativeSourceLink, Contraindication, Exercise, each with a version table except ObservationType.
+  - `assessment`: AssessmentDefinition (one per region), AssessmentVersion (max tests, offered pain locations, pinned knowledge versions), AssessmentQuestion, AssessmentStep, SafetyRule, ResultText.
+  - `content`: MediaAsset.
+
 ---
 
 ## Working Assumptions
@@ -1015,7 +1031,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
 | ID | Decision |
 |---|---|
-| T-03 | Detailed database schema and final ERD: tables, columns, keys, constraints, indexes, and association tables. T-12 is merged into this item. |
+| T-03 | Final database schema and ERD. A first draft is implemented (D-74); finalize after real clinical data is understood (DF-01). T-12 is merged into this item. |
 
 ### Assessment Engine
 
