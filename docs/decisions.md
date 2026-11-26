@@ -750,7 +750,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Decision:** The body illustrations follow the style of the owner's reference image: a dark background, a simplified muscular figure, flat gray muscle regions, and white outlines, with front and back views side by side (D-64).
 - **Reference only:** The reference image is not used as artwork and must not be reproduced exactly. Our own illustrations are made in this style. The final artwork is still acquired later (T-34, Deferred); until then, placeholder shapes in this style are used.
 - **Interaction note:** The figure is drawn with muscle regions, but users select regions and pain areas, never individual muscles (FR-BM-6, D-28). Hit areas stay separate from the artwork (D-63).
-- **Current artwork (2026-11-26):** A placeholder figure drawn in code for this project (`apps/web/src/features/body-map/figure.tsx`) is used for now. The owner accepted it as temporary; the final illustrations are acquired later (T-34) and replace the artwork layer only, without changing the hit areas.
+- **Current artwork:** Open-Muscle-Map geometry styled in this direction (D-69). It replaced an earlier placeholder drawn in code.
 - **Reason:** The owner chose this reference as the direction.
 
 ### D-66: PostgreSQL 18 and pinned development images
@@ -774,6 +774,26 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - `/` is a tiny page in `src/app/(root)/` that sends the browser to `/en/` with a meta refresh, because Static Export cannot use server redirects. A hosting-level redirect may replace it (T-09, T-15).
   - Pages in the `(app)` group set `robots: noindex, nofollow` (D-41).
 - **Reason:** Follows D-02, D-37, D-41, D-60, D-61, and the Next.js 16 internationalization guide bundled with the package.
+
+### D-68: Commission the body illustrations from an illustrator
+
+- **Status:** Superseded by D-69 on 2026-11-26 (the owner chose a free licensed source instead of commissioning). Kept for history.
+- **Decision:** The body illustrations (whole-body front and back, and the closer shoulder views) are commissioned from an illustrator. They must be **anatomically correct** for the superficial muscles they show, especially around the shoulder, while staying simplified (D-28) and following the style direction (D-65).
+- **Why:** The current placeholder artwork is not anatomically accurate (for example, the back of the shoulder lacks the muscles over the shoulder blade). The owner chose an illustrator over redrawing it in code or using a licensed stock illustration.
+- **Not decided here:** Who the illustrator is, the budget and schedule, the license and ownership terms, and who checks anatomical accuracy (T-06). The illustration brief is prepared separately.
+- **Unchanged:** Users still select regions and pain areas, never individual muscles (FR-BM-6). Hit areas stay separate from the artwork (D-63), so the new artwork replaces only the artwork layer.
+
+### D-69: Body artwork from Open-Muscle-Map (MIT)
+
+- **Status:** Confirmed. Date: 2026-11-26. Supersedes D-68. Resolves the body illustration part of T-34.
+- **Decision:**
+  - The body artwork uses the male front and back map of **Open-Muscle-Map** (MIT License), commit `df85e6c6cfecb14f66fd0b39a8d409a417cc6407`. Only the shape geometry and muscle ids are used (`apps/web/src/features/body-map/anatomy/male-shapes.ts`); the app applies its own style (D-65). The MIT notice is in `apps/web/THIRD_PARTY_NOTICES.md`. It is a copied asset, not an npm dependency.
+  - **MVP focus is the shoulder.** On the whole-body map, the "shoulder" region is the anterior, lateral, and posterior deltoid shapes on both sides of both views. Other muscles are shown as artwork only.
+  - The closer shoulder view crops the same artwork. Its clickable areas follow the artwork's own shapes (owner's request, 2026-11-26), with plain location names, never muscle names (FR-BM-6, FR-PL-1): front of the shoulder (anterior deltoid shape), outer shoulder (lateral deltoid), back of the shoulder (posterior deltoid), shoulder blade (posterior rotator cuff shape), and top of the shoulder toward the neck (upper trapezius). This list is **pending clinical review** (DF-01); it is a starting point, not a clinical definition.
+- **Accuracy:** The upstream author describes the artwork as a schematic fitness diagram, not a dissection-grade atlas, and publishes a per-muscle verification table. Around the shoulder: trapezius, latissimus dorsi, and triceps are marked source-backed; the posterior rotator cuff (infraspinatus and teres minor) partly verified; the deltoids, pectoralis major, and biceps "likely" (standard anatomy). This is accepted for the MVP. A professional check before public release is recommended (T-06).
+- **Reference images:** The owner's reference image is MuscleWiki artwork. It is used only as a reference for layout and mood and is not copied.
+- **Candidates considered:** Wikimedia "Muscles front and back" (CC BY-SA 4.0: share-alike obligations and a very different style), muscle-graph and MuscleMap (MIT, but path data embedded in code).
+- **Reason:** The owner wanted a free, anatomically grounded source with the shoulder as the MVP focus, and preferred it over commissioning (D-68).
 
 ---
 
@@ -927,7 +947,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | T-33 | Scope of AI-assisted clinical research **(Deferred)** |
 | T-06 | Clinical professional review process, workflow, and reviewers **(Deferred)** |
 | T-21 | How clinical evidence is represented and stored **(Deferred)** |
-| T-34 | Acquiring anatomical illustrations and movement test media, including video source, production, and hosting **(Deferred)** |
+| T-34 | Acquiring movement test and exercise media, including video source, production, and hosting **(Deferred)**. Body illustrations: Open-Muscle-Map, MIT (D-69); professional accuracy check before release still recommended |
 | T-46 | Build-time pipeline for educational content stored in the database: how the Static Export build reads it, and what triggers a rebuild (D-41) |
 
 ### UI and UX

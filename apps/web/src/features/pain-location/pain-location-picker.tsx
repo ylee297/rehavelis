@@ -1,15 +1,35 @@
 "use client";
 
-import { FigureArtwork, type FigureView } from "@/features/body-map/figure";
+import { maleShapes } from "@/features/body-map/anatomy/male-shapes";
+import { AnatomyArtwork, ShapePath, type FigureView } from "@/features/body-map/figure";
 import { usePreviewSelect } from "@/shared/ui/use-preview-select";
-import { placeholderShoulderAreas, type PainArea } from "./placeholder-areas";
+import { shapeMatchesArea, shoulderPainAreas, type PainArea } from "./placeholder-areas";
 
-// Closer shoulder view (FR-BM-5, D-28): the same artwork, cropped around the
-// shoulder, front and back side by side. The user picks exactly one pain area
-// (D-36). The picker only reports the area key; it makes no clinical decision.
+// Closer shoulder view (FR-BM-5, D-28): the same artwork, cropped around one
+// shoulder, front and back side by side. Clickable areas follow the drawing's
+// own shapes. The user picks exactly one area (D-36). The picker only reports
+// the area key; it makes no clinical decision.
 
-// Crop of the 300 x 680 figure around the shoulder.
-const CROP = { x: 30, y: 95, width: 150, height: 185 };
+const VIEWS: FigureView[] = ["front", "back"];
+
+// Crops of the artwork canvas around one shoulder in each view.
+const CROPS: Record<FigureView, { x: number; y: number; width: number; height: number }> = {
+  front: { x: 135, y: 175, width: 200, height: 230 },
+  back: { x: 745, y: 160, width: 200, height: 230 },
+};
+
+// Shapes for each area in each view, computed once.
+const AREA_SHAPES = shoulderPainAreas.map((area) => ({
+  area,
+  byView: Object.fromEntries(
+    VIEWS.map((view) => [view, maleShapes.filter((s) => shapeMatchesArea(s, area, view))]),
+  ) as Record<FigureView, typeof maleShapes>,
+}));
+
+// An area that appears in both views gets one keyboard stop, in its first view.
+function firstViewOf(entry: (typeof AREA_SHAPES)[number]) {
+  return VIEWS.find((v) => entry.byView[v].length > 0);
+}
 
 interface Props {
   onBack: () => void;
@@ -18,66 +38,55 @@ interface Props {
 
 export function PainLocationPicker({ onBack, onContinue }: Props) {
   const { active, selected, setSelected, handlersFor } = usePreviewSelect<string>();
-  const activeArea = placeholderShoulderAreas.find((a) => a.key === active);
-  const selectedArea = placeholderShoulderAreas.find((a) => a.key === selected);
+  const activeArea = shoulderPainAreas.find((a) => a.key === active);
+  const selectedArea = shoulderPainAreas.find((a) => a.key === selected);
 
   function areaClass(key: string) {
     if (selected === key) return "fill-[var(--accent)] stroke-[var(--figure-line)]";
-    if (active === key) return "fill-[var(--accent)]/75 stroke-[var(--accent)]";
-    return "fill-[var(--ground)]/35 stroke-[var(--figure-line)] [stroke-dasharray:3_3]";
+    if (active === key) return "fill-[var(--accent)]/75 stroke-[var(--figure-line)]";
+    return "fill-[var(--figure-fill-selectable)] stroke-[var(--figure-line)]";
   }
 
   function renderView(view: FigureView, title: string) {
-    const areas = placeholderShoulderAreas.filter((a) => a.view === view);
+    const crop = CROPS[view];
     return (
       <figure className="flex flex-col items-center gap-2">
         <svg
-          viewBox={`${CROP.x} ${CROP.y} ${CROP.width} ${CROP.height}`}
+          viewBox={`${crop.x} ${crop.y} ${crop.width} ${crop.height}`}
           role="group"
           aria-label={`Shoulder, ${title.toLowerCase()} view`}
-          className="w-full max-w-[280px] select-none"
+          className="w-full max-w-[300px] select-none"
         >
-          <FigureArtwork view={view} x={0} strokeWidth={1.25} />
-          {areas.map((area, i) => (
-            <g
-              key={area.key}
-              role="button"
-              tabIndex={0}
-              aria-label={area.label}
-              aria-pressed={selected === area.key}
-              className="cursor-pointer outline-none [&:focus-visible_ellipse]:stroke-[var(--accent)]"
-              {...handlersFor(area.key)}
-            >
-              <ellipse
-                cx={area.cx}
-                cy={area.cy}
-                rx={area.rx}
-                ry={area.ry}
-                pointerEvents="all"
-                strokeWidth={1.25}
-                className={areaClass(area.key)}
-              />
-              {/* Transparent ring enlarges the tap target (FR-BM-5). */}
-              <ellipse
-                cx={area.cx}
-                cy={area.cy}
-                rx={area.rx}
-                ry={area.ry}
-                pointerEvents="stroke"
-                strokeWidth={8}
-                className="fill-none stroke-transparent"
-              />
-              <text
-                x={area.cx}
-                y={area.cy + 3.5}
-                textAnchor="middle"
-                pointerEvents="none"
-                className="fill-[var(--text)] text-[10px] font-medium"
+          <AnatomyArtwork views={[view]} />
+          {AREA_SHAPES.filter((entry) => entry.byView[view].length > 0).map((entry) => {
+            const { area } = entry;
+            const isPrimary = firstViewOf(entry) === view;
+            return (
+              <g
+                key={area.key}
+                role="button"
+                tabIndex={isPrimary ? 0 : -1}
+                aria-hidden={isPrimary ? undefined : true}
+                aria-label={area.label}
+                aria-pressed={selected === area.key}
+                className="cursor-pointer outline-none [&:focus-visible_path]:stroke-[var(--accent)]"
+                {...handlersFor(area.key)}
               >
-                {i + 1}
-              </text>
-            </g>
-          ))}
+                {entry.byView[view].map((shape, i) => (
+                  <g key={i}>
+                    <ShapePath shape={shape} pointerEvents="all" className={areaClass(area.key)} />
+                    {/* A wide transparent stroke enlarges the tap target (FR-BM-5). */}
+                    <ShapePath
+                      shape={shape}
+                      pointerEvents="stroke"
+                      strokeWidth={12}
+                      className="fill-none stroke-transparent"
+                    />
+                  </g>
+                ))}
+              </g>
+            );
+          })}
         </svg>
         <figcaption className="text-sm text-[var(--muted)]">{title}</figcaption>
       </figure>
@@ -86,14 +95,14 @@ export function PainLocationPicker({ onBack, onContinue }: Props) {
 
   return (
     <div className="flex w-full flex-col items-center gap-6">
-      <div className="grid w-full max-w-[600px] grid-cols-2 gap-4">
+      <div className="grid w-full max-w-[640px] grid-cols-2 gap-4">
         {renderView("front", "Front")}
         {renderView("back", "Back")}
       </div>
 
       <p className="max-w-md text-center text-sm text-[var(--muted)]">
-        These areas are placeholders for testing the flow. The real shoulder areas will be
-        defined with clinical review.
+        The lighter areas can be chosen. They follow the drawing and are still pending clinical
+        review.
       </p>
 
       <div className="flex min-h-[88px] w-full max-w-md flex-col items-center gap-3 text-center">

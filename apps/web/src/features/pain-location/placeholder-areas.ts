@@ -1,29 +1,61 @@
-// PLACEHOLDER pain areas for the closer shoulder view.
+// Shoulder pain areas for the closer view, drawn from the artwork itself (D-69).
 //
-// These are NOT clinical definitions. How the shoulder is divided into pain
-// areas is clinical content (DF-01, Deferred) and must be defined with
-// professional review. Neutral names and keys are used on purpose so nothing
-// here reads as a clinical division. Real keys will come from the backend
-// Anatomy domain (D-63).
+// PENDING CLINICAL REVIEW: which areas to offer, and their names, are clinical
+// content (DF-01). This list follows the artwork's shapes around the shoulder
+// and uses plain location names. It is a starting point for review, not a
+// clinical definition. Real keys will come from the backend Anatomy domain (D-63).
 //
-// Shapes use the same 300 x 680 figure coordinates as figure.tsx.
+// Users choose a location, never a muscle (FR-BM-6). A location is a starting
+// point, not an injured structure (FR-PL-1). Muscle ids below are only used to
+// find the matching drawing shapes and are never shown to users.
 
+import type { AnatomyShape } from "@/features/body-map/anatomy/male-shapes";
 import type { FigureView } from "@/features/body-map/figure";
 
 export interface PainArea {
   key: string;
   label: string;
-  view: FigureView;
-  cx: number;
-  cy: number;
-  rx: number;
-  ry: number;
+  /** Artwork shapes that form this area, per view. */
+  match: { muscleId: string; subregion?: string }[];
 }
 
-export const placeholderShoulderAreas: PainArea[] = [
-  { key: "placeholder-front-1", label: "Front area 1", view: "front", cx: 90, cy: 140, rx: 16, ry: 10 },
-  { key: "placeholder-front-2", label: "Front area 2", view: "front", cx: 80, cy: 174, rx: 15, ry: 18 },
-  { key: "placeholder-front-3", label: "Front area 3", view: "front", cx: 117, cy: 164, rx: 12, ry: 15 },
-  { key: "placeholder-back-1", label: "Back area 1", view: "back", cx: 82, cy: 170, rx: 17, ry: 20 },
-  { key: "placeholder-back-2", label: "Back area 2", view: "back", cx: 120, cy: 168, rx: 13, ry: 18 },
+export const shoulderPainAreas: PainArea[] = [
+  {
+    key: "shoulder-front",
+    label: "Front of the shoulder",
+    match: [{ muscleId: "anterior_deltoid" }],
+  },
+  {
+    key: "shoulder-outer",
+    label: "Outer shoulder",
+    match: [{ muscleId: "lateral_deltoid" }],
+  },
+  {
+    key: "shoulder-back",
+    label: "Back of the shoulder",
+    match: [{ muscleId: "posterior_deltoid" }],
+  },
+  {
+    key: "shoulder-blade",
+    label: "Shoulder blade",
+    match: [{ muscleId: "posterior_rotator_cuff" }],
+  },
+  {
+    key: "shoulder-top",
+    label: "Top of the shoulder, toward the neck",
+    match: [{ muscleId: "trapezius", subregion: "upper" }],
+  },
 ];
+
+// The closer view shows one shoulder per view: the person's right side in the
+// front view (screen left) and the left side in the back view (screen left).
+// Side does not matter for the assessment (D-38).
+export const ZOOM_SIDE: Record<FigureView, "left" | "right"> = { front: "right", back: "left" };
+
+export function shapeMatchesArea(shape: AnatomyShape, area: PainArea, view: FigureView) {
+  if (shape.view !== view || shape.side !== ZOOM_SIDE[view]) return false;
+  return area.match.some(
+    (m) =>
+      m.muscleId === shape.muscleId && (m.subregion === undefined || m.subregion === shape.subregion),
+  );
+}

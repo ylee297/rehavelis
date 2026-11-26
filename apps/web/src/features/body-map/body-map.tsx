@@ -1,32 +1,16 @@
 "use client";
 
 import { usePreviewSelect } from "@/shared/ui/use-preview-select";
-import {
-  FIGURE_HEIGHT,
-  FIGURE_WIDTH,
-  FigureArtwork,
-  MIRROR_TRANSFORM,
-  SHOULDER_BACK,
-  SHOULDER_FRONT,
-} from "./figure";
+import { ANATOMY_CANVAS } from "./anatomy/male-shapes";
+import { AnatomyArtwork, ShapePath, shoulderShapes } from "./figure";
 import { selectableRegions, type BodyRegion, type BodyRegionKey } from "./regions";
 
-// Whole-body map (D-63, D-64, D-65).
+// Whole-body map (D-63, D-64, D-65, D-69).
 // - Front and back views side by side, one body type.
-// - Hovering or focusing a region highlights it in both views (D-38, D-64).
+// - The shoulder region (all deltoid shapes, both sides, both views) highlights
+//   together on hover or focus (D-38, D-64).
 // - Mouse, touch, and keyboard behavior come from usePreviewSelect.
 // The map only reports the selected region key. It makes no clinical decision.
-
-const GAP = 40;
-const FRONT_X = 0;
-const BACK_X = FIGURE_WIDTH + GAP;
-const VIEW_WIDTH = FIGURE_WIDTH * 2 + GAP;
-
-// Hit areas for the shoulder region: both sides, both views.
-const SHOULDER_HIT_AREAS = [
-  { x: FRONT_X, d: SHOULDER_FRONT },
-  { x: BACK_X, d: SHOULDER_BACK },
-];
 
 interface Props {
   initialRegion?: BodyRegionKey | null;
@@ -43,23 +27,22 @@ export function BodyMap({ initialRegion = null, onContinue }: Props) {
   const isSelected = selected === region.key;
 
   const hitClass = isSelected
-    ? "fill-[var(--accent)]"
+    ? "fill-[var(--accent)] stroke-[var(--figure-line)]"
     : isActive
-      ? "fill-[var(--accent)]/75"
-      : "fill-transparent";
+      ? "fill-[var(--accent)]/75 stroke-[var(--figure-line)]"
+      : "fill-transparent stroke-transparent";
 
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <svg
-        viewBox={`0 0 ${VIEW_WIDTH} ${FIGURE_HEIGHT}`}
+        viewBox={`0 20 ${ANATOMY_CANVAS} ${ANATOMY_CANVAS - 40}`}
         role="group"
         aria-label="Body map, front and back"
-        className="w-full max-w-[600px] select-none"
+        className="w-full max-w-[640px] select-none"
       >
-        <FigureArtwork view="front" x={FRONT_X} />
-        <FigureArtwork view="back" x={BACK_X} />
+        <AnatomyArtwork views={["front", "back"]} />
 
-        {/* Hit areas: one focusable group per region, covering both views. */}
+        {/* Hit layer: one focusable group for the whole shoulder region. */}
         <g
           role="button"
           tabIndex={0}
@@ -68,35 +51,25 @@ export function BodyMap({ initialRegion = null, onContinue }: Props) {
           className="cursor-pointer outline-none [&:focus-visible_path]:stroke-[var(--accent)]"
           {...handlersFor(region.key)}
         >
-          {SHOULDER_HIT_AREAS.flatMap(({ x, d }) =>
-            [undefined, MIRROR_TRANSFORM].map((mirror) => (
-              <g key={`${x}-${mirror ?? "plain"}`} transform={`translate(${x} 0)`}>
-                <path
-                  d={d}
-                  transform={mirror}
-                  pointerEvents="all"
-                  className={`${hitClass} stroke-[var(--figure-line)]`}
-                  strokeWidth={2.25}
-                  strokeLinejoin="round"
-                />
-                {/* A wide transparent stroke enlarges the tap target (FR-BM-5). */}
-                <path
-                  d={d}
-                  transform={mirror}
-                  pointerEvents="stroke"
-                  className="fill-none stroke-transparent"
-                  strokeWidth={14}
-                />
-              </g>
-            )),
-          )}
+          {shoulderShapes.map((shape, i) => (
+            <g key={i}>
+              <ShapePath shape={shape} pointerEvents="all" className={hitClass} />
+              {/* A wide transparent stroke enlarges the tap target (FR-BM-5). */}
+              <ShapePath
+                shape={shape}
+                pointerEvents="stroke"
+                strokeWidth={14}
+                className="fill-none stroke-transparent"
+              />
+            </g>
+          ))}
         </g>
       </svg>
 
       {/* View labels as HTML so they stay readable on small screens. */}
       <div
         aria-hidden="true"
-        className="-mt-4 grid w-full max-w-[600px] grid-cols-2 text-center text-sm text-[var(--muted)]"
+        className="-mt-4 grid w-full max-w-[640px] grid-cols-2 text-center text-sm text-[var(--muted)]"
       >
         <span>Front</span>
         <span>Back</span>
