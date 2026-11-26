@@ -1,0 +1,93 @@
+import type {
+  ApiErrorCode,
+  CurrentAssessment,
+  NextRequest,
+  NextStep,
+} from "./assessment-contract";
+
+// Client for the assessment progression API (D-70).
+// Errors are normalized to ApiError with a machine-readable code so screens can
+// follow the agreed handling: restart for disabled versions and invalid data,
+// retry for temporary failures.
+
+export class ApiError extends Error {
+  constructor(
+    public readonly code: ApiErrorCode,
+    public readonly status: number | null,
+  ) {
+    super(code);
+    this.name = "ApiError";
+  }
+
+  /** Stored progress must be cleared and the assessment restarted. */
+  get requiresRestart() {
+    return (
+      this.code === "version_disabled" ||
+      this.code === "assessment_not_found" ||
+      this.code === "invalid_responses"
+    );
+  }
+}
+
+export interface AssessmentApi {
+  getCurrent(region: string): Promise<CurrentAssessment>;
+  next(region: string, version: string, request: NextRequest): Promise<NextStep>;
+}
+
+const STATUS_TO_CODE: Record<number, ApiErrorCode> = {
+  404: "assessment_not_found",
+  410: "version_disabled",
+  422: "invalid_responses",
+  429: "rate_limited",
+};
+
+async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...init,
+      headers: { "Content-Type": "application/json", ...init?.headers },
+    });
+  } catch {
+    throw new ApiError("network_error", null);
+  }
+  if (!response.ok) {
+    // Prefer the Problem Details `code`; fall back to the status code.
+    const body = (await response.json().catch(() => null)) as { code?: ApiErrorCode } | null;
+    const code = body?.code ?? STATUS_TO_CODE[response.status] ?? "server_error";
+    throw new ApiError(code, response.status);
+  }
+  return (await response.json()) as T;
+}
+
+function httpApi(baseUrl: string): AssessmentApi {
+  return {
+    getCurrent: (region) =>
+      request<CurrentAssessment>(`${baseUrl}/api/v1/assessments/${region}/current`),
+    next: (region, version, body) =>
+      request<NextStep>(`${baseUrl}/api/v1/assessments/${region}/versions/${version}/next`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      }),
+  };
+}
+
+let api: Promise<AssessmentApi> | null = null;
+
+/**
+ * Real API when NEXT_PUBLIC_API_BASE_URL is set. In development without a
+ * backend, a mock with placeholder content is loaded instead. A production
+ * build without an API URL fails loudly rather than shipping the mock.
+ */
+export function getAssessmentApi(): Promise<AssessmentApi> {
+  if (api) return api;
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+  if (baseUrl) {
+    api = Promise.resolve(httpApi(baseUrl.replace(/\/$/, "")));
+  } else if (process.env.NODE_ENV === "development") {
+    api = import("./mock-assessment-api").then((m) => m.mockAssessmentApi);
+  } else {
+    api = Promise.reject(new Error("NEXT_PUBLIC_API_BASE_URL is not set"));
+  }
+  return api;
+}

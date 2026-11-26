@@ -1,0 +1,65 @@
+// Assessment progression API contract (D-70).
+// The backend engine decides every step; the frontend only displays it.
+
+export interface PainLocationOption {
+  key: string;
+  label: string;
+}
+
+export interface CurrentAssessment {
+  /** Published assessment version, MAJOR.MINOR.PATCH (D-49, D-52). */
+  version: string;
+  painLocations: PainLocationOption[];
+}
+
+export interface AnswerOption {
+  key: string;
+  label: string;
+}
+
+export interface StepResponse {
+  itemKey: string;
+  answer: string;
+  attributes?: Record<string, string>;
+}
+
+export interface NextRequest {
+  painLocation: string;
+  /** Every response so far, in order. The server keeps nothing (D-40). */
+  responses: StepResponse[];
+}
+
+export type NextStep =
+  | { type: "question"; key: string; text: string; options: AnswerOption[] }
+  | {
+      type: "test";
+      key: string;
+      title: string;
+      instructions: string;
+      videoUrl: string | null;
+      options: AnswerOption[];
+      /** The user is not asked to perform it; a professional is recommended (D-43). */
+      hardToDoAlone: boolean;
+    }
+  | {
+      type: "result";
+      outcome: "condition" | "multiple" | "elsewhere" | "inconclusive";
+      title: string;
+      summary: string;
+      limitations: string[];
+      /** Only for a single supported condition (D-39, D-56). */
+      rehabilitationAvailable: boolean;
+    }
+  | { type: "safety_stop"; message: string; guidance: string };
+
+/** Machine-readable error codes (D-70). */
+export type ApiErrorCode =
+  | "version_disabled"
+  | "assessment_not_found"
+  | "invalid_responses"
+  | "rate_limited"
+  | "server_error"
+  | "network_error";
+
+/** Answer recorded when a hard-to-do-alone test is not performed (D-55). */
+export const NOT_PERFORMED_ANSWER = "not_performed";

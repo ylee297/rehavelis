@@ -795,6 +795,32 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Candidates considered:** Wikimedia "Muscles front and back" (CC BY-SA 4.0: share-alike obligations and a very different style), muscle-graph and MuscleMap (MIT, but path data embedded in code).
 - **Reason:** The owner wanted a free, anatomically grounded source with the shoulder as the MVP focus, and preferred it over commissioning (D-68).
 
+### D-70: Assessment progression API contract and error handling
+
+- **Status:** Confirmed. Date: 2026-11-26. Resolves the assessment progression part of T-04. Login, saved history, rehabilitation, and educational content endpoints are still open.
+- **Endpoints (REST, JSON):**
+  - `GET /api/v1/assessments/{region}/current` returns the published version (`MAJOR.MINOR.PATCH`) and the selectable pain locations as `{ key, label }`. The frontend keeps only the mapping from keys to drawing shapes.
+  - `POST /api/v1/assessments/{region}/versions/{version}/next` takes the selected pain location and **all responses so far** (`{ itemKey, answer, attributes? }`), and returns exactly one next step.
+- **Next step types:**
+  - `question`: key, text, options.
+  - `test`: key, title, instructions, video URL, options (always including "not sure" and "cannot perform", D-42), and `hardToDoAlone` (D-43).
+  - `result`: outcome `condition`, `multiple`, `elsewhere`, or `inconclusive` (D-56), with details.
+  - `safety_stop`: message and guidance.
+- **Principles:** Stateless; the server re-validates the whole response list on every call (D-40). The version chosen at the start is sent to the end (FR-AE-8). Same input, same output (FR-AE-12).
+- **Errors:** One error format (RFC 9457 Problem Details) with a machine-readable `code`. Error bodies and logs never include user answers.
+
+  | Situation | Response | Frontend |
+  |---|---|---|
+  | Version disabled for safety (D-49) | `410`, `version_disabled` | Clear stored progress, explain, offer a restart. Never continue or move answers to another version. |
+  | Version archived (replaced, not unsafe) | Normal `200` | Continue with the pinned version. |
+  | Assessment or version not found | `404`, `assessment_not_found` | Clear progress, back to the body map. |
+  | Invalid request (unknown keys, disallowed answers, answers to items the engine would not ask) | `422`, `invalid_responses` | Clear progress, restart with a short note. |
+  | Server error or network failure | `5xx` or no response | Keep progress, offer "Try again". |
+  | Too many requests | `429` | Retry later. Details in T-14. |
+
+- **Development mock:** Until the backend exists, the frontend uses a mock that follows this contract with clearly marked placeholder content and a fixed script. It is used only in development and contains no clinical logic.
+- **Reason:** A shared contract lets the owner build the backend and Claude Code build the frontend independently.
+
 ---
 
 ## Working Assumptions
@@ -962,7 +988,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
 | ID | Decision |
 |---|---|
-| T-04 | API design and endpoints |
+| T-04 | API design and endpoints beyond assessment progression (D-70): login and saved history, rehabilitation content, educational content, admin |
 | T-45 | Browser storage details for in-progress assessments: mechanism, retention, keeping results after completion, clearing, and user notice (D-40) |
 | T-48 | Admin interface for content management: authoring, review, publication, safety disabling, and impact lookup (D-49), including how admins are authenticated. The owner will design the admin dashboard and pages later |
 | T-49 | Authentication details (D-51): frontend sign-in and backend token verification libraries (new dependencies), and Cognito region |

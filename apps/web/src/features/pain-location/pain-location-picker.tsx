@@ -2,8 +2,9 @@
 
 import { maleShapes } from "@/features/body-map/anatomy/male-shapes";
 import { AnatomyArtwork, ShapePath, type FigureView } from "@/features/body-map/figure";
+import type { PainLocationOption } from "@/shared/api/assessment-contract";
 import { usePreviewSelect } from "@/shared/ui/use-preview-select";
-import { shapeMatchesArea, shoulderPainAreas, type PainArea } from "./placeholder-areas";
+import { shapeMatchesArea, shoulderPainAreas } from "./placeholder-areas";
 
 // Closer shoulder view (FR-BM-5, D-28): the same artwork, cropped around one
 // shoulder, front and back side by side. Clickable areas follow the drawing's
@@ -32,14 +33,20 @@ function firstViewOf(entry: (typeof AREA_SHAPES)[number]) {
 }
 
 interface Props {
+  /** Selectable locations from the backend (D-70). Keys map to drawing shapes here. */
+  locations: PainLocationOption[];
   onBack: () => void;
-  onContinue: (area: PainArea) => void;
+  onContinue: (location: PainLocationOption) => void;
 }
 
-export function PainLocationPicker({ onBack, onContinue }: Props) {
+export function PainLocationPicker({ locations, onBack, onContinue }: Props) {
   const { active, selected, setSelected, handlersFor } = usePreviewSelect<string>();
-  const activeArea = shoulderPainAreas.find((a) => a.key === active);
-  const selectedArea = shoulderPainAreas.find((a) => a.key === selected);
+  const activeArea = locations.find((l) => l.key === active);
+  const selectedArea = locations.find((l) => l.key === selected);
+  // Only locations the backend offers, labeled with the backend's text.
+  const available = AREA_SHAPES.filter((e) => locations.some((l) => l.key === e.area.key)).map(
+    (e) => ({ ...e, area: { ...e.area, label: locations.find((l) => l.key === e.area.key)!.label } }),
+  );
 
   function areaClass(key: string) {
     if (selected === key) return "fill-[var(--accent)] stroke-[var(--figure-line)]";
@@ -58,7 +65,7 @@ export function PainLocationPicker({ onBack, onContinue }: Props) {
           className="w-full max-w-[300px] select-none"
         >
           <AnatomyArtwork views={[view]} />
-          {AREA_SHAPES.filter((entry) => entry.byView[view].length > 0).map((entry) => {
+          {available.filter((entry) => entry.byView[view].length > 0).map((entry) => {
             const { area } = entry;
             const isPrimary = firstViewOf(entry) === view;
             return (
