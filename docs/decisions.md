@@ -752,6 +752,16 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Interaction note:** The figure is drawn with muscle regions, but users select regions and pain areas, never individual muscles (FR-BM-6, D-28). Hit areas stay separate from the artwork (D-63).
 - **Reason:** The owner chose this reference as the direction.
 
+### D-66: PostgreSQL 18 and pinned development images
+
+- **Status:** Confirmed. Date: 2026-11-26.
+- **Decision:**
+  - PostgreSQL **18**, the newest major version supported by Amazon RDS, for local development and production.
+  - Development workspace image (`.devcontainer/Dockerfile`): `python:3.15.2-slim-trixie`, Node.js from `node:26.13.1-trixie-slim`, uv from `ghcr.io/astral-sh/uv:0.13.10`, and a non-root `vscode` user.
+  - The local database image is pinned to the major version (`postgres:18`).
+  - Local database credentials live in `.devcontainer/.env` (ignored by git). Only `.devcontainer/.env.example` is committed.
+- **Reason:** Local development should match the production major version (D-06). The owner asked for current stable versions (D-62).
+
 ---
 
 ## Working Assumptions

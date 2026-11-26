@@ -40,7 +40,7 @@ The monorepo does not merge the frontend and backend into one application. The m
 |---|---|
 | Frontend framework | Next.js |
 | Frontend language | TypeScript |
-| Runtime versions | Node.js 26 (LTS), Python 3.15 (D-62) |
+| Runtime versions | Node.js 26 (LTS), Python 3.15 (D-62), PostgreSQL 18 (D-66) |
 | Frontend rendering | SSG + CSR |
 | Frontend deployment mode | Next.js Static Export |
 | Frontend package manager | npm |
