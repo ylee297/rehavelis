@@ -619,7 +619,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Ordered list plus skipping:** Each assessment has a reviewed, data-defined order of tests (and questions). The engine follows that order and skips items that cannot change anything (D-26 combined approach).
   - **Skipping rule:** A test is skipped when no interpretation rule links it to any remaining candidate condition. The engine decides this from rule data only.
   - **Telling candidates apart:** When several conditions are supported (D-54), tests with rules for two or more of the supported conditions are presented first.
-  - **Contraindications:** Before any test is presented, the engine checks its contraindications against the responses so far, including safety screening. A test whose contraindication applies is never presented (FR-AE-3).
+  - **Contraindications:** Before any test is presented, the engine checks its contraindications against the responses so far, including safety screening. A test whose contraindication applies is never presented (FR-AE-3). *The engine check is postponed by the owner (2026-11-26); the contraindication tables stay (D-74). See T-55.*
   - **Tests that are hard to do alone (D-43):** The user is not asked to perform the test. The platform recommends a professional, records the test as "not performed (professional recommended)", and repeats this note on the result screen. It produces no finding.
   - **Questions:** Questions produce findings (D-42) and are selected the same way. The order puts tests first; questions are included only when clinically necessary (FR-UX-2, FR-UX-3).
   - **Maximum number of tests:** Each assessment has a maximum number of tests as data. Reaching it hands over to the completion decision (T-20). This is a product setting for the user experience, not a clinical score. The value is set with the content.
@@ -1037,6 +1037,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
 | ID | Decision |
 |---|---|
+| T-55 | How a contraindication is triggered by responses and checked before a test is presented (D-55, FR-AE-3). Postponed by the owner on 2026-11-26: the `Contraindication` tables are kept (D-74), but the engine does not check them yet |
 
 ### Clinical Data and Content
 

@@ -1,0 +1,209 @@
+"""Assessment services: find assessment versions and build engine snapshots.
+
+The snapshot holds only what the assessment version pinned (D-48, D-49), so
+later changes to shared knowledge never change a published assessment.
+"""
+
+from __future__ import annotations
+
+import re
+
+from clinical_knowledge.models import ConditionVersion, ObservationType
+from core.versioning import VersionStatus
+
+from . import engine
+from .models import AssessmentStep, AssessmentVersion, SafetyRule
+
+VERSION_PATTERN = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
+
+
+class AssessmentNotFound(Exception):
+    pass
+
+
+class VersionDisabled(Exception):
+    pass
+
+
+class ContentError(Exception):
+    """Pinned content is incomplete or invalid. A content problem, not a user error."""
+
+
+def current_version(region_key: str) -> AssessmentVersion:
+    version = (
+        AssessmentVersion.objects.filter(
+            item__region__key=region_key, status=VersionStatus.PUBLISHED
+        )
+        .order_by("-major", "-minor", "-patch")
+        .first()
+    )
+    if version is None:
+        raise AssessmentNotFound
+    return version
+
+
+def pinned_version(region_key: str, version: str) -> AssessmentVersion:
+    """The version the user started with. Archived versions continue (D-70)."""
+    match = VERSION_PATTERN.match(version)
+    if match is None:
+        raise AssessmentNotFound
+    major, minor, patch = (int(part) for part in match.groups())
+    found = AssessmentVersion.objects.filter(
+        item__region__key=region_key, major=major, minor=minor, patch=patch
+    ).first()
+    if found is None or found.status == VersionStatus.DRAFT:
+        raise AssessmentNotFound
+    if found.status == VersionStatus.DISABLED:
+        raise VersionDisabled
+    return found
+
+
+def pain_location_options(version: AssessmentVersion) -> list[dict[str, str]]:
+    return [{"key": p.key, "label": p.label} for p in version.pain_locations.order_by("id")]
+
+
+def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
+    region_id = version.item.region_id
+
+    tests = {
+        v.item.key: engine.Test(
+            key=v.item.key,
+            title=v.title,
+            instructions=v.instructions,
+            video_url=v.video.url if v.video else None,
+            hard_to_do_alone=v.hard_to_do_alone,
+        )
+        for v in version.tests.select_related("item", "video")
+    }
+    conditions = {
+        v.item.key: engine.Condition(
+            key=v.item.key,
+            display_name=v.display_name,
+            description=v.description,
+            min_tests=_min_tests(v),
+        )
+        for v in version.conditions.select_related("item")
+    }
+    questions = {
+        q.key: engine.Question(key=q.key, text=q.text, options=_options(q.options, q.key))
+        for q in version.questions.all()
+    }
+
+    steps = []
+    for step in version.steps.select_related("question", "test"):
+        if step.question_id:
+            if step.question.assessment_version_id != version.id:
+                raise ContentError(f"step {step.order}: question belongs to another version")
+            steps.append(engine.Step(step.question.key, "question", step.stage))
+        else:
+            if step.test.key not in tests:
+                raise ContentError(f"step {step.order}: test version is not pinned")
+            steps.append(engine.Step(step.test.key, "test", step.stage))
+    if len({step.key for step in steps}) != len(steps):
+        raise ContentError("each question or test may appear only once")
+    for step in steps:
+        if step.stage == AssessmentStep.Stage.SAFETY and step.kind != "question":
+            raise ContentError("the safety stage holds questions only")
+
+    rules = tuple(
+        engine.Rule(
+            test=r.test.key,
+            observation=r.observation.key,
+            condition=r.condition.key,
+            direction=r.direction,
+            pain_location=r.context_pain_location.key if r.context_pain_location else None,
+        )
+        for r in version.rules.select_related(
+            "test", "observation", "condition", "context_pain_location"
+        )
+        if r.context_region_id == region_id
+    )
+
+    location_links: dict[str, list[str]] = {}
+    for link in version.location_links.select_related("pain_location", "condition"):
+        location_links.setdefault(link.pain_location.key, []).append(link.condition.key)
+
+    alternative_links: dict[str, list[str]] = {}
+    for link in version.alternative_links.select_related("pain_location"):
+        alternative_links.setdefault(link.pain_location.key, []).append(link.note)
+
+    conditions_with_exercises = {
+        condition.key
+        for exercise in version.exercises.prefetch_related("conditions")
+        for condition in exercise.conditions.all()
+    }
+
+    for key in {r.condition for r in rules} | {
+        c for linked in location_links.values() for c in linked
+    }:
+        if key not in conditions:
+            raise ContentError(f"condition {key}: version is not pinned")
+
+    result_texts = {t.outcome: (t.title, t.text) for t in version.result_texts.all()}
+    missing = {o.value for o in version.result_texts.model.Outcome} - result_texts.keys()
+    if missing:
+        raise ContentError(f"missing result texts: {sorted(missing)}")
+
+    return engine.Snapshot(
+        version=version.version,
+        pain_locations=tuple(
+            engine.Option(o["key"], o["label"]) for o in pain_location_options(version)
+        ),
+        questions=questions,
+        tests=tests,
+        test_options=tuple(
+            engine.Option(o.key, o.label) for o in ObservationType.objects.order_by("id")
+        ),
+        steps=tuple(steps),
+        rules=rules,
+        conditions=conditions,
+        location_links={k: tuple(v) for k, v in location_links.items()},
+        alternative_links={k: tuple(v) for k, v in alternative_links.items()},
+        conditions_with_exercises=frozenset(conditions_with_exercises),
+        safety_rules=tuple(
+            _safety_rule(rule, version, questions)
+            for rule in version.safety_rules.select_related("question")
+        ),
+        result_texts=result_texts,
+        max_tests=version.max_tests,
+    )
+
+
+def _options(raw, question_key: str) -> tuple[engine.Option, ...]:
+    if not isinstance(raw, list) or not raw:
+        raise ContentError(f"question {question_key}: options must be a non-empty list")
+    options = []
+    for item in raw:
+        if not (
+            isinstance(item, dict)
+            and isinstance(item.get("key"), str)
+            and isinstance(item.get("label"), str)
+        ):
+            raise ContentError(f"question {question_key}: each option needs a key and a label")
+        options.append(engine.Option(item["key"], item["label"]))
+    return tuple(options)
+
+
+def _min_tests(version: ConditionVersion) -> int:
+    if version.criteria_type != ConditionVersion.CriteriaType.MIN_SUPPORTING_TESTS:
+        raise ContentError(f"condition {version.item.key}: unknown criteria type")
+    value = (version.criteria_params or {}).get("min_tests", engine.MIN_SUPPORTING_TESTS)
+    if not isinstance(value, int) or value < 1:
+        raise ContentError(f"condition {version.item.key}: min_tests must be a positive integer")
+    return value
+
+
+def _safety_rule(
+    rule: SafetyRule, version: AssessmentVersion, questions: dict[str, engine.Question]
+) -> engine.SafetyRule:
+    question = questions.get(rule.question.key)
+    answer = (rule.params or {}).get("answer")
+    if (
+        rule.rule_type != SafetyRule.RuleType.ANSWER_EQUALS
+        or rule.question.assessment_version_id != version.id
+        or question is None
+    ):
+        raise ContentError(f"safety rule {rule.pk}: invalid rule")
+    if answer not in {option.key for option in question.options}:
+        raise ContentError(f"safety rule {rule.pk}: answer is not an option of the question")
+    return engine.SafetyRule(question=question.key, answer=answer)
