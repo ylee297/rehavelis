@@ -1,35 +1,48 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BodyMap } from "@/features/body-map/body-map";
 import type { BodyRegion } from "@/features/body-map/regions";
 import { PainLocationPicker } from "@/features/pain-location/pain-location-picker";
-import { getAssessmentApi } from "@/shared/api/assessment-client";
+import { ApiError, getAssessmentApi } from "@/shared/api/assessment-client";
 import type {
   CurrentAssessment,
   NextStep,
   PainLocationOption,
   StepResponse,
 } from "@/shared/api/assessment-contract";
+import {
+  clearProgress,
+  loadProgress,
+  saveProgress,
+  type AssessmentProgress,
+} from "@/shared/storage/assessment-progress";
+import { primaryButton, quietLink } from "@/shared/ui/styles";
 import { ErrorPanel, QuestionStep, ResultStep, SafetyStopStep, TestStep } from "./steps";
 
-// Assessment flow (D-70). The frontend shows each step the backend returns and
-// sends back every response so far. The server keeps nothing (D-40). Progress
-// is not stored in the browser yet (T-45).
+// Assessment flow (D-70, D-71).
+// - The frontend shows each step the backend returns and sends back every
+//   response so far. The server keeps nothing (D-40).
+// - In-progress data is kept in this browser for up to 24 hours (D-71).
+// - Every step adds a browser history entry (?step=N). The Previous button
+//   calls history.back(), so it behaves exactly like the browser back button.
 
 type Phase =
   | { kind: "region" }
-  | { kind: "location"; region: BodyRegion; current: CurrentAssessment }
+  | { kind: "location"; region: BodyRegion; current: Pick<CurrentAssessment, "version" | "painLocations"> }
   | {
       kind: "engine";
       region: BodyRegion;
-      current: CurrentAssessment;
+      current: Pick<CurrentAssessment, "version" | "painLocations">;
       painLocation: PainLocationOption;
       responses: StepResponse[];
       step: NextStep;
     };
 
-interface Pending {
+type EngineBase = Omit<Extract<Phase, { kind: "engine" }>, "kind" | "responses" | "step">;
+type HistoryMode = "push" | "none" | "rebuild";
+
+interface Failure {
   error: unknown;
   retry: () => void;
 }
@@ -49,18 +62,34 @@ const HEADINGS: Record<string, { title: string; intro: string }> = {
   safety_stop: { title: "Assessment stopped", intro: "Your safety comes first." },
 };
 
+function depthOf(phase: Phase) {
+  if (phase.kind === "region") return 0;
+  if (phase.kind === "location") return 1;
+  return phase.responses.length + 2;
+}
+
+function depthFromUrl() {
+  const value = Number(new URLSearchParams(window.location.search).get("step"));
+  return Number.isInteger(value) && value > 0 ? value : 0;
+}
+
+function pushDepth(depth: number) {
+  window.history.pushState(null, "", depth === 0 ? window.location.pathname : `?step=${depth}`);
+}
+
 export function AssessmentFlow() {
   const [phase, setPhase] = useState<Phase>({ kind: "region" });
   const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState<Pending | null>(null);
+  const [failure, setFailure] = useState<Failure | null>(null);
+  const [resumable, setResumable] = useState<AssessmentProgress | null>(null);
+  const phaseRef = useRef(phase);
+
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
   const headingKey = phase.kind === "engine" ? phase.step.type : phase.kind;
   const heading = HEADINGS[headingKey];
-
-  function restart() {
-    setFailure(null);
-    setPhase({ kind: "region" });
-  }
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
@@ -68,34 +97,110 @@ export function AssessmentFlow() {
     try {
       await action();
     } catch (error) {
+      if (error instanceof ApiError && error.requiresRestart) clearProgress();
       setFailure({ error, retry: () => void run(action) });
     } finally {
       setBusy(false);
     }
   }
 
+  function requestNext(base: EngineBase, responses: StepResponse[], history: HistoryMode) {
+    void run(async () => {
+      const api = await getAssessmentApi();
+      const step = await api.next(base.region.key, base.current.version, {
+        painLocation: base.painLocation.key,
+        responses,
+      });
+      const next: Phase = { kind: "engine", ...base, responses, step };
+      setPhase(next);
+
+      if (step.type === "question" || step.type === "test") {
+        saveProgress({
+          region: { key: base.region.key, label: base.region.label },
+          painLocation: base.painLocation,
+          version: base.current.version,
+          responses,
+        });
+      } else {
+        clearProgress(); // The assessment ended (D-71).
+      }
+
+      if (history === "push") pushDepth(depthOf(next));
+      if (history === "rebuild") {
+        // After a resume, recreate one history entry per step so Back works.
+        window.history.replaceState(null, "", window.location.pathname);
+        for (let d = 1; d <= depthOf(next); d++) pushDepth(d);
+      }
+    });
+  }
+
+  // Offer to continue stored progress (D-71).
+  useEffect(() => {
+    // After a refresh, the in-memory steps are gone: reset the URL to the
+    // first step. Continuing a stored assessment rebuilds the history entries.
+    if (depthFromUrl() > 0) window.history.replaceState(null, "", window.location.pathname);
+    // Reading browser storage is only possible after mounting.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setResumable(loadProgress());
+  }, []);
+
+  // Browser back (and Previous) moves one step back.
+  useEffect(() => {
+    function onPopState() {
+      const current = phaseRef.current;
+      const target = depthFromUrl();
+      if (target >= depthOf(current)) return;
+
+      setFailure(null);
+      if (target === 0) {
+        clearProgress();
+        setPhase({ kind: "region" });
+      } else if (target === 1 && current.kind !== "region") {
+        clearProgress();
+        setPhase({ kind: "location", region: current.region, current: current.current });
+      } else if (current.kind === "engine") {
+        requestNext(current, current.responses.slice(0, target - 2), "none");
+      }
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+    // requestNext only uses stable setters and the API client.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function restart() {
+    clearProgress();
+    setFailure(null);
+    setResumable(null);
+    setPhase({ kind: "region" });
+    window.history.replaceState(null, "", window.location.pathname);
+  }
+
   function chooseRegion(region: BodyRegion) {
     void run(async () => {
       const api = await getAssessmentApi();
       const current = await api.getCurrent(region.key);
-      setPhase({ kind: "location", region, current });
+      const next: Phase = { kind: "location", region, current };
+      setPhase(next);
+      pushDepth(depthOf(next));
     });
   }
 
-  function requestNext(
-    base: { region: BodyRegion; current: CurrentAssessment; painLocation: PainLocationOption },
-    responses: StepResponse[],
-  ) {
-    const { region, current, painLocation } = base;
-    void run(async () => {
-      const api = await getAssessmentApi();
-      const step = await api.next(region.key, current.version, {
-        painLocation: painLocation.key,
-        responses,
-      });
-      setPhase({ kind: "engine", region, current, painLocation, responses, step });
-    });
+  function resume(progress: AssessmentProgress) {
+    setResumable(null);
+    const region = { key: progress.region.key, label: progress.region.label } as BodyRegion;
+    requestNext(
+      {
+        region,
+        current: { version: progress.version, painLocations: [progress.painLocation] },
+        painLocation: progress.painLocation,
+      },
+      progress.responses,
+      "rebuild",
+    );
   }
+
+  const showsNotice = phase.kind !== "region" && !(phase.kind === "engine" && (phase.step.type === "result" || phase.step.type === "safety_stop"));
 
   return (
     <div className="flex w-full flex-col gap-8">
@@ -108,14 +213,30 @@ export function AssessmentFlow() {
         <ErrorPanel error={failure.error} onRetry={failure.retry} onRestart={restart} />
       ) : (
         <>
+          {phase.kind === "region" && resumable && (
+            <section className="flex max-w-xl flex-col gap-3 rounded-md border border-[var(--accent)]/50 p-4">
+              <p>
+                You have an unfinished assessment on this device ({resumable.painLocation.label}).
+              </p>
+              <div className="flex items-center gap-5">
+                <button type="button" className={primaryButton} onClick={() => resume(resumable)}>
+                  Continue it
+                </button>
+                <button type="button" className={quietLink} onClick={restart}>
+                  Start over
+                </button>
+              </div>
+            </section>
+          )}
+
           {phase.kind === "region" && <BodyMap onContinue={chooseRegion} />}
 
           {phase.kind === "location" && (
             <PainLocationPicker
               locations={phase.current.painLocations}
-              onBack={restart}
+              onBack={() => window.history.back()}
               onContinue={(painLocation) =>
-                requestNext({ region: phase.region, current: phase.current, painLocation }, [])
+                requestNext({ region: phase.region, current: phase.current, painLocation }, [], "push")
               }
             />
           )}
@@ -127,15 +248,9 @@ export function AssessmentFlow() {
               busy={busy}
               onAnswer={(answer) => {
                 if (phase.step.type !== "question" && phase.step.type !== "test") return;
-                requestNext(phase, [...phase.responses, { itemKey: phase.step.key, answer }]);
+                requestNext(phase, [...phase.responses, { itemKey: phase.step.key, answer }], "push");
               }}
-              onPrevious={() => {
-                if (phase.responses.length === 0) {
-                  setPhase({ kind: "location", region: phase.region, current: phase.current });
-                } else {
-                  requestNext(phase, phase.responses.slice(0, -1));
-                }
-              }}
+              onPrevious={() => window.history.back()}
               onRestart={restart}
             />
           )}
@@ -145,6 +260,12 @@ export function AssessmentFlow() {
       {busy && (
         <p role="status" className="text-sm text-[var(--muted)]">
           Loading…
+        </p>
+      )}
+
+      {showsNotice && (
+        <p className="text-sm text-[var(--muted)]">
+          Your progress is kept only on this device and is deleted after 24 hours.
         </p>
       )}
     </div>

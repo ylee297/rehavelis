@@ -431,7 +431,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Assessment data stays on the user's device. This keeps server-side privacy risk low, but anyone using the same browser could see it.
   - The stored progress includes the content version (FR-AE-8). If that version was disabled for safety (FR-AE-9), resuming must not continue with it.
   - There is no cross-device history and no server-side analytics of results.
-- **Not decided here (T-45):** The browser storage mechanism, how long data is kept, whether the result is also kept after completion, how users clear it, and what notice users are given.
+- **Browser storage details:** decided in D-71.
 - **Reason:** The owner chose browser storage over pure in-memory state so users can resume an assessment, while keeping the server stateless.
 
 ### D-41: Public educational content scope, storage, and disclaimers
@@ -821,6 +821,19 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Development mock:** Until the backend exists, the frontend uses a mock that follows this contract with clearly marked placeholder content and a fixed script. It is used only in development and contains no clinical logic.
 - **Reason:** A shared contract lets the owner build the backend and Claude Code build the frontend independently.
 
+### D-71: Browser storage of in-progress assessments
+
+- **Status:** Confirmed (resolves former T-45). Date: 2026-11-26. Proposed by Claude Code and accepted by the owner as recommended.
+- **Decision:**
+  - **Where:** `localStorage`, so progress survives closing the tab (D-40).
+  - **What:** only the in-progress assessment: region, chosen pain location, assessment version, and the responses so far. Results are never stored in the browser; saving results is only for logged-in users on the server (D-52).
+  - **Retention:** deleted automatically 24 hours after the last progress.
+  - **Clearing:** cleared when the assessment ends (result or safety stop), when the user starts over, and when the API says to restart (D-70).
+  - **Resume:** when stored progress exists, the user is asked whether to continue or start over (shared devices).
+  - **Notice:** the assessment screens say that progress is kept only on this device and deleted after 24 hours.
+  - **Back navigation:** each step adds a browser history entry (`?step=N`), so the browser back button and the Previous button behave the same.
+- **Reason:** Resuming after a refresh without any server-side storage, while limiting exposure on shared devices.
+
 ---
 
 ## Working Assumptions
@@ -989,7 +1002,6 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | ID | Decision |
 |---|---|
 | T-04 | API design and endpoints beyond assessment progression (D-70): login and saved history, rehabilitation content, educational content, admin |
-| T-45 | Browser storage details for in-progress assessments: mechanism, retention, keeping results after completion, clearing, and user notice (D-40) |
 | T-48 | Admin interface for content management: authoring, review, publication, safety disabling, and impact lookup (D-49), including how admins are authenticated. The owner will design the admin dashboard and pages later |
 | T-49 | Authentication details (D-51): frontend sign-in and backend token verification libraries (new dependencies), and Cognito region |
 | T-09 | Production API access: CloudFront routing and domain configuration |

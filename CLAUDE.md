@@ -75,7 +75,7 @@ Read these before starting any development work:
 - **Deferred:** Do not collect, extract, or generate clinical data or content, including literature, rules, illustrations, or media, until the project owner starts that discussion.
 - Published assessment content is never changed directly. Changes create a new version (Draft → Published → Archived).
 - An assessment must use the same content version from start to finish.
-- **Confirmed (D-40, amended by D-50):** The assessment engine is stateless. For anonymous users, do not persist answers, sessions, results, or history on the server. The in-progress assessment is stored in the user's browser (details T-45). Login is optional; logged-in users can save completed results (details T-51). Every core feature must work without login. Feature flags only hide UI; enforce restrictions in the backend.
+- **Confirmed (D-40, amended by D-50):** The assessment engine is stateless. For anonymous users, do not persist answers, sessions, results, or history on the server. The in-progress assessment is stored in the user's browser `localStorage` for at most 24 hours and cleared when it ends (D-71). Login is optional; logged-in users can save completed results (details T-51). Every core feature must work without login. Feature flags only hide UI; enforce restrictions in the backend.
 - Do not log or cache sensitive assessment data.
 - Engine design is confirmed at the conceptual level (D-54 to D-57): structured rule records of engine-known types, relational by default with small validated JSONB payloads, and a small Python interpreter whose core is a pure function with no database access. The physical database schema and API endpoints are TBD (T-03, T-04). Do not design them without approval.
 

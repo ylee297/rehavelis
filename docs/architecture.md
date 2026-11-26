@@ -414,7 +414,7 @@ PostgreSQL is the source of truth for assessment content and clinical knowledge.
 - **Optional login (D-50):** logged-in users can save completed results on the server and view them later. The engine stays stateless; saving a result is a separate step. Authentication uses Amazon Cognito; FastAPI verifies the token (D-51). Saved results hold references only (result, assessment version, date), use random IDs, are kept one year, and can be deleted by the user (D-52). Feature flags are served by the backend and re-checked there; accounts collect email only; consent is asked before the first save (D-53). Remaining details: T-49 (libraries, region). Feature flags only hide UI; restricted features must be enforced by the backend.
 - If the stored content version has been disabled for safety, resuming must not continue with it.
 
-Sensitive assessment data must not be persisted by accident through server logs or caching. The browser storage details (mechanism, retention, clearing, and user notice) are **TBD** (T-45). The detailed privacy and security architecture is **TBD**.
+Sensitive assessment data must not be persisted by accident through server logs or caching. Browser storage (D-71): `localStorage`, in-progress data only (region, pain location, version, responses), deleted 24 hours after the last progress and when the assessment ends or restarts, with a resume prompt and a short notice. The detailed privacy and security architecture is **TBD**.
 
 ### 8.2 Shared Clinical Knowledge Base (Confirmed)
 
