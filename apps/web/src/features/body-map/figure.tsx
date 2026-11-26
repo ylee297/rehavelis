@@ -197,9 +197,11 @@ interface FigureProps {
   view: FigureView;
   /** Horizontal offset of this figure inside the shared SVG. */
   x: number;
+  /** Outline width in figure units. Thinner when the figure is shown zoomed in. */
+  strokeWidth?: number;
 }
 
-export function FigureArtwork({ view, x }: FigureProps) {
+export function FigureArtwork({ view, x, strokeWidth = 2.25 }: FigureProps) {
   const parts = view === "front" ? FRONT_PARTS : BACK_PARTS;
 
   return (
@@ -207,7 +209,7 @@ export function FigureArtwork({ view, x }: FigureProps) {
       aria-hidden="true"
       transform={`translate(${x} 0)`}
       className="stroke-[var(--figure-line)]"
-      strokeWidth={2.25}
+      strokeWidth={strokeWidth}
       strokeLinejoin="round"
       strokeLinecap="round"
     >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { usePreviewSelect } from "@/shared/ui/use-preview-select";
 import {
   FIGURE_HEIGHT,
   FIGURE_WIDTH,
@@ -9,14 +9,12 @@ import {
   SHOULDER_BACK,
   SHOULDER_FRONT,
 } from "./figure";
-import { selectableRegions, type BodyRegionKey } from "./regions";
+import { selectableRegions, type BodyRegion, type BodyRegionKey } from "./regions";
 
 // Whole-body map (D-63, D-64, D-65).
 // - Front and back views side by side, one body type.
 // - Hovering or focusing a region highlights it in both views (D-38, D-64).
-// - Mouse: hover previews, click selects.
-// - Touch: first tap previews, second tap or the button selects.
-// - Keyboard: Tab to a region, Enter or Space selects.
+// - Mouse, touch, and keyboard behavior come from usePreviewSelect.
 // The map only reports the selected region key. It makes no clinical decision.
 
 const GAP = 40;
@@ -30,30 +28,17 @@ const SHOULDER_HIT_AREAS = [
   { x: BACK_X, d: SHOULDER_BACK },
 ];
 
-export function BodyMap() {
-  const [preview, setPreview] = useState<BodyRegionKey | null>(null);
-  const [selected, setSelected] = useState<BodyRegionKey | null>(null);
-  const lastPointerType = useRef<string>("mouse");
+interface Props {
+  initialRegion?: BodyRegionKey | null;
+  onContinue: (region: BodyRegion) => void;
+}
+
+export function BodyMap({ initialRegion = null, onContinue }: Props) {
+  const { active, selected, setSelected, handlersFor } =
+    usePreviewSelect<BodyRegionKey>(initialRegion);
 
   const region = selectableRegions[0];
-  const active = preview ?? selected;
   const activeLabel = selectableRegions.find((r) => r.key === active)?.label;
-
-  function handleClick(key: BodyRegionKey) {
-    if (lastPointerType.current === "touch" && preview !== key) {
-      setPreview(key);
-      return;
-    }
-    setSelected(key);
-  }
-
-  function handleKeyDown(event: React.KeyboardEvent, key: BodyRegionKey) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      setSelected(key);
-    }
-  }
-
   const isActive = active === region.key;
   const isSelected = selected === region.key;
 
@@ -81,24 +66,11 @@ export function BodyMap() {
           aria-label={region.label}
           aria-pressed={isSelected}
           className="cursor-pointer outline-none [&:focus-visible_path]:stroke-[var(--accent)]"
-          onPointerDown={(e) => {
-            lastPointerType.current = e.pointerType;
-          }}
-          onPointerEnter={(e) => {
-            if (e.pointerType === "mouse") setPreview(region.key);
-          }}
-          onPointerLeave={(e) => {
-            if (e.pointerType === "mouse") setPreview(null);
-          }}
-          onFocus={() => setPreview(region.key)}
-          onBlur={() => setPreview(null)}
-          onClick={() => handleClick(region.key)}
-          onKeyDown={(e) => handleKeyDown(e, region.key)}
+          {...handlersFor(region.key)}
         >
           {SHOULDER_HIT_AREAS.flatMap(({ x, d }) =>
             [undefined, MIRROR_TRANSFORM].map((mirror) => (
               <g key={`${x}-${mirror ?? "plain"}`} transform={`translate(${x} 0)`}>
-                {/* A wide transparent stroke enlarges the tap target (FR-BM-5). */}
                 <path
                   d={d}
                   transform={mirror}
@@ -107,6 +79,7 @@ export function BodyMap() {
                   strokeWidth={2.25}
                   strokeLinejoin="round"
                 />
+                {/* A wide transparent stroke enlarges the tap target (FR-BM-5). */}
                 <path
                   d={d}
                   transform={mirror}
@@ -137,10 +110,10 @@ export function BodyMap() {
             </p>
             <button
               type="button"
-              disabled
-              className="rounded-md border border-[var(--figure-line)]/40 px-5 py-2 opacity-60"
+              onClick={() => onContinue(region)}
+              className="rounded-md bg-[var(--accent)] px-5 py-2 font-medium text-[var(--ground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
-              Continue (next step not built yet)
+              Continue
             </button>
           </>
         ) : activeLabel ? (
