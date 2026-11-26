@@ -223,7 +223,7 @@ The following priorities have been identified. No specific numerical targets hav
 ## 8. Privacy Considerations
 
 - **MVP:** Minimize the collection and storage of personal health information.
-- **MVP (D-50 to D-52):** Login is optional (Amazon Cognito). Logged-in users can save completed results only; answers are never saved. Saved results are deleted automatically after one year, and users can delete them at any time. Accounts collect email only. Explicit consent is asked before the first save; declining only disables saving (D-53).
+- **MVP (D-50 to D-52):** Login is optional (Django authentication with django-allauth, D-73). Logged-in users can save completed results only; answers are never saved. Saved results are deleted automatically after one year, and users can delete them at any time. Accounts collect email only. Explicit consent is asked before the first save; declining only disables saving (D-53).
 - **Confirmed (D-40), stateless server with browser storage:** User answers, assessment progress, sessions, results, and history are not persisted on the server. The in-progress assessment is stored in the user's browser so the user can resume it. Storage details are in D-71: `localStorage`, at most 24 hours, cleared when the assessment ends. See [architecture.md § 8.1](architecture.md#81-user-assessment-data-confirmed-stateless-server-browser-storage).
 - Sensitive assessment data must not be persisted by accident through application logs or caching.
 - Privacy and legal requirements must be reviewed before public release.

@@ -38,7 +38,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 
 ### D-03: FastAPI as a separate backend
 
-- **Status:** Confirmed
+- **Status:** Superseded by D-72 on 2026-11-26 (framework changed to Django + Django Ninja; a separate backend that owns all business logic is unchanged). Kept for history.
 - **Decision:** Use FastAPI (Python) as a separate backend application. It owns business logic, REST APIs, assessment logic, conditional flows, safety screening, result generation, and database access.
 - **Reason:** It keeps business logic in one place and separate from the static frontend. It also matches the plan for the project owner to implement the backend and build Python and FastAPI expertise.
 - **Trade-offs:** None discussed. Next.js must not duplicate backend logic or provide runtime business API endpoints.
@@ -124,7 +124,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 ### D-15: Modular monolith backend
 
 - **Status:** Confirmed (previously proposed as P-18)
-- **Decision:** Organize the FastAPI backend into independent functional modules inside a single deployable backend application. Do not use microservices.
+- **Decision:** Organize the backend (Django since D-72) into independent functional modules inside a single deployable backend application. Do not use microservices.
 - **Scope:** This decision is about how the backend application is structured and deployed. It is separate from the monorepo decision (D-07), which is about how source code is stored.
 - **Reason:**
   - Lower development and operational complexity.
@@ -152,14 +152,14 @@ Where no reason or trade-off was given in the original discussion, the entry say
 ### D-17: Docker for the production backend
 
 - **Status:** Confirmed (previously proposed as P-06)
-- **Decision:** In production, package FastAPI as a Docker image containing the Python runtime, dependencies, and application code. Docker is not used for frontend hosting or for the production database.
+- **Decision:** In production, package the backend (Django since D-72) as a Docker image containing the Python runtime, dependencies, and application code. Docker is not used for frontend hosting or for the production database.
 - **Reason:** It makes deployments more consistent and reproducible and makes rollback easier.
 - **Trade-offs:** None discussed.
 
 ### D-18: Amazon EC2 for backend hosting
 
 - **Status:** Confirmed (previously proposed as P-07)
-- **Decision:** Run the Dockerized FastAPI backend on Amazon EC2 as a single deployable application.
+- **Decision:** Run the Dockerized backend (Django since D-72) on Amazon EC2 as a single deployable application.
 - **Reason:** No specific reason was recorded beyond D-05 and D-17.
 - **Trade-offs:** None discussed.
 
@@ -173,7 +173,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 ### D-20: DB-driven assessment engine
 
 - **Status:** Confirmed
-- **Decision:** Use a DB-driven assessment engine instead of a hardcoded or hybrid design. FastAPI provides one generic, reusable engine. It loads assessment definitions and rules from PostgreSQL, validates answers, interprets rules, chooses the next question or movement test, evaluates safety screening rules (which take priority), evaluates results, and resolves the assessment version. PostgreSQL is the source of truth for assessment content. Body-region-specific clinical decision rules must not be hardcoded in Python.
+- **Decision:** Use a DB-driven assessment engine instead of a hardcoded or hybrid design. The backend (Django since D-72) provides one generic, reusable engine. It loads assessment definitions and rules from PostgreSQL, validates answers, interprets rules, chooses the next question or movement test, evaluates safety screening rules (which take priority), evaluates results, and resolves the assessment version. PostgreSQL is the source of truth for assessment content. Body-region-specific clinical decision rules must not be hardcoded in Python.
 - **Reason:** To support new body regions and assessment flows by changing database content, without changing the core engine.
 - **Trade-offs:** This only works while the existing engine capabilities are sufficient. No other trade-offs were discussed. Rule representation (relational vs. JSONB), the interpreter implementation, and the schema are still TBD.
 
@@ -192,7 +192,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 ### D-22: Monorepo directory layout
 
 - **Status:** Confirmed (resolves former T-07)
-- **Decision:** Put the frontend in `apps/web` (Next.js, npm) and the backend in `apps/api` (FastAPI, uv). `docs/`, `README.md`, and `CLAUDE.md` stay at the repository root. The modular monolith (D-15) applies only inside `apps/api`. D-59 adds `.devcontainer/` at the root.
+- **Decision:** Put the frontend in `apps/web` (Next.js, npm) and the backend in `apps/api` (Django since D-72, uv). `docs/`, `README.md`, and `CLAUDE.md` stay at the repository root. The modular monolith (D-15) applies only inside `apps/api`. D-59 adds `.devcontainer/` at the root.
 - **Reason:** No specific reason was recorded in the original discussion.
 - **Trade-offs:** None discussed. The internal folder structure of each application is confirmed in D-61.
 
@@ -220,7 +220,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 ### D-26: Combined DB-driven assessment engine (decision tree + knowledge-based rule engine)
 
 - **Status:** Confirmed. This refines the internal approach of D-20, and D-20 itself is unchanged.
-- **Decision:** The DB-driven engine combines two approaches, both stored as structured data in PostgreSQL and run by FastAPI's generic execution engine:
+- **Decision:** The DB-driven engine combines two approaches, both stored as structured data in PostgreSQL and run by the backend's generic execution engine:
   - **Decision tree:** initial progression, mandatory safety screening, essential steps, controlled transitions between major stages, and ending the assessment early when safety concerns are found.
   - **Knowledge-based rule engine:**
     - Finding possible conditions from pain locations
@@ -569,7 +569,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 
 ### D-51: Amazon Cognito for user authentication
 
-- **Status:** Confirmed (resolves the method part of T-49). Date: 2026-11-25.
+- **Status:** Superseded by D-73 on 2026-11-26 (Django authentication with django-allauth replaces Cognito). Kept for history.
 - **Decision:** User login (D-50) uses Amazon Cognito.
 - **Notes:**
   - Cognito is an AWS service, consistent with D-05.
@@ -656,7 +656,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Interpretation rule: finding, condition, direction (supports, weakens, inconclusive), and context fields (D-35, D-46, D-47).
   - Condition criteria (D-54) and safety rules: each chooses one of a small set of rule types known to the engine and fills in its values (for example "at least N supporting findings from different tests and no weakening finding").
   - New rule types are added to the engine when needed. This is an engine capability, not clinical content.
-- **Representation (T-05):** Relational by default for anything that needs integrity or querying: knowledge items, versions, links, and assessment references (D-47, D-48, D-49). JSONB only for small, variable payloads, such as finding attributes (D-42) and rule-type values. FastAPI validates JSONB content.
+- **Representation (T-05):** Relational by default for anything that needs integrity or querying: knowledge items, versions, links, and assessment references (D-47, D-48, D-49). JSONB only for small, variable payloads, such as finding attributes (D-42) and rule-type values. The backend validates JSONB content.
 - **Interpreter (T-10):** A small interpreter written in Python. No rule engine library and no new dependency.
   - The engine core is a pure function: input = the pinned assessment version data plus the findings so far; output = candidate states, the next step, or the result.
   - The core does no database reads or writes. This keeps it deterministic (FR-AE-12), stateless (D-40), and easy to test.
@@ -688,13 +688,13 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Status:** Confirmed (resolves former T-41). Date: 2026-11-25. The owner accepted Claude Code's recommendation.
 - **Confirmed for use from the start of coding:**
   - P-01 Tailwind CSS (frontend styling)
-  - P-02 SQLAlchemy (ORM), P-03 Alembic (migrations), P-04 Psycopg (PostgreSQL driver)
-  - P-16 OpenAPI (API contract; FastAPI generates it)
+  - ~~P-02 SQLAlchemy (ORM), P-03 Alembic (migrations)~~: superseded by D-72 (Django ORM and migrations). P-04 Psycopg (PostgreSQL driver) stays.
+  - P-16 OpenAPI (API contract; generated by Django Ninja since D-72)
   - P-17 TypeScript types generated from OpenAPI. The specific generator tool is a new dependency and is approved when it is introduced.
 - **Confirmed as direction; installed and configured at deployment time:**
   - P-10 Amazon S3 (media storage), P-11 Nginx (reverse proxy), P-12 Amazon Route 53 (DNS), P-13 GitHub Actions (CI/CD), P-14 Amazon CloudWatch (monitoring), P-15 AWS Secrets Manager (secrets)
 - **Still proposed:** P-19 Terraform (T-42) and P-24 SVG illustrations (T-22).
-- **Other tools:** Linters, formatters, test tools, and the Cognito libraries (T-49) are approved one by one when they are needed.
+- **Other tools:** Linters, formatters, and test tools are approved one by one when they are needed. (The Cognito libraries are no longer needed, D-73.)
 - **Reason:** The first group is needed to start coding and to draft the schema. The second group is needed only for deployment, and all fit the AWS setup (D-05).
 
 ### D-61: Internal folder structure of `apps/web` and `apps/api`
@@ -706,7 +706,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Routes under `src/app/[locale]/` from the start, with English only for now (D-37). Locale in the URL avoids changing URLs when languages are added. This does not decide the i18n library (T-44).
   - Two route groups: `(public)` for SSG pages that are indexed (home, shoulder information, condition information, general education, information pages) and `(app)` for CSR pages that are not indexed (assessment, result, non-public rehabilitation information, history, account).
   - Admin pages are not included; the owner will design them (T-48).
-- **Backend (`apps/api`), modular monolith:**
+- **Backend (`apps/api`), modular monolith:** (Amended by D-72: the same modules are Django apps; see D-72 for the layout.)
   - Modules under `app/`: `core` (settings, database connection, shared security), `anatomy`, `clinical_knowledge`, `assessment` (including the pure engine core, D-57), `content` (versions, publication, safety disabling, media, educational content), and `accounts` (Cognito token checks, saved history, feature flags).
   - Each module uses the same parts: API routes, Pydantic schemas, SQLAlchemy models, and service logic.
   - **Module boundary:** a module never uses another module's database models directly. It calls that module's service functions.
@@ -834,6 +834,50 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Back navigation:** each step adds a browser history entry (`?step=N`), so the browser back button and the Previous button behave the same.
 - **Reason:** Resuming after a refresh without any server-side storage, while limiting exposure on shared devices.
 
+### D-72: Django with Django Ninja for the backend
+
+- **Status:** Confirmed. Date: 2026-11-26. Supersedes D-03 (framework) and the SQLAlchemy/Alembic part of D-60. Amends the backend part of D-61.
+- **Decision:**
+  - The backend is **Django** with **Django Ninja** for the REST API. It stays one deployable modular monolith (D-15) that owns all business logic and database access.
+  - **ORM and migrations:** Django ORM and Django migrations. **Psycopg** stays the PostgreSQL driver. **uv** stays the package manager (D-09).
+  - **Admin:** Django Admin is the starting point for content management (T-48): authoring, review, publication, safety disabling, and impact lookup. Admin users use Django's built-in authentication and permissions.
+  - **API:** Django Ninja uses Pydantic schemas and generates OpenAPI, so the progression contract (D-70) and the generated frontend types (D-60) are unchanged.
+  - **Layout (replaces the backend part of D-61):**
+
+    ```text
+    apps/api/
+    ├── pyproject.toml, uv.lock
+    ├── manage.py
+    ├── config/              # Django project: settings, root URLs, WSGI/ASGI
+    ├── core/                # shared helpers, no models
+    ├── anatomy/             # Django apps, one per module
+    ├── clinical_knowledge/
+    ├── assessment/          # includes engine/ (pure function core, D-57)
+    ├── content/
+    ├── accounts/
+    └── Dockerfile           # production image (later)
+    ```
+
+    Each app has `models.py`, `admin.py`, `api.py` (Ninja router), `schemas.py`, `services.py`, `migrations/`, and `tests/`.
+  - **Module boundary (updated):** models may reference models in other apps with foreign keys, because relational integrity needs them (D-57). Business logic in one app never queries another app's models directly; it calls that app's `services.py`.
+  - **Settings** are read from environment variables with Python's standard library (no extra settings package).
+- **Unchanged:** stateless engine (D-40), engine design (D-54 to D-57), versioning (D-49), API contract (D-70), PostgreSQL, Docker on EC2, Dev Container.
+- **Reason:** The backend is mostly a versioned, reviewed content system plus a small API. Django Admin, the ORM, and automatic migrations cover the largest part of the work with little custom code. Learning FastAPI is no longer a goal (owner, 2026-11-26). Django Ninja keeps the FastAPI-like API style.
+- **Trade-offs:** Django is heavier and more opinionated. The Django ORM is synchronous by default, which is fine for this workload.
+
+### D-73: Django authentication with django-allauth for optional login
+
+- **Status:** Confirmed. Date: 2026-11-26. Supersedes D-51 (Amazon Cognito). Resolves T-49.
+- **Decision:**
+  - Optional end-user login (D-50) uses **Django's authentication** with **django-allauth** for email sign-up, email verification, and password reset. Accounts still collect **email only** (D-53).
+  - Admin users and end users live in the same Django user system, separated by permissions.
+  - Saved history (D-52), consent (D-53), and feature flags (D-53) are unchanged.
+- **Our responsibilities (instead of AWS):**
+  - Passwords are stored in our database, hashed by Django. Login protection such as rate limiting is part of T-14.
+  - Sending verification and password reset emails needs an email service (T-53).
+  - Django's login uses cookies. Serving the frontend and the API under the same domain (for example `/api` routed through CloudFront) keeps this simple (T-09, T-54).
+- **Reason:** One system for users, admins, and permissions removes the Cognito integration and token verification work (T-49). Email-only optional login is well covered by django-allauth.
+
 ---
 
 ## Working Assumptions
@@ -860,8 +904,8 @@ These were discussed and recommended, but each one still needs approval from the
 | ID | Area | Proposed Technology | Notes |
 |---|---|---|---|
 | P-01 | Frontend styling | Tailwind CSS | Confirmed by D-60 |
-| P-02 | Database ORM | SQLAlchemy | Confirmed by D-60 |
-| P-03 | Database migrations | Alembic | Confirmed by D-60 |
+| P-02 | Database ORM | SQLAlchemy | Confirmed by D-60; superseded by D-72 (Django ORM) |
+| P-03 | Database migrations | Alembic | Confirmed by D-60; superseded by D-72 (Django migrations) |
 | P-04 | PostgreSQL driver | Psycopg | Confirmed by D-60 |
 | P-10 | Media storage | Amazon S3 | Confirmed as direction by D-60; set up at deployment |
 | P-11 | Reverse proxy | Nginx | Confirmed as direction by D-60; set up at deployment |
@@ -869,7 +913,7 @@ These were discussed and recommended, but each one still needs approval from the
 | P-13 | CI/CD | GitHub Actions | Confirmed as direction by D-60; set up at deployment |
 | P-14 | Monitoring | Amazon CloudWatch | Confirmed as direction by D-60; set up at deployment |
 | P-15 | Secret management | AWS Secrets Manager | Confirmed as direction by D-60; set up at deployment |
-| P-16 | API contract | OpenAPI | Confirmed by D-60 |
+| P-16 | API contract | OpenAPI | Confirmed by D-60 (generated by Django Ninja, D-72) |
 | P-17 | Frontend API types | TypeScript types generated from OpenAPI | Confirmed by D-60 (generator tool approved when introduced) |
 | P-19 | Infrastructure as code | Terraform | May be considered later. Not required for the MVP. |
 
@@ -958,7 +1002,7 @@ This is the single consolidated list of open decisions. Existing IDs are kept so
 
 The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
-**Resolved items:** T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65.
+**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65.
 
 ### Clinical Knowledge
 
@@ -1002,8 +1046,9 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | ID | Decision |
 |---|---|
 | T-04 | API design and endpoints beyond assessment progression (D-70): login and saved history, rehabilitation content, educational content, admin |
-| T-48 | Admin interface for content management: authoring, review, publication, safety disabling, and impact lookup (D-49), including how admins are authenticated. The owner will design the admin dashboard and pages later |
-| T-49 | Authentication details (D-51): frontend sign-in and backend token verification libraries (new dependencies), and Cognito region |
+| T-48 | Admin interface for content management: authoring, review, publication, safety disabling, and impact lookup (D-49). Django Admin is the starting point and admins use Django authentication (D-72, D-73); the owner will design the dashboard and pages |
+| T-53 | Email sending service for account verification and password reset (D-73), for example Amazon SES |
+| T-54 | Session cookies or tokens between the static frontend and the API, and the domain setup that supports them (D-73, related to T-09) |
 | T-09 | Production API access: CloudFront routing and domain configuration |
 | T-14 | Security, privacy, and compliance architecture and requirements |
 | T-02 | Privacy and compliance approach and applicable legal requirements for a global audience |

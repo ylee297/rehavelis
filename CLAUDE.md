@@ -22,7 +22,7 @@ Read these before starting any development work:
 ## Roles
 
 - **Claude Code:** Mainly helps with frontend development, including components and layouts, and with documentation. Helps with other implementation only when explicitly asked.
-- **Project owner:** Reviews frontend design and implementation, mainly implements the backend (FastAPI/Python), and approves all architectural and technical decisions.
+- **Project owner:** Reviews frontend design and implementation, mainly implements the backend (Django/Python), and approves all architectural and technical decisions.
 
 ## Rules
 
@@ -32,9 +32,9 @@ Read these before starting any development work:
 - Do not change architectural decisions without explicit approval from the project owner. Do not make significant architectural changes on your own.
 - Treat **proposed** technologies as not yet approved. Confirm with the project owner before using them.
 - Do not add new dependencies without approval.
-- Keep the monorepo structure: the frontend is in `apps/web` (Next.js, npm) and the backend is in `apps/api` (FastAPI, uv), both in one Git repository. `docs/`, `.devcontainer/` (D-59), `README.md`, and `CLAUDE.md` stay at the root. Do not use monorepo tooling such as Nx, Turborepo, or pnpm workspaces.
-- Follow the internal folder structure in D-61: `apps/web` uses the App Router with `src/app/[locale]/(public|app)`, `features/`, and `shared/`; `apps/api` uses modules `core`, `anatomy`, `clinical_knowledge`, `assessment`, `content`, and `accounts`. Modules call each other only through service functions.
-- Keep the backend a **modular monolith**: one deployable FastAPI application organized into functional modules. Do not introduce microservices. The module structure is confirmed in D-61.
+- Keep the monorepo structure: the frontend is in `apps/web` (Next.js, npm) and the backend is in `apps/api` (Django + Django Ninja, uv), both in one Git repository. `docs/`, `.devcontainer/` (D-59), `README.md`, and `CLAUDE.md` stay at the root. Do not use monorepo tooling such as Nx, Turborepo, or pnpm workspaces.
+- Follow the internal folder structure in D-61: `apps/web` uses the App Router with `src/app/[locale]/(public|app)`, `features/`, and `shared/`; `apps/api` (D-72) is a Django project (`config/`) with apps `core`, `anatomy`, `clinical_knowledge`, `assessment`, `content`, and `accounts`. Foreign keys across apps are allowed; business logic calls other apps only through their `services.py`.
+- Keep the backend a **modular monolith**: one deployable Django application organized into functional modules (Django apps). Do not introduce microservices. The module structure is confirmed in D-61.
 
 ### Environments and Docker
 
@@ -45,7 +45,7 @@ Read these before starting any development work:
 
 - Keep the frontend compatible with **Next.js Static Export**. Do not use features that need a running Next.js server in production.
 - Do not add Next.js runtime business APIs, such as API routes, server actions, or request-time SSR.
-- Keep all business logic in FastAPI. This includes assessment logic, conditional flows, safety screening, and result generation. Do not duplicate it in the frontend.
+- Keep all business logic in the Django backend. This includes assessment logic, conditional flows, safety screening, and result generation. Do not duplicate it in the frontend.
 - Keep frontend and backend responsibilities separate. The frontend talks to the backend only through REST APIs.
 
 ### Scope and simplicity

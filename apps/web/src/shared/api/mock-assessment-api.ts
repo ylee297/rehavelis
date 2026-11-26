@@ -3,7 +3,7 @@
 // Loaded only in `next dev` when NEXT_PUBLIC_API_BASE_URL is not set.
 // It follows the API contract with a FIXED SCRIPT and PLACEHOLDER text so the
 // screens can be built before the backend exists. It contains no clinical
-// logic and no clinical content. The real engine runs in FastAPI.
+// logic and no clinical content. The real engine runs in the Django backend.
 
 import { ApiError, type AssessmentApi } from "./assessment-client";
 import {
