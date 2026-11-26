@@ -750,6 +750,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Decision:** The body illustrations follow the style of the owner's reference image: a dark background, a simplified muscular figure, flat gray muscle regions, and white outlines, with front and back views side by side (D-64).
 - **Reference only:** The reference image is not used as artwork and must not be reproduced exactly. Our own illustrations are made in this style. The final artwork is still acquired later (T-34, Deferred); until then, placeholder shapes in this style are used.
 - **Interaction note:** The figure is drawn with muscle regions, but users select regions and pain areas, never individual muscles (FR-BM-6, D-28). Hit areas stay separate from the artwork (D-63).
+- **Current artwork (2026-11-26):** A placeholder figure drawn in code for this project (`apps/web/src/features/body-map/figure.tsx`) is used for now. The owner accepted it as temporary; the final illustrations are acquired later (T-34) and replace the artwork layer only, without changing the hit areas.
 - **Reason:** The owner chose this reference as the direction.
 
 ### D-66: PostgreSQL 18 and pinned development images
