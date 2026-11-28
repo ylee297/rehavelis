@@ -54,6 +54,7 @@ The monorepo does not merge the frontend and backend into one application. The m
 | Clinical knowledge | Shared Clinical Knowledge Base (composition D-34, architecture D-46) |
 | Knowledge and assessment version numbers | MAJOR.MINOR.PATCH (D-49, D-52) |
 | User authentication (optional login) | Django authentication + django-allauth (D-73) |
+| Cross-origin API access | django-cors-headers, `/api/` only, origins from environment (D-75) |
 | Database | PostgreSQL |
 | Cloud provider | AWS |
 | Repository architecture | Single Git monorepo |

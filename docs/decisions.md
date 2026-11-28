@@ -894,6 +894,12 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - `assessment`: AssessmentDefinition (one per region), AssessmentVersion (max tests, offered pain locations, pinned knowledge versions), AssessmentQuestion, AssessmentStep, SafetyRule, ResultText.
   - `content`: MediaAsset.
 
+### D-75: CORS with django-cors-headers
+
+- **Status:** Confirmed. Date: 2026-11-26. Chosen by the owner over a small custom middleware.
+- **Decision:** The API allows cross-origin calls from the static frontend with **django-cors-headers**, only for `/api/` paths. Allowed origins come from the `DJANGO_CORS_ALLOWED_ORIGINS` environment variable; in development (`DJANGO_DEBUG=1`) the default is `http://localhost:3000`. Production origins are set with the domain setup (T-09, T-54).
+- **Reason:** The standard, maintained package covers every CORS case, including the preflight requests the JSON `POST` needs.
+
 ---
 
 ## Working Assumptions
