@@ -412,7 +412,7 @@ PostgreSQL is the source of truth for assessment content and clinical knowledge.
 - The in-progress assessment (answers, progress, and content version) is stored in the user's **browser**, so the user can continue after a refresh or after closing the tab.
 - The backend processes the submitted answers, evaluates the assessment, and returns the next step or the result.
 - For anonymous users, answers, sessions, results, and history are **not** persisted in PostgreSQL.
-- **Optional login (D-50):** logged-in users can save completed results on the server and view them later. The engine stays stateless; saving a result is a separate step. Authentication uses Django authentication with django-allauth (D-73); email sending (T-53) and cookies or tokens across the frontend and API domain (T-54) are open. Saved results hold references only (result, assessment version, date), use random IDs, are kept one year, and can be deleted by the user (D-52). Feature flags are served by the backend and re-checked there; accounts collect email only; consent is asked before the first save (D-53). Remaining details: T-49 (libraries, region). Feature flags only hide UI; restricted features must be enforced by the backend.
+- **Optional login (D-50):** logged-in users can save completed results on the server and view them later. The engine stays stateless; saving a result is a separate step. Authentication uses Django authentication with django-allauth (D-73); session cookies on the shared domain (D-78); email sending (T-53) and how the frontend uses allauth (T-54) are open. Saved results hold references only (result, assessment version, date), use random IDs, are kept one year, and can be deleted by the user (D-52). Feature flags are served by the backend and re-checked there; accounts collect email only; consent is asked before the first save (D-53). Remaining details: T-49 (libraries, region). Feature flags only hide UI; restricted features must be enforced by the backend.
 - If the stored content version has been disabled for safety, resuming must not continue with it.
 
 Sensitive assessment data must not be persisted by accident through server logs or caching. Browser storage (D-71): `localStorage`, in-progress data only (region, pain location, version, responses), deleted 24 hours after the last progress and when the assessment ends or restarts, with a resume prompt and a short notice. The detailed privacy and security architecture is **TBD**.
@@ -618,7 +618,17 @@ Users / Search Engines
                           Amazon RDS for PostgreSQL
 ```
 
-The diagram shows the proposed request path. Whether API traffic goes through CloudFront is still **TBD** (see T-09). Nginx as a reverse proxy on EC2 is still **Proposed**.
+The frontend and the API share one domain (D-78). CloudFront routes by path:
+
+| Path | Origin | CloudFront behavior |
+|---|---|---|
+| `/*` (default) | Amazon S3 | Static Export files, cached |
+| `/api/*`, `/admin/*` | EC2 through Nginx (CloudFront VPC origin) | Caching disabled, all methods, all viewer headers (including Host), cookies, and query strings forwarded |
+
+- HTTP is redirected to HTTPS, and HSTS is added by a CloudFront response headers policy.
+- EC2 has no public IP and accepts traffic only from CloudFront. Nginx sets `X-Forwarded-Proto` from `CloudFront-Forwarded-Proto` and serves Django's static files at `/api/static/`.
+- The browser sees one origin, so production needs no CORS, and Django's session cookies and CSRF work as they are (D-73).
+- The domain name, certificates, and DNS records are set up at deployment (T-15).
 
 **Frontend**
 

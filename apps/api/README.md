@@ -21,3 +21,20 @@ Assessment versions are published from Django Admin (D-77): on a draft, run
 "Collect knowledge", review the pinned lists, then run "Publish". Publication
 is refused with a list of reasons when the draft fails its checks
 (`assessment/publication.py`).
+
+## Production settings (D-78)
+
+Production runs behind CloudFront and Nginx on the frontend's domain
+(`/api/*` and `/admin/*`). With `DJANGO_DEBUG` unset, cookies are `Secure` and
+HTTPS is read from `X-Forwarded-Proto`, which Nginx must set from CloudFront.
+
+| Variable | Production value |
+|---|---|
+| `DJANGO_SECRET_KEY` | A secret (never committed) |
+| `DJANGO_ALLOWED_HOSTS` | The public domain |
+| `DJANGO_CORS_ALLOWED_ORIGINS` | Empty (same origin) |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | Empty, unless CloudFront does not forward Host |
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Amazon RDS |
+
+Check with `DJANGO_DEBUG=0 uv run python manage.py check --deploy`.
+Static files are collected with `collectstatic` and served by Nginx at `/api/static/`.

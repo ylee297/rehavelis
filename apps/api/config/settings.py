@@ -24,12 +24,24 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1" if DEBUG else "")
 
-# The static frontend calls the API from another origin in development (D-70).
-# Production origins are set with the domain setup (T-09).
+# The static frontend calls the API from another origin in development only (D-75).
+# In production the frontend and the API share one domain, so no origin is
+# allowed by default (D-78).
 CORS_ALLOWED_ORIGINS = env_list(
     "DJANGO_CORS_ALLOWED_ORIGINS", "http://localhost:3000" if DEBUG else ""
 )
 CORS_URLS_REGEX = r"^/api/.*$"
+
+# Production runs behind CloudFront and Nginx on the frontend's domain (D-78).
+# CloudFront ends HTTPS; Nginx overwrites X-Forwarded-Proto from CloudFront's
+# CloudFront-Forwarded-Proto header, so Django can trust it.
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # CloudFront redirects HTTP to HTTPS and adds HSTS (response headers policy).
+    SILENCED_SYSTEM_CHECKS = ["security.W004", "security.W008"]
+CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 
 
 # Applications: Django, allauth (D-73), and one Django app per module (D-72).
@@ -133,7 +145,8 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (used by Django Admin).
+# Static files (used by Django Admin). Served under /api/ so the one CloudFront
+# route to the backend covers them; Nginx serves STATIC_ROOT in production (D-78).
 
-STATIC_URL = "static/"
+STATIC_URL = "api/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"

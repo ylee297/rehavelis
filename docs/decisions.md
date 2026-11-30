@@ -898,7 +898,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 ### D-75: CORS with django-cors-headers
 
 - **Status:** Confirmed. Date: 2026-11-26. Chosen by the owner over a small custom middleware.
-- **Decision:** The API allows cross-origin calls from the static frontend with **django-cors-headers**, only for `/api/` paths. Allowed origins come from the `DJANGO_CORS_ALLOWED_ORIGINS` environment variable; in development (`DJANGO_DEBUG=1`) the default is `http://localhost:3000`. Production origins are set with the domain setup (T-09, T-54).
+- **Decision:** The API allows cross-origin calls from the static frontend with **django-cors-headers**, only for `/api/` paths. Allowed origins come from the `DJANGO_CORS_ALLOWED_ORIGINS` environment variable; in development (`DJANGO_DEBUG=1`) the default is `http://localhost:3000`. Production origins are set with the domain setup (T-09, T-54). *Since D-78, production uses one domain and needs no CORS origin; CORS is for development only.*
 - **Reason:** The standard, maintained package covers every CORS case, including the preflight requests the JSON `POST` needs.
 
 ### D-76: Contraindications excluded from the MVP
@@ -929,6 +929,20 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **No return to draft:** A released version can never go back to draft. `published_at` and `disabled_at` are set automatically.
   - **Impact lookup:** Each knowledge version's admin page lists the assessment versions that pin it, read-only.
 - **Reason:** D-49's rules were stated but not enforced: any status could be set by hand, and a disabled knowledge item did not block the assessments that used it. The checks cover structure and integrity only, not clinical content.
+
+### D-78: Production API on the frontend's domain through CloudFront
+
+- **Status:** Confirmed (resolves T-09). Date: 2026-11-29. Proposed by Claude Code and accepted by the owner as recommended. The real domain name, certificates (ACM), and Route 53 records are set up with deployment (T-15).
+- **Decision:**
+  - **One domain, split by path.** One CloudFront distribution serves the site. The default behavior goes to S3 (Static Export, D-19). `/api/*` and `/admin/*` go to the backend on EC2 through Nginx (D-60).
+  - **CloudFront behaviors for `/api/*` and `/admin/*`:** caching disabled; all HTTP methods allowed; all viewer headers (including Host), cookies, and query strings forwarded to the origin; HTTP redirected to HTTPS. Responses are never cached, which also keeps assessment data out of caches.
+  - **Response headers policy:** CloudFront adds HSTS for the whole site.
+  - **Origin access:** CloudFront reaches EC2 through **CloudFront VPC origins**. EC2 has no public IP and accepts traffic only from CloudFront, so no origin certificate or load balancer is needed. The exact setup is checked against the AWS documentation at deployment. Fallback: a public EC2 that allows only CloudFront's IP ranges, with its own certificate on Nginx.
+  - **Nginx** sets `X-Forwarded-Proto` from CloudFront's `CloudFront-Forwarded-Proto` header, overwriting any value from the client. It serves Django's collected static files.
+  - **Django (production, `DJANGO_DEBUG` not `1`):** trusts `X-Forwarded-Proto` for HTTPS; session and CSRF cookies are `Secure`; `DJANGO_ALLOWED_HOSTS` is the public domain; no CORS origin is allowed by default; `DJANGO_CSRF_TRUSTED_ORIGINS` is available but not needed when Host is forwarded. HTTPS redirect and HSTS are left to CloudFront, so those two deploy checks are silenced in settings with that reason.
+  - **Static files:** Django's static files (Django Admin) are served under `/api/static/`, so the `/api/*` behavior covers them.
+  - **Frontend:** a production build calls the API with same-origin paths (`/api/v1/...`). `NEXT_PUBLIC_API_BASE_URL` is used in development only (D-70); CORS (D-75) is for development only.
+- **Reason:** One origin for the browser means Django's default session cookies and CSRF work without cross-origin setup (D-73, T-54), JSON `POST` requests need no CORS preflight, and the backend is not exposed to the internet. Option B (`api.` subdomain to EC2) was simpler infrastructure but needed credentialed CORS, cross-origin CSRF settings, a preflight on every step, and a publicly exposed backend.
 
 ---
 
@@ -1102,8 +1116,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | T-04 | API design and endpoints beyond assessment progression (D-70): login and saved history, rehabilitation content, educational content, admin |
 | T-48 | Admin interface for content management: authoring, review, publication, safety disabling, and impact lookup (D-49). Django Admin is the starting point and admins use Django authentication (D-72, D-73); the owner will design the dashboard and pages |
 | T-53 | Email sending service for account verification and password reset (D-73), for example Amazon SES |
-| T-54 | Session cookies or tokens between the static frontend and the API, and the domain setup that supports them (D-73, related to T-09) |
-| T-09 | Production API access: CloudFront routing and domain configuration |
+| T-54 | How the static frontend uses django-allauth for login (for example allauth's headless API in browser mode, or Django-rendered account pages) and how it sends the CSRF token. Cookies and domain are settled by D-78: Django session cookies on the shared domain (D-73) |
 | T-14 | Security, privacy, and compliance architecture and requirements |
 | T-02 | Privacy and compliance approach and applicable legal requirements for a global audience |
 | T-15 | Environment configuration (including staging) and deployment workflows |

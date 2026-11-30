@@ -19,4 +19,7 @@ npm run lint
   Restart `npm run dev` after changing it. The API needs placeholder content
   (`uv run python manage.py seed_placeholder` in `apps/api`).
 - Without it, `npm run dev` uses a development-only mock with placeholder content (D-70).
-  A production build without it fails on purpose.
+- A production build without it calls the API on the same domain (`/api/v1/...`),
+  as CloudFront routes `/api/*` to the backend (D-78). Production builds must not
+  set it. `.env.local` also applies to `npm run build`, so a local build made with
+  it calls `localhost:8000`.

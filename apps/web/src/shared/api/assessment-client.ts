@@ -75,9 +75,10 @@ function httpApi(baseUrl: string): AssessmentApi {
 let api: Promise<AssessmentApi> | null = null;
 
 /**
- * Real API when NEXT_PUBLIC_API_BASE_URL is set. In development without a
- * backend, a mock with placeholder content is loaded instead. A production
- * build without an API URL fails loudly rather than shipping the mock.
+ * Real API at NEXT_PUBLIC_API_BASE_URL when it is set (development against
+ * Django). In production the API shares the site's domain under /api (D-78),
+ * so a production build without it uses same-origin paths. In development
+ * without it, a mock with placeholder content is loaded; the mock never ships.
  */
 export function getAssessmentApi(): Promise<AssessmentApi> {
   if (api) return api;
@@ -87,7 +88,7 @@ export function getAssessmentApi(): Promise<AssessmentApi> {
   } else if (process.env.NODE_ENV === "development") {
     api = import("./mock-assessment-api").then((m) => m.mockAssessmentApi);
   } else {
-    api = Promise.reject(new Error("NEXT_PUBLIC_API_BASE_URL is not set"));
+    api = Promise.resolve(httpApi(""));
   }
   return api;
 }
