@@ -18,6 +18,9 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       DJANGO_DEBUG: "1"
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+      # Optional Google sign-in for development (D-80). Empty: Google is not offered.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     depends_on:
       db:
         condition: service_healthy

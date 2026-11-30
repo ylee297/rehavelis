@@ -14,6 +14,7 @@ import {
   errorsFor,
   formErrors,
 } from "./form-parts";
+import { GoogleButton } from "./google-button";
 import { safeReturnPath } from "./return-path";
 import { applyOutcome } from "./session";
 
@@ -60,6 +61,7 @@ export function LoginForm({ locale }: { locale: string }) {
       title="Log in"
       intro="Save your results and see them later. You can use everything without an account."
     >
+      <GoogleButton locale={locale} next={next} />
       <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
         <EmailField value={email} onChange={setEmail} errors={errorsFor(errors, "email")} autoFocus />
         <PasswordField value={password} onChange={setPassword} errors={errorsFor(errors, "password")} />

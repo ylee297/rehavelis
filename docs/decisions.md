@@ -597,7 +597,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 
 - **Status:** Confirmed (resolves former T-50 and T-51, and the account data part of T-49). Date: 2026-11-25. Proposed by Claude Code and accepted by the owner as recommended.
 - **Feature flags (T-50):** The backend keeps the list of flags (in the database or configuration) and serves it through an API. The frontend loads the flags at startup and shows or hides screens by login state. Any restricted feature is checked again by the backend with the same flag. No external flag service or new dependency in the MVP; a managed service can be considered later if the number of flags grows.
-- **Account data (T-49):** Email only.
+- **Account data (T-49):** Email only. *Amended by D-80: Google sign-in also stores the Google account ID that links the login.*
 - **Consent (T-51):** Before a user saves a result for the first time, the platform asks for explicit consent, explaining that results are kept for one year and can be deleted at any time. A user who declines can still use every other feature; results are just not saved.
 - **Reason:** Smallest amount of personal data, no new services, and flags that can change without a redeploy.
 
@@ -961,6 +961,19 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - The password reset request shows the same text whether or not an account exists.
   - allauth cannot resend a verification link on request; logging in again with an unverified address sends a new one (rate limited).
 - **Not in this step:** saved results and account deletion (D-52), consent (D-53), and feature flags (D-53). The email service stays open (T-53); development prints emails to the console.
+
+### D-80: Sign in with Google
+
+- **Status:** Confirmed. Date: 2026-11-30. The owner approved the new dependency and accepted the recommendations below.
+- **Decision:**
+  - **Dependency:** `django-allauth[socialaccount]`, which adds `oauthlib`, `requests`, and `pyjwt[crypto]`.
+  - **Flow:** "Continue with Google" on the log-in and sign-up screens starts allauth's headless provider flow (a form POST with the CSRF token to `/api/auth/browser/v1/auth/provider/redirect`). Google returns to `/api/accounts/google/login/callback/` (inside `/api/*`, D-78), and the backend sends the user to `/{locale}/account/google/`, which reads the session and returns to the earlier page. Errors come back as `?error=`.
+  - **Credentials:** `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` come from the environment and are never committed. Without them, the backend does not offer Google and the button is hidden.
+  - **Data (amends D-53):** only the `openid` and `email` scopes, so Google sends no name or picture. Stored: the user's email (as for email accounts) and the Google account ID that links the login. Of the provider data, only `sub`, `email`, and `email_verified` are kept. OAuth tokens are not stored.
+  - **Same email:** a Google login whose verified email already has an account logs into that account and links Google to it. allauth removes a password set by someone who never verified that email, so an unverified sign-up cannot take the account over.
+  - Google accounts need no verification email, because Google has verified the address.
+- **Before public release:** the privacy policy names Google as a sign-in option (T-02), Google's OAuth consent screen is published, and the button follows Google's sign-in branding guidelines.
+- **Reason:** A common, low-effort way to sign in, using the existing allauth setup and the same session cookies (D-79).
 - **Reason:** The frontend owns every user-facing screen, the account pages share the app's design and locale structure, and the login API fits the existing `/api/*` route without new infrastructure. Option B (allauth's Django-rendered pages) needed less frontend work but a second look and feel, separate translations, and another CloudFront route.
 
 ---

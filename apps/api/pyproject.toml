@@ -5,7 +5,7 @@ description = "Rehavelis backend: Django + Django Ninja modular monolith (D-72).
 requires-python = ">=3.15"
 dependencies = [
     "django>=6.1.3",
-    "django-allauth>=65.23.0",
+    "django-allauth[socialaccount]>=65.23.0",
     "django-cors-headers>=4.9.0",
     "django-ninja>=1.8.0",
     "psycopg[binary]>=3.3.9",

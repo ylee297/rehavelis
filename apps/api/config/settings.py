@@ -61,6 +61,8 @@ INSTALLED_APPS = [
     "allauth",
     "allauth.account",
     "allauth.headless",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
     "anatomy",
     "clinical_knowledge",
     "assessment",
@@ -154,7 +156,31 @@ HEADLESS_FRONTEND_URLS = {
     "account_reset_password": f"{FRONTEND_URL}/en/account/reset-password/",
     "account_reset_password_from_key": f"{FRONTEND_URL}/en/account/reset-password/key/?key={{key}}",
     "account_signup": f"{FRONTEND_URL}/en/account/signup/",
+    "socialaccount_login_error": f"{FRONTEND_URL}/en/account/login/",
 }
+
+# Google sign-in (D-80). The client ID and secret come from the environment and
+# are never committed. Without them, Google is not offered.
+GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
+GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
+SOCIALACCOUNT_PROVIDERS = {
+    "google": {
+        # Email only (D-53): no profile scope, so no name or picture is requested.
+        "SCOPE": ["openid", "email"],
+        "AUTH_PARAMS": {"prompt": "select_account"},
+        "APPS": (
+            [{"client_id": GOOGLE_CLIENT_ID, "secret": GOOGLE_CLIENT_SECRET, "key": ""}]
+            if GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
+            else []
+        ),
+    }
+}
+# A Google login with a verified email that already has an account logs into
+# that account and links Google to it. allauth removes a password set by someone
+# who never verified that email, so an unverified sign-up cannot take it over.
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_STORE_TOKENS = False
 
 # The email service is still open (T-53). In development, emails are printed
 # to the console instead of being sent.

@@ -36,7 +36,16 @@ HTTPS is read from `X-Forwarded-Proto`, which Nginx must set from CloudFront.
 | `DJANGO_CORS_ALLOWED_ORIGINS` | Empty (same origin) |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | Empty, unless CloudFront does not forward Host |
 | `DJANGO_FRONTEND_URL` | Empty: account email links use the request's domain (D-79) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | The production Google OAuth client (D-80). Empty hides Google |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Amazon RDS |
 
 Check with `DJANGO_DEBUG=0 uv run python manage.py check --deploy`.
 Static files are collected with `collectstatic` and served by Nginx at `/api/static/`.
+
+## Google sign-in (D-80)
+
+Optional. Put a Google OAuth client in `.devcontainer/.env` (`GOOGLE_CLIENT_ID`,
+`GOOGLE_CLIENT_SECRET`) and rebuild the Dev Container. Authorized redirect URIs:
+
+- Development: `http://localhost:8000/api/accounts/google/login/callback/`
+- Production: `https://<domain>/api/accounts/google/login/callback/`

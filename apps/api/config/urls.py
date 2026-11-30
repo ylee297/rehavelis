@@ -10,4 +10,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/", api.urls),
     path("api/auth/", include("allauth.headless.urls")),
+    # Provider callbacks only (HEADLESS_ONLY), for example
+    # /api/accounts/google/login/callback/ (D-80).
+    path("api/accounts/", include("allauth.urls")),
 ]

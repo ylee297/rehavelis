@@ -72,7 +72,49 @@ async function call(path: string, method: string, body?: unknown): Promise<AuthO
   }
 }
 
+/** Sign-in providers the backend offers (only those with credentials configured, D-80). */
+async function providers(): Promise<string[]> {
+  try {
+    const response = await fetch(`${baseUrl()}/config`, { credentials: "include" });
+    const json = (await response.json()) as {
+      data?: { socialaccount?: { providers?: { id: string }[] } };
+    };
+    return (json.data?.socialaccount?.providers ?? []).map((p) => p.id);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Leave the site for the provider's sign-in page. allauth expects a regular
+ * form POST (a full page navigation, not fetch), protected by the CSRF token.
+ * The provider sends the user back to `callbackUrl` afterwards.
+ */
+async function startProviderLogin(provider: string, callbackUrl: string) {
+  if (!readCsrfToken()) await fetch(`${baseUrl()}/config`, { credentials: "include" });
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = `${baseUrl()}/auth/provider/redirect`;
+  const fields = {
+    provider,
+    callback_url: callbackUrl,
+    process: "login",
+    csrfmiddlewaretoken: readCsrfToken() ?? "",
+  };
+  for (const [name, value] of Object.entries(fields)) {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = value;
+    form.appendChild(input);
+  }
+  document.body.appendChild(form);
+  form.submit();
+}
+
 export const authApi = {
+  providers,
+  startProviderLogin,
   session: () => call("/auth/session", "GET"),
   login: (email: string, password: string) => call("/auth/login", "POST", { email, password }),
   signup: (email: string, password: string) => call("/auth/signup", "POST", { email, password }),
