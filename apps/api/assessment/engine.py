@@ -208,7 +208,7 @@ def _decide(snapshot: Snapshot, pain_location: str, responses: list[Response]) -
             return _present(snapshot, step)
 
     # 3. Test loop: ordered list plus skipping (D-55).
-    #    Contraindication checks (D-55, FR-AE-3) are postponed (T-55).
+    #    Contraindication checks (D-55) are excluded from the MVP (D-76).
     states = candidate_states(snapshot, pain_location, responses)
     tests_done = sum(1 for key in answered if key in snapshot.tests)
     remaining = {key for key, state in states.items() if state != WEAKENED}

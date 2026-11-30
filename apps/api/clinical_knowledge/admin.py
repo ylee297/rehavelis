@@ -11,7 +11,6 @@ IDENTITIES = [
     models.PainLocationLink,
     models.AlternativeSourceLink,
     models.Exercise,
-    models.Contraindication,
 ]
 VERSIONS = [
     models.ConditionVersion,
@@ -20,8 +19,8 @@ VERSIONS = [
     models.PainLocationLinkVersion,
     models.AlternativeSourceLinkVersion,
     models.ExerciseVersion,
-    models.ContraindicationVersion,
 ]
+# Contraindication tables stay but are not shown: excluded from the MVP (D-76).
 
 
 class IdentityAdmin(admin.ModelAdmin):

@@ -619,7 +619,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Ordered list plus skipping:** Each assessment has a reviewed, data-defined order of tests (and questions). The engine follows that order and skips items that cannot change anything (D-26 combined approach).
   - **Skipping rule:** A test is skipped when no interpretation rule links it to any remaining candidate condition. The engine decides this from rule data only.
   - **Telling candidates apart:** When several conditions are supported (D-54), tests with rules for two or more of the supported conditions are presented first.
-  - **Contraindications:** Before any test is presented, the engine checks its contraindications against the responses so far, including safety screening. A test whose contraindication applies is never presented (FR-AE-3). *The engine check is postponed by the owner (2026-11-26); the contraindication tables stay (D-74). See T-55.*
+  - **Contraindications:** Before any test is presented, the engine checks its contraindications against the responses so far, including safety screening. A test whose contraindication applies is never presented (FR-AE-3). *Excluded from the MVP by the owner (2026-11-29, D-76) until reviewed criteria exist; the contraindication tables stay (D-74). See T-55.*
   - **Tests that are hard to do alone (D-43):** The user is not asked to perform the test. The platform recommends a professional, records the test as "not performed (professional recommended)", and repeats this note on the result screen. It produces no finding.
   - **Questions:** Questions produce findings (D-42) and are selected the same way. The order puts tests first; questions are included only when clinically necessary (FR-UX-2, FR-UX-3).
   - **Maximum number of tests:** Each assessment has a maximum number of tests as data. Reaching it hands over to the completion decision (T-20). This is a product setting for the user experience, not a clinical score. The value is set with the content.
@@ -900,6 +900,19 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Decision:** The API allows cross-origin calls from the static frontend with **django-cors-headers**, only for `/api/` paths. Allowed origins come from the `DJANGO_CORS_ALLOWED_ORIGINS` environment variable; in development (`DJANGO_DEBUG=1`) the default is `http://localhost:3000`. Production origins are set with the domain setup (T-09, T-54).
 - **Reason:** The standard, maintained package covers every CORS case, including the preflight requests the JSON `POST` needs.
 
+### D-76: Contraindications excluded from the MVP
+
+- **Status:** Confirmed. Date: 2026-11-29. Decided by the owner.
+- **Context:** Contraindication checks (D-55) need clinical criteria: which responses make which test or exercise unsafe. These criteria are clinical content. They cannot be set by Claude Code or the owner, and no source or reviewer exists yet (DF-01, T-06).
+- **Decision:**
+  - Contraindication checks are **not part of the MVP**. They are added when reviewed criteria are available.
+  - The `Contraindication` tables and the `AssessmentVersion.contraindications` relation stay in the schema (D-74) but are hidden from Django Admin. The engine and the frontend do not use them.
+  - How a contraindication is triggered stays open (T-55).
+- **Consequences:**
+  - Mandatory safety screening and safety stops (D-56) are unchanged and still run before any test.
+  - Tests that are hard to do alone (D-43) remain the way to keep risky tests from being performed by the user.
+  - Before public release, the owner must confirm with the clinical reviewers (T-06) whether the MVP can launch without contraindication checks.
+
 ---
 
 ## Working Assumptions
@@ -1043,7 +1056,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
 | ID | Decision |
 |---|---|
-| T-55 | How a contraindication is triggered by responses and checked before a test is presented (D-55, FR-AE-3). Postponed by the owner on 2026-11-26: the `Contraindication` tables are kept (D-74), but the engine does not check them yet |
+| T-55 | How a contraindication is triggered by responses and checked before a test or exercise is presented (D-55). Excluded from the MVP (D-76): revisit when reviewed criteria are available from DF-01 and T-06. Recommended starting point when revisited: an assessment-version rule in the style of `SafetyRule` ("if question X has answer Y, apply contraindication C") |
 
 ### Clinical Data and Content
 

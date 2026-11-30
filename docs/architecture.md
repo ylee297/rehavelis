@@ -476,7 +476,7 @@ Anatomical structures belong to Anatomy. Classification starts minimal and flat 
 
 - A reviewed, data-defined order of tests and questions; the engine skips items with no rules for any remaining candidate.
 - When several conditions are supported, tests with rules for two or more of them come first.
-- Contraindications are checked before every test; a contraindicated test is never shown. *Postponed by the owner on 2026-11-26 (T-55): neither the engine nor the frontend checks them yet.*
+- Contraindications are checked before every test; a contraindicated test is never shown. *Excluded from the MVP (D-76) until reviewed criteria exist; the tables stay but are hidden, and neither the engine nor the frontend checks them (T-55).*
 - Hard-to-do-alone tests are recorded as "not performed (professional recommended)" and noted on the result.
 - Questions use the same mechanism, after tests. A per-assessment maximum number of tests hands over to the completion decision.
 

@@ -201,6 +201,7 @@ The following priorities have been identified. No specific numerical targets hav
 - Camera-based movement analysis
 - More specific results than general categories, after the platform is validated and physicians are involved. This would require revisiting FR-AR-2 (D-45).
 - Payment functionality
+- Contraindication checks before tests and exercises, until reviewed criteria are available (D-76). Safety screening is still in scope.
 
 ## 7. Clinical Safety Considerations
 

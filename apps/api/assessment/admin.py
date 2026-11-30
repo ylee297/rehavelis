@@ -37,8 +37,9 @@ class AssessmentVersionAdmin(VersionedAdminMixin, admin.ModelAdmin):
         "location_links",
         "alternative_links",
         "exercises",
-        "contraindications",
     )
+    # Contraindications are excluded from the MVP (D-76); the table stays.
+    exclude = ("contraindications",)
     inlines = [StepInline, ResultTextInline]
 
 

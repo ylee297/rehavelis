@@ -89,5 +89,10 @@ class VersionedAdminMixin:
         readonly = list(super().get_readonly_fields(request, obj))
         if obj is not None and obj.status != VersionStatus.DRAFT:
             fields = [*obj._meta.concrete_fields, *obj._meta.many_to_many]
-            readonly += [f.name for f in fields if f.editable and f.attname not in STATUS_FIELDS]
+            hidden = set(self.exclude or ())
+            readonly += [
+                f.name
+                for f in fields
+                if f.editable and f.attname not in STATUS_FIELDS and f.name not in hidden
+            ]
         return readonly
