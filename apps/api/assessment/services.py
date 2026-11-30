@@ -16,6 +16,17 @@ from .models import AssessmentStep, AssessmentVersion, SafetyRule
 
 VERSION_PATTERN = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 
+# Relations through which an assessment version pins knowledge versions (D-49).
+PINNED_RELATIONS = (
+    "conditions",
+    "tests",
+    "rules",
+    "location_links",
+    "alternative_links",
+    "exercises",
+    "contraindications",
+)
+
 
 class AssessmentNotFound(Exception):
     pass
@@ -30,16 +41,14 @@ class ContentError(Exception):
 
 
 def current_version(region_key: str) -> AssessmentVersion:
-    version = (
-        AssessmentVersion.objects.filter(
-            item__region__key=region_key, status=VersionStatus.PUBLISHED
-        )
-        .order_by("-major", "-minor", "-patch")
-        .first()
-    )
-    if version is None:
-        raise AssessmentNotFound
-    return version
+    """The highest published version that uses no knowledge disabled for safety."""
+    published = AssessmentVersion.objects.filter(
+        item__region__key=region_key, status=VersionStatus.PUBLISHED
+    ).order_by("-major", "-minor", "-patch")
+    for version in published:
+        if not disabled_knowledge(version):
+            return version
+    raise AssessmentNotFound
 
 
 def pinned_version(region_key: str, version: str) -> AssessmentVersion:
@@ -53,9 +62,20 @@ def pinned_version(region_key: str, version: str) -> AssessmentVersion:
     ).first()
     if found is None or found.status == VersionStatus.DRAFT:
         raise AssessmentNotFound
-    if found.status == VersionStatus.DISABLED:
+    if found.status == VersionStatus.DISABLED or disabled_knowledge(found):
         raise VersionDisabled
     return found
+
+
+def disabled_knowledge(version: AssessmentVersion) -> list[str]:
+    """Pinned knowledge versions disabled for safety. Any of them blocks the version (D-49)."""
+    return [
+        f"{relation}: {pinned.item.key} {pinned.version}"
+        for relation in PINNED_RELATIONS
+        for pinned in getattr(version, relation)
+        .filter(status=VersionStatus.DISABLED)
+        .select_related("item")
+    ]
 
 
 def pain_location_options(version: AssessmentVersion) -> list[dict[str, str]]:

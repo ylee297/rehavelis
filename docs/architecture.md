@@ -305,7 +305,7 @@ Principles:
 - The Shared Clinical Knowledge Base (§ 8.2) adds a further requirement. Changes to shared clinical knowledge must not silently change how already-published assessments behave.
 - **Confirmed (D-49):** Assessment versions pin the exact versions of the shared knowledge they use (formerly proposed as P-25).
 
-The detailed versioning schema, entity-level versioning, dependency management, and publication mechanism are **TBD**.
+A first versioning schema (D-74) and the publication mechanism (D-77) are implemented. The final schema is still **TBD** (T-03), and automatic PATCH updates are deferred (T-56).
 
 ### 7.3 Pain Location and Underlying Conditions (Confirmed)
 
@@ -459,7 +459,7 @@ Anatomical structures belong to Anatomy. Classification starts minimal and flat 
 - One shared space for all clinical knowledge. Body regions are tags, not partitions.
 - The context of an interpretation rule uses fixed fields. In the MVP: body region and, when needed, pain location.
 - Each knowledge item has its own version and review status (Draft → Published → Archived), numbered MAJOR.MINOR.PATCH (D-49).
-- **Pinning and publication (D-49):** the system collects applicable items for a draft, reviewers confirm, and the item list with exact versions is frozen at publication. An assessment can be published only when all its items are Published. A separate "disabled for safety" state blocks every assessment version that uses the item version immediately. Impact lookup is admin-only (admin interface T-48). MAJOR changes meaning and MINOR adds content; both are adopted only through a new assessment version. PATCH changes only non-logic text, is reviewer-confirmed, and is followed automatically. Educational content uses the same version flow.
+- **Pinning and publication (D-49):** the system collects applicable items for a draft, reviewers confirm, and the item list with exact versions is frozen at publication. An assessment can be published only when all its items are Published. A separate "disabled for safety" state blocks every assessment version that uses the item version immediately. Impact lookup is admin-only (admin interface T-48). MAJOR changes meaning and MINOR adds content; both are adopted only through a new assessment version. PATCH changes only non-logic text, is reviewer-confirmed, and is followed automatically. Educational content uses the same version flow. *Implemented as Django Admin actions "Collect knowledge" and "Publish" with pre-publication checks (D-77); automatic PATCH updates are deferred (T-56).*
 - Clinically meaningful relationships (pain location to condition, alternative sources, interpretation rules) are knowledge items with their own evidence, review, and version. Simple links are plain links.
 - Tests and conditions are shared, not copied. Differences between regions go into rule context.
 - The MVP fills in shoulder content only.

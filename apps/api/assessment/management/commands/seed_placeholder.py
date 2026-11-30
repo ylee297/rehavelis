@@ -18,6 +18,7 @@ from assessment.models import (
     ResultText,
     SafetyRule,
 )
+from assessment.publication import collect_knowledge, publish
 from clinical_knowledge.models import (
     Condition,
     ConditionVersion,
@@ -84,67 +85,58 @@ class Command(BaseCommand):
             for key, label in OBSERVATIONS
         }
 
-        conditions, condition_versions = {}, []
+        conditions = {}
         for suffix in ("a", "b"):
             item = Condition.objects.create(key=f"placeholder-condition-{suffix}")
             item.regions.add(region)
             conditions[suffix] = item
-            condition_versions.append(
-                ConditionVersion.objects.create(
-                    item=item,
-                    display_name=f"Placeholder condition {suffix.upper()}",
-                    clinical_name=f"Placeholder condition {suffix.upper()}",
-                    description="Placeholder description. Real conditions come from clinical "
-                    "review.",
-                    criteria_params={"min_tests": 2},
-                    **published,
-                )
+            ConditionVersion.objects.create(
+                item=item,
+                display_name=f"Placeholder condition {suffix.upper()}",
+                clinical_name=f"Placeholder condition {suffix.upper()}",
+                description="Placeholder description. Real conditions come from clinical review.",
+                criteria_params={"min_tests": 2},
+                **published,
             )
 
-        tests, test_versions = {}, []
+        tests = {}
         for suffix in ("a", "b", "c", "d"):
             item = MovementTest.objects.create(key=f"placeholder-test-{suffix}")
             item.regions.add(region)
             tests[suffix] = item
-            test_versions.append(
-                MovementTestVersion.objects.create(
-                    item=item,
-                    title=f"Movement test {suffix.upper()} (placeholder)",
-                    instructions="Placeholder instructions. Real movement tests and videos "
-                    "come later.",
-                    hard_to_do_alone=suffix == "d",
-                    **published,
-                )
+            MovementTestVersion.objects.create(
+                item=item,
+                title=f"Movement test {suffix.upper()} (placeholder)",
+                instructions="Placeholder instructions. Real movement tests and videos come later.",
+                hard_to_do_alone=suffix == "d",
+                **published,
             )
 
-        rule_versions = []
         for test, condition in PLACEHOLDER_RULES:
             item = InterpretationRule.objects.create(key=f"placeholder-rule-{test}-{condition}")
-            rule_versions.append(
-                InterpretationRuleVersion.objects.create(
-                    item=item,
-                    test=tests[test],
-                    observation=observations["pain"],
-                    condition=conditions[condition],
-                    direction=InterpretationRuleVersion.Direction.SUPPORTS,
-                    context_region=region,
-                    **published,
-                )
+            item.regions.add(region)
+            InterpretationRuleVersion.objects.create(
+                item=item,
+                test=tests[test],
+                observation=observations["pain"],
+                condition=conditions[condition],
+                direction=InterpretationRuleVersion.Direction.SUPPORTS,
+                context_region=region,
+                **published,
             )
 
-        link_versions = []
         for location in locations[:4]:  # shoulder-top has no links: shows "inconclusive".
             for suffix, condition in conditions.items():
                 item = PainLocationLink.objects.create(
                     key=f"placeholder-link-{location.key}-{suffix}"
                 )
-                link_versions.append(
-                    PainLocationLinkVersion.objects.create(
-                        item=item, pain_location=location, condition=condition, **published
-                    )
+                item.regions.add(region)
+                PainLocationLinkVersion.objects.create(
+                    item=item, pain_location=location, condition=condition, **published
                 )
 
         exercise = Exercise.objects.create(key="placeholder-exercise-a")
+        exercise.regions.add(region)
         exercise_version = ExerciseVersion.objects.create(
             item=exercise,
             title="Placeholder exercise",
@@ -156,11 +148,8 @@ class Command(BaseCommand):
         definition = AssessmentDefinition.objects.create(key="shoulder", region=region)
         version = AssessmentVersion.objects.create(item=definition, max_tests=10)
         version.pain_locations.set(locations)
-        version.conditions.set(condition_versions)
-        version.tests.set(test_versions)
-        version.rules.set(rule_versions)
-        version.location_links.set(link_versions)
-        version.exercises.set([exercise_version])
+        # Same path as authors use: collect the region's knowledge, then publish (D-77).
+        collect_knowledge(version)
 
         order = 0
         for index in (1, 2):
@@ -204,8 +193,6 @@ class Command(BaseCommand):
                 text="Placeholder text. Real result texts come from clinical review.",
             )
 
-        version.status = VersionStatus.PUBLISHED
-        version.published_at = now
-        version.save()
+        version = publish(version)
 
         self.stdout.write(self.style.SUCCESS(f"Placeholder shoulder assessment {version.version}"))

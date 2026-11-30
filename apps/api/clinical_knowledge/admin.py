@@ -29,7 +29,17 @@ class IdentityAdmin(admin.ModelAdmin):
 
 
 class VersionAdmin(VersionedAdminMixin, admin.ModelAdmin):
-    pass
+    readonly_fields = ("used_by",)
+
+    @admin.display(description="Used by assessment versions")
+    def used_by(self, obj):
+        """Impact lookup: which assessment versions pin this version (D-49)."""
+        if obj is None or obj.pk is None:
+            return "-"
+        used = obj.assessments.select_related("item").order_by("item__key", "-major", "-minor")
+        return ", ".join(f"{v.item} {v.version} ({v.get_status_display()})" for v in used) or (
+            "Not used"
+        )
 
 
 for model in IDENTITIES:

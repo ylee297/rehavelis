@@ -7,6 +7,7 @@ archived, and disabled versions can change their status only.
 
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils import timezone
 
 
 class VersionStatus(models.TextChoices):
@@ -43,6 +44,12 @@ class VersionedContent(models.Model):
         changed = self._locked_changes()
         if changed:
             raise ValidationError(f"Only draft versions can be edited (changed: {changed}).")
+        if self._returns_to_draft():
+            raise ValidationError("A released version cannot return to draft.")
+        if self.status == VersionStatus.PUBLISHED and self.published_at is None:
+            self.published_at = timezone.now()
+        if self.status == VersionStatus.DISABLED and self.disabled_at is None:
+            self.disabled_at = timezone.now()
         super().save(*args, **kwargs)
 
     @property
@@ -63,8 +70,16 @@ class VersionedContent(models.Model):
             and getattr(stored, field.attname) != getattr(self, field.attname)
         ]
 
+    def _returns_to_draft(self) -> bool:
+        if self._state.adding or self.pk is None or self.status != VersionStatus.DRAFT:
+            return False
+        stored = type(self).objects.filter(pk=self.pk).values_list("status", flat=True).first()
+        return stored not in (None, VersionStatus.DRAFT)
+
     def clean(self):
         super().clean()
+        if self._returns_to_draft():
+            raise ValidationError("A released version cannot return to draft.")
         changed = self._locked_changes()
         if changed:
             raise ValidationError(

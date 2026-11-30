@@ -16,3 +16,8 @@ uv run ruff check . && uv run ruff format --check .
 
 The assessment engine core is a pure function in `assessment/engine.py` (D-57);
 `assessment/services.py` builds its input from the pinned assessment version.
+
+Assessment versions are published from Django Admin (D-77): on a draft, run
+"Collect knowledge", review the pinned lists, then run "Publish". Publication
+is refused with a list of reasons when the draft fails its checks
+(`assessment/publication.py`).

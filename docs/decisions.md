@@ -547,6 +547,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Safety disabling:** "Disabled for safety" is a separate state from Archived. Archived means replaced; published assessments keep using their pinned version. Disabled means unsafe; every assessment version that uses the disabled item version is blocked immediately, including in-progress assessments resumed from browser storage (FR-AE-9, D-40).
   - **Publication rule:** An assessment version can be published only when every knowledge item version it uses is Published.
   - **Educational content (D-41)** uses the same Draft → Published → Archived flow. Builds use Published content only.
+  - *Implemented by D-77 (2026-11-29), except automatic PATCH updates (T-56).*
 - **Reason:** The hybrid keeps authoring simple while published assessments stay explicit and stable. A separate disabled state keeps safety stops immediate without blocking normal replacement. Semantic versioning was the owner's idea; automatic PATCH updates reduce re-publishing for typo fixes without changing engine behavior (FR-AE-16).
 
 ### D-50: Optional user login with saved assessment history
@@ -913,6 +914,22 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Tests that are hard to do alone (D-43) remain the way to keep risky tests from being performed by the user.
   - Before public release, the owner must confirm with the clinical reviewers (T-06) whether the MVP can launch without contraindication checks.
 
+### D-77: Publication flow implementation
+
+- **Status:** Confirmed. Date: 2026-11-29. Implements D-49 except automatic PATCH updates (T-56). Proposed by Claude Code and accepted by the owner as recommended.
+- **Decision:**
+  - **Safety disabling:** An assessment version is blocked (`410 version_disabled`, D-70) when it is disabled itself or when any knowledge version it pins is disabled, including assessments already in progress. The "current" lookup returns the highest published version that is not blocked.
+  - **Collect knowledge (Django Admin action on a draft):** For each kind of knowledge item tagged with the assessment's region (D-46), the latest published version is pinned. It replaces the draft's pinned lists; reviewers then confirm or adjust them. Contraindications are not collected (D-76).
+  - **Publish (Django Admin action on a draft):** The status of a draft cannot be changed by hand; only this action publishes it. Publication is refused, with a list of reasons, when:
+    - a pinned knowledge version is not published, or one knowledge item is pinned more than once;
+    - the version number is not higher than every released version of the same assessment;
+    - there are no pain locations, no safety screening questions, or no test steps;
+    - the content check used by the engine (`build_snapshot`) fails.
+  - On success the version gets `published_at`, and the previously published version becomes archived. In-progress assessments on it continue (D-70).
+  - **No return to draft:** A released version can never go back to draft. `published_at` and `disabled_at` are set automatically.
+  - **Impact lookup:** Each knowledge version's admin page lists the assessment versions that pin it, read-only.
+- **Reason:** D-49's rules were stated but not enforced: any status could be set by hand, and a disabled knowledge item did not block the assessments that used it. The checks cover structure and integrity only, not clinical content.
+
 ---
 
 ## Working Assumptions
@@ -1056,6 +1073,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
 | ID | Decision |
 |---|---|
+| T-56 | Automatic PATCH updates for published assessments (D-49). Deferred until real content exists (after DF-01): needs a snapshot that swaps in the latest PATCH within the same MAJOR.MINOR and a check that a PATCH changes no field the engine uses |
 | T-55 | How a contraindication is triggered by responses and checked before a test or exercise is presented (D-55). Excluded from the MVP (D-76): revisit when reviewed criteria are available from DF-01 and T-06. Recommended starting point when revisited: an assessment-version rule in the style of `SafetyRule` ("if question X has answer Y, apply contraindication C") |
 
 ### Clinical Data and Content
