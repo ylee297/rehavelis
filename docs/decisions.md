@@ -974,6 +974,12 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Google accounts need no verification email, because Google has verified the address.
 - **Before public release:** the privacy policy names Google as a sign-in option (T-02), Google's OAuth consent screen is published, and the button follows Google's sign-in branding guidelines.
 - **Reason:** A common, low-effort way to sign in, using the existing allauth setup and the same session cookies (D-79).
+
+### D-81: Staff accounts never sign in through Google
+
+- **Status:** Confirmed. Date: 2026-11-30. Fix for a problem found in development testing of D-80.
+- **Problem:** Admins and end users share one user system (D-73). A Google login whose email matched the development superuser was linked to that account (D-80 "same email" rule). Because `createsuperuser` does not mark the email as verified for allauth, allauth's takeover protection removed the superuser's password and asked for email verification. Finishing that verification would have logged in as the superuser from the end-user screens.
+- **Decision:** A Google login that resolves to a staff account (`is_staff`) is refused before anything is changed (`accounts.adapters.SocialAccountAdapter.pre_social_login`). This covers both a match by email and an existing Google link. Staff sign in only through Django Admin with a password. The frontend shows the general Google error.
 - **Reason:** The frontend owns every user-facing screen, the account pages share the app's design and locale structure, and the login API fits the existing `/api/*` route without new infrastructure. Option B (allauth's Django-rendered pages) needed less frontend work but a second look and feel, separate translations, and another CloudFront route.
 
 ---

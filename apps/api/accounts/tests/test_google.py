@@ -3,10 +3,13 @@
 from urllib.parse import parse_qs, urlparse
 
 import pytest
-from allauth.socialaccount.models import SocialAccount
+from allauth.socialaccount.models import SocialAccount, SocialLogin
 from django.contrib.auth.models import User
 from django.core.cache import cache
-from django.test import Client, override_settings
+from django.core.exceptions import PermissionDenied
+from django.test import Client, RequestFactory, override_settings
+
+from accounts.adapters import SocialAccountAdapter
 
 pytestmark = pytest.mark.django_db
 
@@ -89,3 +92,19 @@ def test_only_minimum_provider_data_is_kept():
     )
     account.refresh_from_db()
     assert account.extra_data == {"sub": "123", "email": "u@example.com", "email_verified": True}
+
+
+@pytest.mark.parametrize("is_staff", [True, False])
+def test_staff_accounts_cannot_use_google(is_staff):
+    """A Google login that matches an admin account is refused before anything changes."""
+    user = User.objects.create_user("admin", "admin@example.com", "pw", is_staff=is_staff)
+    login = SocialLogin(account=SocialAccount(provider="google", uid="123"), user=user)
+    request = RequestFactory().get("/")
+    adapter = SocialAccountAdapter(request)
+    if is_staff:
+        with pytest.raises(PermissionDenied):
+            adapter.pre_social_login(request, login)
+    else:
+        adapter.pre_social_login(request, login)
+    user.refresh_from_db()
+    assert user.has_usable_password()
