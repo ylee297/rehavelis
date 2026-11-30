@@ -944,6 +944,19 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Frontend:** a production build calls the API with same-origin paths (`/api/v1/...`). `NEXT_PUBLIC_API_BASE_URL` is used in development only (D-70); CORS (D-75) is for development only.
 - **Reason:** One origin for the browser means Django's default session cookies and CSRF work without cross-origin setup (D-73, T-54), JSON `POST` requests need no CORS preflight, and the backend is not exposed to the internet. Option B (`api.` subdomain to EC2) was simpler infrastructure but needed credentialed CORS, cross-origin CSRF settings, a preflight on every step, and a publicly exposed backend.
 
+### D-79: Login screens in Next.js with allauth's headless API
+
+- **Status:** Confirmed (resolves T-54). Date: 2026-11-30. Proposed by Claude Code and accepted by the owner as recommended.
+- **Decision:**
+  - **Screens:** The Next.js frontend draws every end-user account screen (login, sign-up, email verification, password reset). It calls **django-allauth's headless API**, which is part of the installed django-allauth package (no new dependency). allauth's own HTML pages are turned off (`HEADLESS_ONLY`). Django Admin keeps its own login.
+  - **Browser mode only:** session cookie plus CSRF token, no JWT. The frontend reads the `csrftoken` cookie and sends it in the `X-CSRFToken` header on every state-changing request. The assessment API (D-70) does not use the session and needs no token.
+  - **Path:** `/api/auth/browser/v1/...`, inside the `/api/*` route (D-78).
+  - **Email links** open frontend pages, with the key as a query parameter because Static Export cannot prerender a page per key: `/en/account/verify-email/?key=…`, `/en/account/reset-password/`, `/en/account/reset-password/key/?key=…`, `/en/account/signup/`. In production the links use the request's domain; in development `DJANGO_FRONTEND_URL` (default `http://localhost:3000`). English only until T-44.
+  - **Development:** the frontend runs on another port, so CORS allows credentials and `http://localhost:3000` is a trusted CSRF origin by default (D-75).
+  - **Email verification** is mandatory (D-73). Verifying logs the user in automatically, but only in the browser session that signed up (owner's choice); a link opened elsewhere verifies the email without logging in.
+- **Not in this step:** the frontend account screens, saved results (D-52), consent (D-53), and feature flags (D-53). The email service stays open (T-53); development prints emails to the console.
+- **Reason:** The frontend owns every user-facing screen, the account pages share the app's design and locale structure, and the login API fits the existing `/api/*` route without new infrastructure. Option B (allauth's Django-rendered pages) needed less frontend work but a second look and feel, separate translations, and another CloudFront route.
+
 ---
 
 ## Working Assumptions
@@ -1116,7 +1129,6 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | T-04 | API design and endpoints beyond assessment progression (D-70): login and saved history, rehabilitation content, educational content, admin |
 | T-48 | Admin interface for content management: authoring, review, publication, safety disabling, and impact lookup (D-49). Django Admin is the starting point and admins use Django authentication (D-72, D-73); the owner will design the dashboard and pages |
 | T-53 | Email sending service for account verification and password reset (D-73), for example Amazon SES |
-| T-54 | How the static frontend uses django-allauth for login (for example allauth's headless API in browser mode, or Django-rendered account pages) and how it sends the CSRF token. Cookies and domain are settled by D-78: Django session cookies on the shared domain (D-73) |
 | T-14 | Security, privacy, and compliance architecture and requirements |
 | T-02 | Privacy and compliance approach and applicable legal requirements for a global audience |
 | T-15 | Environment configuration (including staging) and deployment workflows |

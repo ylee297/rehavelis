@@ -31,6 +31,8 @@ CORS_ALLOWED_ORIGINS = env_list(
     "DJANGO_CORS_ALLOWED_ORIGINS", "http://localhost:3000" if DEBUG else ""
 )
 CORS_URLS_REGEX = r"^/api/.*$"
+# Login uses session cookies (D-79), so the development frontend sends credentials.
+CORS_ALLOW_CREDENTIALS = True
 
 # Production runs behind CloudFront and Nginx on the frontend's domain (D-78).
 # CloudFront ends HTTPS; Nginx overwrites X-Forwarded-Proto from CloudFront's
@@ -41,7 +43,9 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     # CloudFront redirects HTTP to HTTPS and adds HSTS (response headers policy).
     SILENCED_SYSTEM_CHECKS = ["security.W004", "security.W008"]
-CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
+CSRF_TRUSTED_ORIGINS = env_list(
+    "DJANGO_CSRF_TRUSTED_ORIGINS", "http://localhost:3000" if DEBUG else ""
+)
 
 
 # Applications: Django, allauth (D-73), and one Django app per module (D-72).
@@ -56,6 +60,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "allauth",
     "allauth.account",
+    "allauth.headless",
     "anatomy",
     "clinical_knowledge",
     "assessment",
@@ -130,6 +135,26 @@ AUTH_PASSWORD_VALIDATORS = [
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+# Verifying the email logs the user in, only in the browser session that signed up (D-79).
+ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
+
+# The Next.js frontend draws every login screen and calls allauth's headless API
+# in browser mode: session cookie plus CSRF token, no JWT (D-79). allauth's own
+# HTML pages are turned off.
+HEADLESS_ONLY = True
+HEADLESS_CLIENTS = ("browser",)
+
+# Links in account emails open frontend pages. Static Export cannot prerender a
+# page per key, so the key is a query parameter. In production the paths stay
+# relative and use the request's domain (D-78); in development the frontend
+# runs on another port. English only for now (D-37, T-44).
+FRONTEND_URL = os.environ.get("DJANGO_FRONTEND_URL", "http://localhost:3000" if DEBUG else "")
+HEADLESS_FRONTEND_URLS = {
+    "account_confirm_email": f"{FRONTEND_URL}/en/account/verify-email/?key={{key}}",
+    "account_reset_password": f"{FRONTEND_URL}/en/account/reset-password/",
+    "account_reset_password_from_key": f"{FRONTEND_URL}/en/account/reset-password/key/?key={{key}}",
+    "account_signup": f"{FRONTEND_URL}/en/account/signup/",
+}
 
 # The email service is still open (T-53). In development, emails are printed
 # to the console instead of being sent.
