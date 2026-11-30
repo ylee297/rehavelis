@@ -23,3 +23,10 @@ npm run lint
   as CloudFront routes `/api/*` to the backend (D-78). Production builds must not
   set it. `.env.local` also applies to `npm run build`, so a local build made with
   it calls `localhost:8000`.
+
+## Account pages
+
+`/en/account/...` (log in, sign up, verify email, reset password) call the
+django-allauth headless API (D-79) and always need the Django backend, also in
+development: set `NEXT_PUBLIC_API_BASE_URL`. Development emails, including
+verification links, are printed in the `runserver` console.

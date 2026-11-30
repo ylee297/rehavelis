@@ -954,7 +954,13 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Email links** open frontend pages, with the key as a query parameter because Static Export cannot prerender a page per key: `/en/account/verify-email/?key=…`, `/en/account/reset-password/`, `/en/account/reset-password/key/?key=…`, `/en/account/signup/`. In production the links use the request's domain; in development `DJANGO_FRONTEND_URL` (default `http://localhost:3000`). English only until T-44.
   - **Development:** the frontend runs on another port, so CORS allows credentials and `http://localhost:3000` is a trusted CSRF origin by default (D-75).
   - **Email verification** is mandatory (D-73). Verifying logs the user in automatically, but only in the browser session that signed up (owner's choice); a link opened elsewhere verifies the email without logging in.
-- **Not in this step:** the frontend account screens, saved results (D-52), consent (D-53), and feature flags (D-53). The email service stays open (T-53); development prints emails to the console.
+- **Frontend screens (2026-11-30, owner's choices):**
+  - Pages under `/{locale}/account/`: log in, sign up (one password field with a Show button), verify email, reset password (request and new password), and a minimal account page (email and log out). All are not indexed.
+  - One entry point: a small link at the top right of every app page ("Log in", or the user's email linking to the account page).
+  - After logging in, the user returns to the page they came from (`?next=`, same-site paths only); otherwise to the account page. The return path survives the verification email in `localStorage`, as a convenience only.
+  - The password reset request shows the same text whether or not an account exists.
+  - allauth cannot resend a verification link on request; logging in again with an unverified address sends a new one (rate limited).
+- **Not in this step:** saved results and account deletion (D-52), consent (D-53), and feature flags (D-53). The email service stays open (T-53); development prints emails to the console.
 - **Reason:** The frontend owns every user-facing screen, the account pages share the app's design and locale structure, and the login API fits the existing `/api/*` route without new infrastructure. Option B (allauth's Django-rendered pages) needed less frontend work but a second look and feel, separate translations, and another CloudFront route.
 
 ---
