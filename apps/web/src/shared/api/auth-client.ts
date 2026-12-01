@@ -1,3 +1,5 @@
+import { ensureCsrfToken, readCsrfToken } from "./csrf";
+
 // Client for django-allauth's headless API in browser mode (D-79).
 // Session cookie plus CSRF token: every state-changing request sends the
 // `csrftoken` cookie value back in the X-CSRFToken header. The backend decides
@@ -27,10 +29,6 @@ function baseUrl() {
   return `${(process.env.NEXT_PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "")}/api/auth/browser/v1`;
 }
 
-function readCsrfToken() {
-  const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
-  return match ? decodeURIComponent(match[1]) : null;
-}
 
 interface AllauthBody {
   data?: { user?: AuthUser; flows?: { id: string; is_pending?: boolean }[] };
@@ -40,10 +38,7 @@ interface AllauthBody {
 
 async function call(path: string, method: string, body?: unknown): Promise<AuthOutcome> {
   try {
-    if (method !== "GET" && !readCsrfToken()) {
-      // The config endpoint sets the CSRF cookie.
-      await fetch(`${baseUrl()}/config`, { credentials: "include" });
-    }
+    if (method !== "GET") await ensureCsrfToken();
     const response = await fetch(`${baseUrl()}${path}`, {
       method,
       credentials: "include",
@@ -91,7 +86,7 @@ async function providers(): Promise<string[]> {
  * The provider sends the user back to `callbackUrl` afterwards.
  */
 async function startProviderLogin(provider: string, callbackUrl: string) {
-  if (!readCsrfToken()) await fetch(`${baseUrl()}/config`, { credentials: "include" });
+  await ensureCsrfToken();
   const form = document.createElement("form");
   form.method = "POST";
   form.action = `${baseUrl()}/auth/provider/redirect`;

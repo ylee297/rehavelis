@@ -30,3 +30,10 @@ npm run lint
 django-allauth headless API (D-79) and always need the Django backend, also in
 development: set `NEXT_PUBLIC_API_BASE_URL`. Development emails, including
 verification links, are printed in the `runserver` console.
+
+## Saved results
+
+A finished result can be saved by a logged-in user (D-83, `src/features/saved-results/`).
+Logged-out users go through log in to `/en/account/save-result/`; until then the
+result's inputs wait in this tab's `sessionStorage` for at most 1 hour. The server
+recomputes the result; the frontend never decides it.

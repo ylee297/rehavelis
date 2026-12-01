@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ApiError } from "@/shared/api/assessment-client";
 import {
   NOT_PERFORMED_ANSWER,
@@ -123,7 +123,16 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
   );
 }
 
-export function ResultStep({ step, onRestart }: { step: Step<"result">; onRestart: () => void }) {
+export function ResultStep({
+  step,
+  onRestart,
+  children,
+}: {
+  step: Step<"result">;
+  onRestart: () => void;
+  /** Extra actions under the result, for example saving it (D-83). */
+  children?: ReactNode;
+}) {
   return (
     <section className="flex max-w-xl flex-col gap-5">
       <h2 className="text-xl font-semibold">{step.title}</h2>
@@ -144,6 +153,7 @@ export function ResultStep({ step, onRestart }: { step: Step<"result">; onRestar
       <p className="text-sm text-[var(--muted)]">
         This is not a medical diagnosis. A professional opinion may still be needed.
       </p>
+      {children}
       <button type="button" className={quietLink + " self-start"} onClick={onRestart}>
         Start a new assessment
       </button>

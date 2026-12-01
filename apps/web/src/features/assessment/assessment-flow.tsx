@@ -17,7 +17,9 @@ import {
   saveProgress,
   type AssessmentProgress,
 } from "@/shared/storage/assessment-progress";
+import { clearPendingResult } from "@/shared/storage/pending-result";
 import { primaryButton, quietLink } from "@/shared/ui/styles";
+import { ResultSave } from "@/features/saved-results/result-save";
 import { ErrorPanel, QuestionStep, ResultStep, SafetyStopStep, TestStep } from "./steps";
 
 // Assessment flow (D-70, D-71).
@@ -77,7 +79,7 @@ function pushDepth(depth: number) {
   window.history.pushState(null, "", depth === 0 ? window.location.pathname : `?step=${depth}`);
 }
 
-export function AssessmentFlow() {
+export function AssessmentFlow({ locale }: { locale: string }) {
   const [phase, setPhase] = useState<Phase>({ kind: "region" });
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
@@ -170,6 +172,7 @@ export function AssessmentFlow() {
 
   function restart() {
     clearProgress();
+    clearPendingResult(); // A new assessment replaces a result waiting to be saved (D-83).
     setFailure(null);
     setResumable(null);
     setPhase({ kind: "region" });
@@ -177,6 +180,7 @@ export function AssessmentFlow() {
   }
 
   function chooseRegion(region: BodyRegion) {
+    clearPendingResult();
     void run(async () => {
       const api = await getAssessmentApi();
       const current = await api.getCurrent(region.key);
@@ -252,6 +256,7 @@ export function AssessmentFlow() {
               }}
               onPrevious={() => window.history.back()}
               onRestart={restart}
+              locale={locale}
             />
           )}
         </>
@@ -278,12 +283,14 @@ function EngineStep({
   onAnswer,
   onPrevious,
   onRestart,
+  locale,
 }: {
   phase: Extract<Phase, { kind: "engine" }>;
   busy: boolean;
   onAnswer: (answer: string) => void;
   onPrevious: () => void;
   onRestart: () => void;
+  locale: string;
 }) {
   const { step } = phase;
   switch (step.type) {
@@ -292,7 +299,19 @@ function EngineStep({
     case "test":
       return <TestStep step={step} busy={busy} onAnswer={onAnswer} onPrevious={onPrevious} />;
     case "result":
-      return <ResultStep step={step} onRestart={onRestart} />;
+      return (
+        <ResultStep step={step} onRestart={onRestart}>
+          <ResultSave
+            locale={locale}
+            input={{
+              region: phase.region.key,
+              version: phase.current.version,
+              painLocation: phase.painLocation.key,
+              responses: phase.responses,
+            }}
+          />
+        </ResultStep>
+      );
     case "safety_stop":
       return <SafetyStopStep step={step} onRestart={onRestart} />;
   }
