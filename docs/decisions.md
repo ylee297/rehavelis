@@ -1156,7 +1156,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
 | ID | Decision |
 |---|---|
-| T-24 | Which conditions are in the MVP (the classification structure is resolved by D-45) |
+| T-24 | Which conditions are in the MVP (the classification structure is resolved by D-45). Owner's draft choice 2026-12-01: rotator cuff related pain, and stiff painful shoulder (frozen shoulder or osteoarthritis); see `content/shoulder/conditions/`. Final after professional review (T-06) |
 | T-25 | Which movement tests are in the MVP (the classification structure is resolved by D-43) |
 
 ### Database Architecture

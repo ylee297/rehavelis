@@ -17,8 +17,8 @@ Draft question for users: "After an injury, did you suddenly become unable to li
 | Source | Where | Supports |
 |---|---|---|
 | nel-icb-2025-shoulder-pathway | Red flag diagnoses, item 1; MSK triage box ("acute cuff tear") | Acute loss of power with a history of trauma is a red flag |
+| noorani-2019-bess-atraumatic-instability | p. 62, red flags | A sudden rotator cuff tear after an injury needs urgent referral to a specialist shoulder clinic |
 
 ## Open questions
-- Only one source read so far. Check Rees 2021 and Mitchell 2005.
 - Could this be merged with [recent-injury](recent-injury.md) as one question?
 - The user must not be told a structure is torn (CLAUDE.md). The stop text must stay general.
