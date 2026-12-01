@@ -12,6 +12,7 @@ from clinical_knowledge.models import (
     AlternativeSourceLinkVersion,
     ConditionVersion,
     ContraindicationVersion,
+    EvidenceLink,
     ExerciseVersion,
     InterpretationRuleVersion,
     MovementTest,
@@ -170,3 +171,22 @@ class ResultText(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+
+class AssessmentQuestionEvidence(EvidenceLink):
+    """Evidence for a question, for example a safety screening question (D-84)."""
+
+    question = models.ForeignKey(
+        AssessmentQuestion, on_delete=models.CASCADE, related_name="evidence"
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["question", "source", "locator"],
+                name="assessmentquestionevidence_unique_source_locator",
+            )
+        ]
+
+    def owner_status(self) -> str:
+        return self.question.assessment_version.status

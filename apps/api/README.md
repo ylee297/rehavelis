@@ -23,6 +23,11 @@ Assessment versions are published from Django Admin (D-77): on a draft, run
 is refused with a list of reasons when the draft fails its checks
 (`assessment/publication.py`).
 
+Evidence (D-84): sources are `EvidenceSource` rows (Admin: Clinical Knowledge →
+Evidence sources). Each knowledge version and each assessment question has an
+Evidence section that links it to sources with a page or section. Evidence can
+change only while the version is a draft; released content needs a new version.
+
 ## Production settings (D-78)
 
 Production runs behind CloudFront and Nginx on the frontend's domain

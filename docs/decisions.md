@@ -351,7 +351,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   | Pain location ↔ condition relationships, pain patterns, referred pain patterns | Clinical Knowledge | Pain locations themselves belong to Anatomy. Representation is T-26. |
   | Contraindications | Clinical Knowledge | The safety rules that apply them belong to Assessment (D-27). |
   | Interpretation rules (finding ↔ condition) | Clinical Knowledge | Assessments only reference them (D-35). |
-  | Evidence sources | Clinical Knowledge (provisional) | The representation is T-21 (Deferred). Review status belongs to Content Management. |
+  | Evidence sources | Clinical Knowledge (provisional) | The representation is decided by D-84. Review status belongs to Content Management. |
   | Anatomical structures | Anatomy | Already assigned by D-27. |
   | Rehabilitation exercises | Clinical Knowledge | Added by D-39. Exercise videos belong to Content Management. |
 
@@ -495,7 +495,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Granularity:** general injury categories, matching FR-AR-1.
   - **Hierarchy:** flat in the MVP. A parent group can be added later if needed.
   - **Special outcomes** (inconclusive, referral for safety reasons, possible pain from elsewhere) are result types in the Assessment domain, not conditions.
-  - Every condition has: a plain-language display name (translatable, D-37), an internal clinical name, a description linked to the public condition page (D-41), related pain locations (D-44), related rehabilitation exercises (D-39), contraindications, and evidence sources (representation T-21, Deferred).
+  - Every condition has: a plain-language display name (translatable, D-37), an internal clinical name, a description linked to the public condition page (D-41), related pain locations (D-44), related rehabilitation exercises (D-39), contraindications, and evidence sources (representation D-84).
 - **Future direction (owner):** After the platform is validated and physicians are involved, results may become more specific than general categories. This would require revisiting FR-AR-2 and is not part of the MVP.
 - **Still open:** Which conditions are in the MVP (T-24, after DF-01).
 - **Reason:** Category-level results follow the confirmed result requirements.
@@ -834,6 +834,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Notice:** the assessment screens say that progress is kept only on this device and deleted after 24 hours.
   - **Back navigation:** each step adds a browser history entry (`?step=N`), so the browser back button and the Previous button behave the same.
 - **Reason:** Resuming after a refresh without any server-side storage, while limiting exposure on shared devices.
+- **Amended by D-83:** to save a result after logging in, the completed result's inputs are kept in `sessionStorage` of the same tab for at most 1 hour.
 
 ### D-72: Django with Django Ninja for the backend
 
@@ -888,7 +889,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Rules and links point to identities**, not versions. The assessment version pins the exact knowledge versions it uses with many-to-many relations (D-48, D-49), which also gives the impact lookup.
   - **Anatomy** (`BodyRegion`, `PainLocation`) has no versions; keys are stable.
   - **Stage flow (D-57), MVP form:** an ordered step list with a stage (safety or test) plus safety stop rules, instead of generic decision tree tables. Tree tables are added if branching becomes more complex.
-  - **Later:** evidence sources (T-21), educational content (D-41), translations (T-44), and account tables (D-52, D-53).
+  - **Later:** evidence sources (added by D-84), educational content (D-41), translations (T-44), and account tables (D-52, D-53).
 - **Tables:**
   - `anatomy`: BodyRegion, PainLocation.
   - `clinical_knowledge`: Condition, MovementTest, ObservationType (no versions), InterpretationRule, PainLocationLink, AlternativeSourceLink, Contraindication, Exercise, each with a version table except ObservationType.
@@ -980,7 +981,50 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Status:** Confirmed. Date: 2026-11-30. Fix for a problem found in development testing of D-80.
 - **Problem:** Admins and end users share one user system (D-73). A Google login whose email matched the development superuser was linked to that account (D-80 "same email" rule). Because `createsuperuser` does not mark the email as verified for allauth, allauth's takeover protection removed the superuser's password and asked for email verification. Finishing that verification would have logged in as the superuser from the end-user screens.
 - **Decision:** A Google login that resolves to a staff account (`is_staff`) is refused before anything is changed (`accounts.adapters.SocialAccountAdapter.pre_social_login`). This covers both a match by email and an existing Google link. Staff sign in only through Django Admin with a password. The frontend shows the general Google error.
-- **Reason:** The frontend owns every user-facing screen, the account pages share the app's design and locale structure, and the login API fits the existing `/api/*` route without new infrastructure. Option B (allauth's Django-rendered pages) needed less frontend work but a second look and feel, separate translations, and another CloudFront route.
+- **Reason:** Staff accounts can change clinical content in Django Admin. An end-user sign-in path must never lead into them.
+
+### D-82: Clinical content is built from published sources and reviewed by a professional
+
+- **Status:** Confirmed. Date: 2026-11-30. The owner started the DF-01 discussion and chose the recommended approach. Puts P-21 and P-22 into practice for the shoulder MVP.
+- **Context:** The owner prefers building the clinical content from published material instead of having professionals write it, because professionals learn from the same books and literature.
+- **Decision:**
+  - **Sources:** Clinical content is compiled from published sources in the priority order of P-21: clinical practice guidelines and care pathways, then systematic reviews, then individual studies, then textbooks (facts only). Physiopedia and similar wikis are background reading only.
+  - **Commercial use assumed:** Rehavelis may become a paid service. Text, tables, and figures are reused only from sources whose license allows commercial use (for example CC BY), with attribution. From all other sources only facts are used, written in our own words and cited. Sources whose terms forbid commercial use without a licence are not used. Test and exercise media are produced by us (T-34).
+  - **Traceability:** Every knowledge item and rule records the sources it is based on (P-22). How this is stored is D-84.
+  - **Review, not authoring:** A qualified professional reviews the compiled content before public release instead of writing it. Who reviews and how is T-06.
+  - **First step:** A source survey: [clinical-sources.md](clinical-sources.md). Clinical content is extracted only after the owner reviews the survey. Storage is decided by D-84.
+- **Reason:** Published sources make the content traceable and cut the professional's work to a review. The review stays because the rules must be interpreted from the literature (sources do not state them in the engine's form, D-54), missed safety screening can cause harm, and CLAUDE.md requires review before public release.
+
+### D-83: Saving completed results
+
+- **Status:** Confirmed design. Date: 2026-11-30. Implementation pending. Details D-52 and D-53 (T-51). Proposed by Claude Code and accepted by the owner with recommendations 1 to 6.
+- **Flow:**
+  - Logged in: "Save this result" on the result screen. The first save asks for consent (kept for 1 year, can be deleted at any time); later saves need no new consent.
+  - Logged out: "Log in to save". The result's inputs are kept in this tab's `sessionStorage` for at most 1 hour (amends D-71). After login or sign-up (Google included) the user is asked whether to save it. The copy is cleared when it is saved or a new assessment starts.
+  - Account page: list of saved results, view again, delete, and delete the account (which deletes all saved results).
+- **Checked by the server:** The browser sends the pain location and all responses. The server recomputes the result with the engine, stores only the result, and discards the responses (D-52: answers are not stored).
+- **Stored per result:** a random UUID, the user, the assessment version, the pain location, the outcome kind (condition, multiple, elsewhere, inconclusive), the conditions shown, and the save time. Per user: the time consent to save results was given.
+- **API (part of T-04):** `POST /api/v1/results` (rejected with `consent_required` without consent), `GET /api/v1/results`, `GET /api/v1/results/{id}` (shown with that version's texts, with a notice if the version was disabled for safety), `DELETE /api/v1/results/{id}`, `DELETE /api/v1/account`. All need the login session and the CSRF token. Another user's result ID returns 404.
+- **Owner choices (recommendations accepted):**
+  1. Safety-stop outcomes cannot be saved. They are advice to seek care, not an assessment result, and health data is kept to a minimum.
+  2. Limitations are built from the responses, which are not stored. A saved result is shown without them, with a note that saved results do not include answer details.
+  3. The pending result is kept in `sessionStorage` for at most 1 hour (closing the tab removes it).
+  4. Results older than 1 year are always left out of queries. A `purge_expired_results` management command deletes them; scheduling it daily is part of deployment (T-15).
+  5. Deleting the account is confirmed by typing "delete" (Google accounts have no password to re-enter).
+  6. No feature flags yet (D-53); they are added when a feature needs one.
+
+### D-84: Evidence storage and extraction notes
+
+- **Status:** Confirmed. Date: 2026-11-30. Resolves T-21. Implements D-82 and P-22. Proposed by Claude Code and accepted by the owner as recommended.
+- **Source files:** PDFs and other copies of sources are kept outside the repository, in the owner's private storage. The repository and the database store only identifiers (DOI, PMID, PMCID, ISBN, URL).
+- **Extraction notes (option A):** Notes that turn a source into our own wording live in the repository under `content/` (one Markdown file per knowledge item, see [content/README.md](../content/README.md)). They are working notes for drafting and review. The application never reads them: the engine uses only reviewed, published content in PostgreSQL.
+- **Database:**
+  - **`EvidenceSource`** (Clinical Knowledge): one row per source with citation, type (guideline, systematic review, study, reference), year, edition, identifiers (at least one required), reuse terms (with attribution, or facts only), license note, and access date. A new edition or guideline revision is a new row, so older versions keep their evidence.
+  - **Evidence links:** one link table per evidence-bearing item, each linking a **version** (not the identity) to a source with a locator (page, section, or table) and a short note in our own words. Covered: condition, movement test, interpretation rule, pain location link, alternative source link, and exercise versions, plus assessment questions (for safety screening). Contraindications are left out (D-76).
+  - **Frozen with the version:** links can be added, changed, or removed only while the version (for questions: the assessment version) is a draft. Adding evidence to released content means a new version (D-49 MINOR). A source that is linked cannot be deleted.
+  - **Not stored:** copied text from sources and the source files.
+- **Reason:** Keeps every published item traceable to the exact evidence it was reviewed with (P-22, D-49), separate tables keep foreign keys real (D-57: relational by default), and notes in the repository give drafts a reviewable history without making the repository a second content store for the engine.
+- **Publication does not require evidence links** (owner, 2026-12-01). Links stay optional for internal traceability. Sources are credited publicly on one site-wide sources page instead (T-57).
 
 ---
 
@@ -1043,7 +1087,7 @@ These were discussed and recommended, but each one still needs approval from the
 
 #### P-21: AI-assisted clinical content development workflow
 
-- **Status:** Proposed. Putting it into practice is **Deferred** (see [Deferred Discussions](#deferred-discussions)).
+- **Status:** Confirmed as the approach by D-82 on 2026-11-30. The detailed review workflow is still open (T-06).
 - **Direction:**
   1. Collect research and guidelines from sources such as PubMed, clinical practice guidelines, JOSPT, APTA, PEDro, Cochrane Library, and NICE, with Physiopedia as a supplementary resource only. Clinical practice guidelines, systematic reviews, and peer-reviewed research come first.
   2. Use AI-assisted research and information extraction.
@@ -1058,7 +1102,7 @@ These were discussed and recommended, but each one still needs approval from the
 
 #### P-22: Clinical evidence traceability
 
-- **Status:** Proposed
+- **Status:** Confirmed by D-82 on 2026-11-30. The storage structure is decided by D-84.
 - **Direction:** Clinical knowledge and assessment rules should be traceable to their supporting evidence.
 - **Open:** The evidence storage structure is TBD.
 
@@ -1086,7 +1130,7 @@ These were discussed and recommended, but each one still needs approval from the
 
 ### DF-01: Clinical data acquisition and construction
 
-- **Status:** Deferred. This will be discussed separately. **Do not start collecting or generating clinical content.**
+- **Status:** Discussion started on 2026-11-30 (D-82). The source survey is allowed ([clinical-sources.md](clinical-sources.md)). **Do not extract or generate clinical content** until the owner has reviewed the survey. Evidence storage is decided by D-84.
 - **Covers:**
   - Clinical literature acquisition
   - Clinical data extraction
@@ -1106,7 +1150,7 @@ This is the single consolidated list of open decisions. Existing IDs are kept so
 
 The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
-**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65.
+**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65. T-21 is resolved by D-84.
 
 ### Clinical Knowledge
 
@@ -1132,11 +1176,11 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
 | ID | Decision |
 |---|---|
-| T-32 | Clinical data acquisition strategy **(Deferred)** |
+| T-32 | Clinical data acquisition strategy. Approach decided by D-82 (published sources, commercial-safe reuse); open: the final source list after the owner's review of [clinical-sources.md](clinical-sources.md) |
 | T-33 | Scope of AI-assisted clinical research **(Deferred)** |
-| T-06 | Clinical professional review process, workflow, and reviewers **(Deferred)** |
-| T-21 | How clinical evidence is represented and stored **(Deferred)** |
+| T-06 | Clinical professional review process, workflow, and reviewers. D-82: a professional reviews compiled content rather than writing it; open: who, how, and when |
 | T-34 | Acquiring movement test and exercise media, including video source, production, and hosting **(Deferred)**. Body illustrations: Open-Muscle-Map, MIT (D-69); professional accuracy check before release still recommended |
+| T-57 | Public sources page that credits the sources used across the site (D-84): content, place in the site, and whether it is built from `EvidenceSource` |
 | T-46 | Build-time pipeline for educational content stored in the database: how the Static Export build reads it, and what triggers a rebuild (D-41) |
 
 ### UI and UX
@@ -1151,7 +1195,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
 | ID | Decision |
 |---|---|
-| T-04 | API design and endpoints beyond assessment progression (D-70): login and saved history, rehabilitation content, educational content, admin |
+| T-04 | API design and endpoints beyond assessment progression (D-70): rehabilitation content, educational content, admin. Login is D-79; saved results are D-83 |
 | T-48 | Admin interface for content management: authoring, review, publication, safety disabling, and impact lookup (D-49). Django Admin is the starting point and admins use Django authentication (D-72, D-73); the owner will design the dashboard and pages |
 | T-53 | Email sending service for account verification and password reset (D-73), for example Amazon SES |
 | T-14 | Security, privacy, and compliance architecture and requirements |

@@ -66,6 +66,7 @@ project-root/
 ├── apps/
 │   ├── web/    # Frontend: Next.js (npm)
 │   └── api/    # Backend: Django + Django Ninja (uv), Modular Monolith
+├── content/  # Clinical content working notes (D-84), not read by the app
 ├── .devcontainer/
 ├── docs/
 ├── README.md
@@ -130,6 +131,7 @@ These features are possible later additions. They are outside the MVP:
 | [docs/requirements.md](docs/requirements.md) | Product, functional, non-functional, safety, and privacy requirements |
 | [docs/architecture.md](docs/architecture.md) | System architecture, technology stack, and boundaries |
 | [docs/decisions.md](docs/decisions.md) | Architectural and technical decision log |
+| [docs/clinical-sources.md](docs/clinical-sources.md) | Clinical source survey for the shoulder MVP (D-82) |
 | [CLAUDE.md](CLAUDE.md) | Development instructions for Claude Code sessions |
 
 ## Medical Disclaimer

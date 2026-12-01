@@ -1,0 +1,83 @@
+# Clinical Source Survey (Shoulder MVP)
+
+First survey of published sources for the shoulder assessment content (D-82, DF-01). This document lists candidate sources and their reuse terms. It contains **no clinical content**: no rules, criteria, or claims have been extracted yet.
+
+- **Status:** Draft, 2026-11-30. Waiting for the project owner's review.
+- **Scope:** Sources only. Extraction starts after the owner reviews this list.
+- **Storage (D-84):** Source files stay outside the repository. This table is the source register until sources are entered as `EvidenceSource` rows in Django Admin. Extraction notes go in [content/](../content/README.md).
+- **Caution:** Details below come from abstracts, publisher pages, and the Europe PMC API. Full texts were not read. Every source must be checked against its original before use. License notes are not legal advice (T-02).
+
+## Reuse rules (D-82)
+
+Rehavelis may become a paid service, so every source is treated as if the use were commercial.
+
+| Source license | What we may do |
+|---|---|
+| CC BY | Reuse text, tables, and figures with attribution, including commercial use. |
+| CC BY-NC, CC BY-NC-ND, "all rights reserved", or unclear | Use the facts only. Write everything in our own words and cite the source. Never copy text, tables, figures, or images. |
+| Terms that forbid commercial use without a licence (for example NICE CKS) | Do not use, unless a licence is obtained. |
+
+Images and videos of tests and exercises are always produced by us (T-34).
+
+## Source priority (P-21)
+
+1. Clinical practice guidelines and care pathways
+2. Systematic reviews and meta-analyses
+3. Individual studies (for example on self-performed tests)
+4. Textbooks, for facts only
+5. Physiopedia and similar wikis: background reading only, never cited as the source of a rule
+
+## Candidate sources
+
+### 1. Clinical practice guidelines and pathways
+
+| Source | Covers (from abstract or summary) | License | Status |
+|---|---|---|---|
+| Desmeules F et al. *Rotator Cuff Tendinopathy Diagnosis, Nonsurgical Medical Care, and Rehabilitation: A Clinical Practice Guideline.* JOSPT 2025;55(4):235-274. doi:10.2519/jospt.2025.13182 | Rotator cuff tendinopathy, with or without calcification, and partial-thickness tears: diagnosis, care, rehabilitation | © JOSPT, Inc. Facts only | Full text needed |
+| Kelley MJ et al. *Shoulder Pain and Mobility Deficits: Adhesive Capsulitis.* JOSPT 2013;43(5) | Adhesive capsulitis (frozen shoulder) | © JOSPT. Facts only | No newer revision found; verify |
+| Rees JL et al. *Shoulder Pain Diagnosis, Treatment and Referral Guidelines for Primary, Community and Intermediate Care.* Shoulder & Elbow 2021. PMC7905504 | Primary-care assessment, red flags and urgent referral, imaging, referral | Not shown by Europe PMC; verify | Main candidate for safety screening |
+| BESS/BOA Patient Care Pathways (bess.ac.uk): Subacromial Shoulder Pain (2025), Atraumatic Shoulder Instability (2019), Glenohumeral Osteoarthritis (2016), Traumatic Anterior Instability (2015), Frozen Shoulder (2015) | Care pathways per condition | © British Elbow & Shoulder Society; public access, no reuse license. Facts only | Full texts needed |
+| Diercks R et al. *Guideline for diagnosis and treatment of subacromial pain syndrome* (Dutch Orthopaedic Association, with the Royal Dutch Society for Physical Therapy). Acta Orthop 2014. PMC4062801 | Subacromial pain syndrome | CC BY-NC-ND. Facts only | Open access |
+| NICE CKS: Shoulder pain | Primary-care summary | The CKS licence requires a commercial licence for commercial use outside the NHS | Not used without a licence |
+
+### 2. Diagnostic accuracy of physical tests
+
+| Source | Covers | License | Status |
+|---|---|---|---|
+| Gismervik SØ et al. *Physical examination tests of the shoulder: a systematic review and meta-analysis of diagnostic test performance.* BMC Musculoskelet Disord 2017;18:41. PMC5267375 | Ranks single tests by diagnostic odds ratio across common shoulder diagnoses | **CC BY** | Open access; reusable with attribution |
+| Hegedus EJ et al. Systematic review with meta-analysis of shoulder physical examination tests. Br J Sports Med 2008, updated 2012;46(14):964-978 | Pooled accuracy of individual tests and combinations | © BMJ. Facts only | Full text needed |
+| Hanchard NC et al. *Physical tests for shoulder impingements and local lesions of bursa, tendon or labrum that may accompany impingement.* Cochrane 2013, CD007427. PMC6464770 | Tests for impingement and related lesions | © Cochrane/Wiley. Facts only | Open access copy in PMC |
+
+### 3. Tests performed without a clinician
+
+| Source | Covers | Status |
+|---|---|---|
+| Telehealth versus in-person shoulder examination for rotator cuff tears, 2021 (PubMed 32871264) | Clinician-guided remote exam compared with in-person exam | Abstract only; license not checked |
+| Bari Shoulder Telemedicine Examination Protocol (B-STEP). PMC10381873 | Standard protocol for remote shoulder examination | License not checked |
+| Shoulder Self-Administered Motion Evaluation, Orthopedics 2018 | Motion assessed by the patient, compared with the physician's exam | Citation to verify |
+
+### 4. Supplementary
+
+| Source | Note |
+|---|---|
+| StatPearls (NCBI Bookshelf) | Free, regularly updated reference chapters, for example on the shoulder examination and on single conditions. Believed to be CC BY-NC-ND; verify. Facts only. Useful for structure; the primary studies it cites are recorded as the evidence. |
+| PEDro (pedro.org.au) | Free database of physiotherapy trials, systematic reviews, and guidelines. A search tool, not a source to cite. |
+| Physiopedia | License for reuse is unclear (the copyright page could not be read). Its terms restrict commercial use and bulk extraction. Background reading only. |
+| Textbooks | Optional. The MVP uses free primary sources. If needed, read through a library, not bought: Magee, *Orthopedic Physical Assessment*; Cleland et al., *Netter's Orthopaedic Clinical Examination: An Evidence-Based Approach*; Kisner & Colby, *Therapeutic Exercise*. Facts only, cited, never copied. Unlicensed copies (shared PDFs) are never used. |
+
+## Findings that affect the product
+
+1. **Most sources allow facts only.** Of the sources checked, only Gismervik 2017 is CC BY. Content must be written in our own words, with citations kept for every item (traceability, P-22).
+2. **Single tests are weak.** The reviews above report that no single physical test can be recommended on its own to identify a condition, and the Cochrane review found insufficient evidence for choosing tests in primary care. This supports the existing rule that no condition becomes supported without findings from at least two different tests (D-54). Results must stay non-diagnostic.
+3. **Self-performed tests are barely validated.** Almost all evidence comes from tests done by a clinician. Studies of remote exams are clinician-guided, and validation of fully self-performed tests is limited. This is the largest clinical risk for the movement-test UX. The reviewer must judge which tests are safe and meaningful without a clinician (P-21 constraint).
+4. **Safety screening has a clear starting point.** The primary-care guideline (Rees 2021) and the BESS/BOA pathways include red flags and urgent referral.
+5. **Exercises and media.** The guidelines describe kinds of exercise, not ready-made exercise programs with media. Specific exercises need review, and images and videos must be produced by us (T-34).
+
+## Next steps
+
+1. **Owner:** Review this list. Add, remove, or reprioritize sources.
+2. **Owner:** Get full texts that are not open access (JOSPT, BJSM, BESS pathways) through a subscription, purchase, or library access.
+3. Verify the license fields marked "verify" against each publisher.
+4. Done: evidence storage is decided (D-84).
+5. Proposed extraction order: safety screening (red flags) → MVP conditions (T-24) → movement tests (T-25) → interpretation rules → exercises.
+6. **Owner:** Find a qualified reviewer (T-06) before public release.

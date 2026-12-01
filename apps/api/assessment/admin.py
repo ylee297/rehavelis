@@ -1,11 +1,13 @@
 from django.contrib import admin, messages
 
+from clinical_knowledge.admin import EvidenceInline
 from core.versioning import VersionedAdminMixin, VersionStatus
 
 from . import publication
 from .models import (
     AssessmentDefinition,
     AssessmentQuestion,
+    AssessmentQuestionEvidence,
     AssessmentStep,
     AssessmentVersion,
     ResultText,
@@ -76,10 +78,18 @@ class AssessmentVersionAdmin(VersionedAdminMixin, admin.ModelAdmin):
             self.message_user(request, f"Published {published.item} {published.version}.")
 
 
+class QuestionEvidenceInline(EvidenceInline):
+    model = AssessmentQuestionEvidence
+
+    def owner_is_draft(self, obj) -> bool:
+        return obj is None or obj.assessment_version.status == VersionStatus.DRAFT
+
+
 @admin.register(AssessmentQuestion)
 class AssessmentQuestionAdmin(admin.ModelAdmin):
     list_display = ("key", "assessment_version", "purpose")
     list_filter = ("purpose",)
+    inlines = [QuestionEvidenceInline]
 
 
 @admin.register(SafetyRule)

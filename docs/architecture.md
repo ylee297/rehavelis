@@ -449,7 +449,7 @@ Boundary principle: content that is true no matter which assessment uses it belo
 - Pain location ↔ condition relationships, pain patterns, and referred pain patterns. Pain locations themselves belong to Anatomy.
 - Contraindications. The safety rules that apply them belong to Assessment.
 - Interpretation rules (finding ↔ condition), with their applicable context. Assessments only reference them (D-35).
-- Evidence sources: provisional. The representation is Deferred (T-21).
+- Evidence sources: `EvidenceSource` plus evidence links on item versions (D-84). Source files stay outside the repository; extraction notes live in `content/`.
 - Rehabilitation exercises (D-39). Exercise videos belong to Content Management.
 
 Anatomical structures belong to Anatomy. Classification starts minimal and flat for the MVP.

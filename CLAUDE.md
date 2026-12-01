@@ -32,7 +32,7 @@ Read these before starting any development work:
 - Do not change architectural decisions without explicit approval from the project owner. Do not make significant architectural changes on your own.
 - Treat **proposed** technologies as not yet approved. Confirm with the project owner before using them.
 - Do not add new dependencies without approval.
-- Keep the monorepo structure: the frontend is in `apps/web` (Next.js, npm) and the backend is in `apps/api` (Django + Django Ninja, uv), both in one Git repository. `docs/`, `.devcontainer/` (D-59), `README.md`, and `CLAUDE.md` stay at the root. Do not use monorepo tooling such as Nx, Turborepo, or pnpm workspaces.
+- Keep the monorepo structure: the frontend is in `apps/web` (Next.js, npm) and the backend is in `apps/api` (Django + Django Ninja, uv), both in one Git repository. `docs/`, `content/` (clinical content working notes, D-84), `.devcontainer/` (D-59), `README.md`, and `CLAUDE.md` stay at the root. Do not use monorepo tooling such as Nx, Turborepo, or pnpm workspaces.
 - Follow the internal folder structure in D-61: `apps/web` uses the App Router with `src/app/[locale]/(public|app)`, `features/`, and `shared/`; `apps/api` (D-72) is a Django project (`config/`) with apps `core`, `anatomy`, `clinical_knowledge`, `assessment`, `content`, and `accounts`. Foreign keys across apps are allowed; business logic calls other apps only through their `services.py`.
 - Keep the backend a **modular monolith**: one deployable Django application organized into functional modules (Django apps). Do not introduce microservices. The module structure is confirmed in D-61.
 
