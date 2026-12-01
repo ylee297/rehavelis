@@ -40,6 +40,10 @@ class ContentError(Exception):
     """Pinned content is incomplete or invalid. A content problem, not a user error."""
 
 
+class NotSaveable(Exception):
+    """The responses do not end in a completed result, for example a safety stop (D-83)."""
+
+
 def current_version(region_key: str) -> AssessmentVersion:
     """The highest published version that uses no knowledge disabled for safety."""
     published = AssessmentVersion.objects.filter(
@@ -227,3 +231,33 @@ def _safety_rule(
     if answer not in {option.key for option in question.options}:
         raise ContentError(f"safety rule {rule.pk}: answer is not an option of the question")
     return engine.SafetyRule(question=question.key, answer=answer)
+
+
+def completed_result(
+    region_key: str, version: str, pain_location: str, responses: list[engine.Response]
+) -> tuple[AssessmentVersion, str, list[str]]:
+    """Recompute a finished assessment so a saved result never trusts the browser (D-83).
+
+    Returns the version, the outcome kind, and the supported condition keys.
+    The responses themselves are not kept.
+    """
+    found = pinned_version(region_key, version)
+    snapshot = build_snapshot(found)
+    step = engine.next_step(snapshot, pain_location, responses)
+    if step["type"] != "result":
+        raise NotSaveable
+    return found, step["outcome"], engine.supported_conditions(snapshot, pain_location, responses)
+
+
+def show_saved_result(
+    version: AssessmentVersion, pain_location: str, condition_keys: set[str]
+) -> dict:
+    """The result again, from the version it was made with (D-52)."""
+    try:
+        return engine.saved_result(build_snapshot(version), pain_location, condition_keys)
+    except ValueError as error:
+        raise ContentError(f"saved result does not match version {version.version}") from error
+
+
+def is_disabled(version: AssessmentVersion) -> bool:
+    return version.status == VersionStatus.DISABLED or bool(disabled_knowledge(version))

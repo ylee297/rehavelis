@@ -997,14 +997,14 @@ Where no reason or trade-off was given in the original discussion, the entry say
 
 ### D-83: Saving completed results
 
-- **Status:** Confirmed design. Date: 2026-11-30. Implementation pending. Details D-52 and D-53 (T-51). Proposed by Claude Code and accepted by the owner with recommendations 1 to 6.
+- **Status:** Confirmed design. Date: 2026-11-30. Backend implemented 2026-12-01 (`accounts` app); frontend pending. Details D-52 and D-53 (T-51). Proposed by Claude Code and accepted by the owner with recommendations 1 to 6.
 - **Flow:**
   - Logged in: "Save this result" on the result screen. The first save asks for consent (kept for 1 year, can be deleted at any time); later saves need no new consent.
   - Logged out: "Log in to save". The result's inputs are kept in this tab's `sessionStorage` for at most 1 hour (amends D-71). After login or sign-up (Google included) the user is asked whether to save it. The copy is cleared when it is saved or a new assessment starts.
   - Account page: list of saved results, view again, delete, and delete the account (which deletes all saved results).
 - **Checked by the server:** The browser sends the pain location and all responses. The server recomputes the result with the engine, stores only the result, and discards the responses (D-52: answers are not stored).
 - **Stored per result:** a random UUID, the user, the assessment version, the pain location, the outcome kind (condition, multiple, elsewhere, inconclusive), the conditions shown, and the save time. Per user: the time consent to save results was given.
-- **API (part of T-04):** `POST /api/v1/results` (rejected with `consent_required` without consent), `GET /api/v1/results`, `GET /api/v1/results/{id}` (shown with that version's texts, with a notice if the version was disabled for safety), `DELETE /api/v1/results/{id}`, `DELETE /api/v1/account`. All need the login session and the CSRF token. Another user's result ID returns 404.
+- **API (part of T-04):** `POST /api/v1/results` (rejected with `consent_required` without consent), `GET /api/v1/results`, `GET /api/v1/results/{id}` (shown with that version's texts, with a notice if the version was disabled for safety), `DELETE /api/v1/results/{id}`, `DELETE /api/v1/account`. All need the login session and the CSRF token. Another user's result ID returns 404. Errors: `not_authenticated` (401), `consent_required` (409), `not_saveable` (422, unfinished or safety stop), `result_not_found` (404), `staff_account` (403: staff accounts are deleted only by an administrator, D-81). Account deletion takes `{"confirmation": "delete"}`. Saved results and consent records are not shown in Django Admin.
 - **Owner choices (recommendations accepted):**
   1. Safety-stop outcomes cannot be saved. They are advice to seek care, not an assessment result, and health data is kept to a minimum.
   2. Limitations are built from the responses, which are not stored. A saved result is shown without them, with a note that saved results do not include answer details.

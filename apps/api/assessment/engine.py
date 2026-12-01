@@ -239,7 +239,12 @@ def _decide(snapshot: Snapshot, pain_location: str, responses: list[Response]) -
         return _present(snapshot, eligible[0])
 
     # 4. Nothing more can change: map the states to a result (D-56).
-    return _result(snapshot, pain_location, responses, states)
+    return _result(
+        snapshot,
+        pain_location,
+        [key for key, state in states.items() if state == SUPPORTED],
+        _limitations(snapshot, responses),
+    )
 
 
 def _rule_conditions(snapshot: Snapshot, pain_location: str, test_key: str) -> set[str]:
@@ -275,12 +280,30 @@ def _option(option: Option) -> dict[str, str]:
     return {"key": option.key, "label": option.label}
 
 
-def _result(
-    snapshot: Snapshot, pain_location: str, responses: list[Response], states: dict[str, str]
-) -> dict[str, Any]:
-    supported = [key for key, state in states.items() if state == SUPPORTED]
-    limitations = _limitations(snapshot, responses)
+def supported_conditions(
+    snapshot: Snapshot, pain_location: str, responses: list[Response]
+) -> list[str]:
+    """Keys of the conditions in the supported state, in link order."""
+    states = candidate_states(snapshot, pain_location, responses)
+    return [key for key, state in states.items() if state == SUPPORTED]
 
+
+def saved_result(snapshot: Snapshot, pain_location: str, supported: set[str]) -> dict[str, Any]:
+    """A completed result shown again from stored references (D-83).
+
+    The answers are not stored, so the result has no limitations.
+    """
+    if pain_location not in {option.key for option in snapshot.pain_locations}:
+        raise ValueError("unknown pain location")
+    ordered = [key for key in snapshot.location_links.get(pain_location, ()) if key in supported]
+    if len(ordered) != len(supported):
+        raise ValueError("condition is not linked to the pain location")
+    return _result(snapshot, pain_location, ordered, [])
+
+
+def _result(
+    snapshot: Snapshot, pain_location: str, supported: list[str], limitations: list[str]
+) -> dict[str, Any]:
     if len(supported) == 1:
         condition = snapshot.conditions[supported[0]]
         return {

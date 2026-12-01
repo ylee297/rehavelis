@@ -3,8 +3,10 @@
 import logging
 
 from ninja import NinjaAPI
-from ninja.errors import ValidationError
+from ninja.errors import AuthenticationError, HttpError, ValidationError
 
+from accounts import services as accounts
+from accounts.api import router as accounts_router
 from assessment import engine, services
 from assessment.api import router as assessment_router
 from core.api import router as core_router
@@ -16,6 +18,7 @@ api = NinjaAPI(title="Rehavelis API", version="0.1.0")
 
 api.add_router("/", core_router)
 api.add_router("/", assessment_router)
+api.add_router("/", accounts_router)
 
 
 # Errors follow D-70. Bodies and logs never include user answers.
@@ -46,3 +49,36 @@ def content_error(request, exc):
     # Message names content items only, never user input.
     logger.error("Assessment content error: %s", exc)
     return problem(500, "server_error", "The assessment content is not available.")
+
+
+@api.exception_handler(AuthenticationError)
+def not_authenticated(request, exc):
+    return problem(401, "not_authenticated", "Log in to continue.")
+
+
+@api.exception_handler(HttpError)
+def http_error(request, exc):
+    # Raised by session auth when the CSRF token is missing or wrong.
+    if exc.status_code == 403:
+        return problem(403, "forbidden", "The request was refused.")
+    return problem(exc.status_code, "error", "The request could not be completed.")
+
+
+@api.exception_handler(services.NotSaveable)
+def not_saveable(request, exc):
+    return problem(422, "not_saveable", "Only a completed assessment result can be saved.")
+
+
+@api.exception_handler(accounts.ConsentRequired)
+def consent_required(request, exc):
+    return problem(409, "consent_required", "Agree to saving results first.")
+
+
+@api.exception_handler(accounts.ResultNotFound)
+def result_not_found(request, exc):
+    return problem(404, "result_not_found", "Result not found.")
+
+
+@api.exception_handler(accounts.StaffAccount)
+def staff_account(request, exc):
+    return problem(403, "staff_account", "Staff accounts are managed by an administrator.")
