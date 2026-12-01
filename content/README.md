@@ -42,7 +42,7 @@ One file per knowledge item. The file name is the item's key, for example `tests
 ---
 key: <item key, as in the database>
 kind: condition | test | rule | safety | exercise | pain-location-link
-status: draft | ready-for-review | reviewed | changes-requested
+status: draft | ready-for-review | reviewed | changes-requested | excluded
 reviewed_by:          # filled in by the reviewer
 reviewed_on:
 ---

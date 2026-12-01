@@ -50,7 +50,7 @@ Images and videos of tests and exercises are always produced by us (T-34).
 
 | Source | Covers | License | Status |
 |---|---|---|---|
-| Gismervik SØ et al. *Physical examination tests of the shoulder: a systematic review and meta-analysis of diagnostic test performance.* BMC Musculoskelet Disord 2017;18:41. PMC5267375 | Ranks single tests by diagnostic odds ratio across common shoulder diagnoses | **CC BY** | Open access; reusable with attribution |
+| `gismervik-2017-shoulder-tests`: Gismervik SØ et al. *Physical examination tests of the shoulder: a systematic review and meta-analysis of diagnostic test performance.* BMC Musculoskelet Disord 2017;18:41. doi:10.1186/s12891-017-1400-0. PMC5267375 | Ranks single tests by diagnostic odds ratio across common shoulder diagnoses | **CC BY 4.0** | **Accepted.** Full text read (NCBI) |
 | Hegedus EJ et al. Systematic review with meta-analysis of shoulder physical examination tests. Br J Sports Med 2008, updated 2012;46(14):964-978 | Pooled accuracy of individual tests and combinations | © BMJ. Facts only | Full text needed |
 | Hanchard NC et al. *Physical tests for shoulder impingements and local lesions of bursa, tendon or labrum that may accompany impingement.* Cochrane 2013, CD007427. PMC6464770 | Tests for impingement and related lesions | © Cochrane/Wiley. Facts only | Open access copy in PMC |
 
