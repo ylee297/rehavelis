@@ -36,4 +36,5 @@ verification links, are printed in the `runserver` console.
 A finished result can be saved by a logged-in user (D-83, `src/features/saved-results/`).
 Logged-out users go through log in to `/en/account/save-result/`; until then the
 result's inputs wait in this tab's `sessionStorage` for at most 1 hour. The server
-recomputes the result; the frontend never decides it.
+recomputes the result; the frontend never decides it. The account page lists saved
+results (view at `/en/account/result/?id=`), deletes them, and deletes the account.

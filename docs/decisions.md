@@ -997,7 +997,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 
 ### D-83: Saving completed results
 
-- **Status:** Confirmed design. Date: 2026-11-30. Backend implemented 2026-12-01 (`accounts` app). Frontend: saving from the result screen and after login is implemented (`/{locale}/account/save-result/`); the account page list, view, delete, and account deletion are pending. Known limit: after email sign-up the verification link opens in a new tab, where the pending result (kept in the original tab) is not available. Details D-52 and D-53 (T-51). Proposed by Claude Code and accepted by the owner with recommendations 1 to 6.
+- **Status:** Confirmed design. Date: 2026-11-30. Backend implemented 2026-12-01 (`accounts` app). Frontend implemented 2026-12-01: saving from the result screen and after login (`/{locale}/account/save-result/`), and on the account page the list, view (`/{locale}/account/result/?id=`), delete, and account deletion. Known limit: after email sign-up the verification link opens in a new tab, where the pending result (kept in the original tab) is not available. Details D-52 and D-53 (T-51). Proposed by Claude Code and accepted by the owner with recommendations 1 to 6.
 - **Flow:**
   - Logged in: "Save this result" on the result screen. The first save asks for consent (kept for 1 year, can be deleted at any time); later saves need no new consent.
   - Logged out: "Log in to save". The result's inputs are kept in this tab's `sessionStorage` for at most 1 hour (amends D-71). After login or sign-up (Google included) the user is asked whether to save it. The copy is cleared when it is saved or a new assessment starts.
