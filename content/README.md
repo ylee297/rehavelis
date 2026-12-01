@@ -3,7 +3,7 @@
 Working notes for building clinical content from published sources (D-82, D-84). This folder is the step between a source and the database:
 
 ```text
-source (PDF, kept outside the repository)
+source (read where it is published; files are not kept)
   -> source register (docs/clinical-sources.md, later the EvidenceSource table)
   -> extraction note (this folder)
   -> draft in Django Admin with evidence links
@@ -15,12 +15,12 @@ The notes are **not** what the application uses. The assessment engine reads onl
 
 ## Rules
 
-- **No extraction yet.** Notes are written only after the owner has reviewed the source list (D-82).
+- **Accepted sources only.** Notes use sources marked accepted in the source register (D-82).
 - **Our own words.** Never paste text, tables, or figures from a source, unless the source register marks it as reuse with attribution (for example CC BY).
 - **Every statement has a source.** Give the source key from the register and where to find it (page, section, or table).
 - **Report, do not judge.** Record evidence strength only as the source states it (for example a guideline's grade). No scores of our own.
 - **Unreviewed until reviewed.** Every note starts as `draft`. AI-assisted notes are never treated as validated (P-21).
-- **No source files here.** PDFs and other copies of sources stay outside the repository.
+- **No source files.** Sources are only recorded (D-84); PDFs and other copies are not kept.
 
 ## Layout
 

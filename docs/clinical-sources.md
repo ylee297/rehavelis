@@ -4,7 +4,7 @@ First survey of published sources for the shoulder assessment content (D-82, DF-
 
 - **Status:** Draft, 2026-11-30. Waiting for the project owner's review.
 - **Scope:** Sources only. Extraction starts after the owner reviews this list.
-- **Storage (D-84):** Source files stay outside the repository. This table is the source register until sources are entered as `EvidenceSource` rows in Django Admin. Extraction notes go in [content/](../content/README.md).
+- **Storage (D-84):** Source files are not kept; sources are only recorded. This table is the source register until sources are entered as `EvidenceSource` rows in Django Admin. Extraction notes go in [content/](../content/README.md).
 - **Caution:** Details below come from abstracts, publisher pages, and the Europe PMC API. Full texts were not read. Every source must be checked against its original before use. License notes are not legal advice (T-02).
 
 ## Reuse rules (D-82)
@@ -33,9 +33,12 @@ Images and videos of tests and exercises are always produced by us (T-34).
 
 | Source | Covers (from abstract or summary) | License | Status |
 |---|---|---|---|
+| Mitchell C, Adebajo A, Hay E, Carr A. *Shoulder pain: diagnosis and management in primary care.* BMJ 2005;331:1124. doi:10.1136/bmj.331.7525.1124. PMC1283277 | Primary-care overview, including red flags | © BMJ. Facts only | Full text download not allowed by the publisher; not read |
 | Desmeules F et al. *Rotator Cuff Tendinopathy Diagnosis, Nonsurgical Medical Care, and Rehabilitation: A Clinical Practice Guideline.* JOSPT 2025;55(4):235-274. doi:10.2519/jospt.2025.13182 | Rotator cuff tendinopathy, with or without calcification, and partial-thickness tears: diagnosis, care, rehabilitation | © JOSPT, Inc. Facts only | Full text needed |
 | Kelley MJ et al. *Shoulder Pain and Mobility Deficits: Adhesive Capsulitis.* JOSPT 2013;43(5) | Adhesive capsulitis (frozen shoulder) | © JOSPT. Facts only | No newer revision found; verify |
-| Rees JL et al. *Shoulder Pain Diagnosis, Treatment and Referral Guidelines for Primary, Community and Intermediate Care.* Shoulder & Elbow 2021. PMC7905504 | Primary-care assessment, red flags and urgent referral, imaging, referral | Not shown by Europe PMC; verify | Main candidate for safety screening |
+| Rees JL et al. *Shoulder Pain Diagnosis, Treatment and Referral Guidelines for Primary, Community and Intermediate Care.* Shoulder & Elbow 2021. PMC7905504 | Primary-care assessment, red flags and urgent referral, imaging, referral | © The British Elbow & Shoulder Society 2021. Facts only | The publisher does not allow full text download; not read |
+| `pandey-2025-bess-subacromial`: Pandey RA, Singh HP, BESS Subacromial Pain Working Group. *BESS Patient Care Pathway: Subacromial Pain.* Shoulder & Elbow 2025;17(6S):713-724. doi:10.1177/17585732251374282. PMC12611748 | Subacromial pain, GRADE-based; includes red flags for the shoulder and referral routes | © The Author(s) 2025; reuse through SAGE permissions. Facts only | **Accepted.** Full text read (PDF from bess.ac.uk) |
+| `nel-icb-2025-shoulder-pathway`: NHS North East London ICB. *Shoulder Pathway Guidelines.* Final version, circulated June 2025 | Local NHS primary-care pathway; red flag list that refers to BESS | No license stated. Facts only | **Accepted** as a corroborating source. Full text read |
 | BESS/BOA Patient Care Pathways (bess.ac.uk): Subacromial Shoulder Pain (2025), Atraumatic Shoulder Instability (2019), Glenohumeral Osteoarthritis (2016), Traumatic Anterior Instability (2015), Frozen Shoulder (2015) | Care pathways per condition | © British Elbow & Shoulder Society; public access, no reuse license. Facts only | Full texts needed |
 | Diercks R et al. *Guideline for diagnosis and treatment of subacromial pain syndrome* (Dutch Orthopaedic Association, with the Royal Dutch Society for Physical Therapy). Acta Orthop 2014. PMC4062801 | Subacromial pain syndrome | CC BY-NC-ND. Facts only | Open access |
 | NICE CKS: Shoulder pain | Primary-care summary | The CKS licence requires a commercial licence for commercial use outside the NHS | Not used without a licence |
@@ -76,7 +79,7 @@ Images and videos of tests and exercises are always produced by us (T-34).
 ## Next steps
 
 1. **Owner:** Review this list. Add, remove, or reprioritize sources.
-2. **Owner:** Get full texts that are not open access (JOSPT, BJSM, BESS pathways) through a subscription, purchase, or library access.
+2. Not now (owner, 2026-12-01): getting full texts that cannot be downloaded (for example Rees 2021, Mitchell 2005, JOSPT, BJSM).
 3. Verify the license fields marked "verify" against each publisher.
 4. Done: evidence storage is decided (D-84).
 5. Proposed extraction order: safety screening (red flags) → MVP conditions (T-24) → movement tests (T-25) → interpretation rules → exercises.

@@ -1016,7 +1016,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 ### D-84: Evidence storage and extraction notes
 
 - **Status:** Confirmed. Date: 2026-11-30. Resolves T-21. Implements D-82 and P-22. Proposed by Claude Code and accepted by the owner as recommended.
-- **Source files:** PDFs and other copies of sources are kept outside the repository, in the owner's private storage. The repository and the database store only identifiers (DOI, PMID, PMCID, ISBN, URL).
+- **Source files:** Not kept for now (owner, 2026-12-01). Sources are read where they are published and only recorded: the repository and the database store identifiers (DOI, PMID, PMCID, ISBN, URL), never the files.
 - **Extraction notes (option A):** Notes that turn a source into our own wording live in the repository under `content/` (one Markdown file per knowledge item, see [content/README.md](../content/README.md)). They are working notes for drafting and review. The application never reads them: the engine uses only reviewed, published content in PostgreSQL.
 - **Database:**
   - **`EvidenceSource`** (Clinical Knowledge): one row per source with citation, type (guideline, systematic review, study, reference), year, edition, identifiers (at least one required), reuse terms (with attribution, or facts only), license note, and access date. A new edition or guideline revision is a new row, so older versions keep their evidence.
