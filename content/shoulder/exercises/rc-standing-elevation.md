@@ -1,12 +1,15 @@
 ---
 key: rc-standing-elevation
 kind: exercise
-status: draft
+status: excluded
 reviewed_by:
 reviewed_on:
 ---
 
 # Standing arm lift with a band
+
+
+**Excluded (owner, 2026-12-02, D-92).** Results show a short set of one to three exercises a user can do alone, not a multi-week program. This exercise belongs to a later phase of the SExSI program (phases are cumulative: phase 1 has one exercise, phases 2 and 3 each add one), so it is left out. The note stays for the reviewer.
 
 ## Content
 For: rotator cuff related shoulder pain. Adapted from the SExSI trial home program, exercise 2 (CC BY 4.0, Clausen et al. 2018). In the trial it was added from week 6.

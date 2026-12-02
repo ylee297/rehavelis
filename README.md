@@ -25,7 +25,7 @@ Physiotherapy services can be expensive, especially for people without adequate 
 
 ## MVP Scope
 
-- **Body region:** Shoulder only.
+- **Body regions:** The whole body in eight regions (neck, shoulder, lower back, elbow, wrist and hand, hip, knee, and ankle and foot), added one at a time. The shoulder is built first (D-91).
 - **Visual-first pain location selection:** Users pick a general region on a whole-body illustration, then the approximate pain area on a regional illustration. Interactive illustrations are simplified for usability. The selected location is a starting point, not a diagnosis.
 - **Movement test-oriented assessment:** Movement tests are the main interaction. Extra questions are asked only when needed.
 - **Safety screening:** Runs before any movement test and takes priority over normal assessment progression.
@@ -116,7 +116,6 @@ Whether API traffic is routed through CloudFront is still TBD. See [docs/archite
 
 These features are possible later additions. They are outside the MVP:
 
-- Additional body regions, such as the knee and the hip and pelvis
 - More detailed anatomical assessments
 - Personalized rehabilitation guidance
 - Personal profiles

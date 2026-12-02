@@ -10,13 +10,12 @@ from django.test import Client
 
 pytestmark = pytest.mark.django_db
 
-NEXT = "/api/v1/assessments/shoulder/versions/0.3.0/next"
+NEXT = "/api/v1/assessments/shoulder/versions/0.5.0/next"
 SAFETY_KEYS = [
     "recent-injury",
     "dislocation",
     "infection-signs",
     "lump-or-swelling",
-    "cancer-history",
     "multiple-joints",
     "age-under-18",
 ]
@@ -51,7 +50,7 @@ def run(answers: dict[str, str], location="shoulder-front"):
 
 def test_draft_version_is_current():
     data = Client().get("/api/v1/assessments/shoulder/current").json()
-    assert data["version"] == "0.3.0"
+    assert data["version"] == "0.5.0"
 
 
 def test_tests_show_placeholder_drawings():
@@ -74,11 +73,10 @@ def test_rotator_cuff_pattern():
     assert end["outcome"] == "condition"
     assert end["title"] == "Rotator cuff related shoulder pain"
     assert end["rehabilitationAvailable"] is True
+    # A short set of one to three exercises, never a multi-week program (D-92).
     assert [e["key"] for e in end["exercises"]] == [
         "rc-isometric-side-press",
         "rc-supported-outward-rotation",
-        "rc-standing-elevation",
-        "rc-unsupported-outward-rotation",
     ]
     assert end["exercises"][0]["imageUrl"] == "/media/placeholders/rc-isometric-side-press.svg"
     assert end["exercises"][0]["videoUrl"] is None
@@ -100,6 +98,7 @@ def test_stiff_shoulder_pattern():
     )
     assert end["outcome"] == "condition"
     assert end["title"] == "Stiff, painful shoulder"
+    # A short set of one to three exercises, never a multi-week program (D-92).
     assert [e["key"] for e in end["exercises"]] == ["sps-pendulum", "sps-finger-walk"]
 
 

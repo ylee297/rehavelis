@@ -95,7 +95,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 
 ### D-11: Shoulder-first MVP
 
-- **Status:** Confirmed
+- **Status:** Superseded by D-91 (2026-12-02): the shoulder came first; the complete MVP covers the whole body.
 - **Decision:** The MVP supports shoulder assessment only. Knee and hip/pelvis are planned for later.
 - **Reason:** No specific reason was recorded in the original discussion.
 - **Trade-offs:** The architecture and assessment engine must still allow new body regions to be added without redesigning the entire system.
@@ -444,7 +444,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - General education (for example posture, injury prevention, when to see a professional)
   - Information pages (for example about, disclaimer, privacy)
 - **Not public:** There is no public exercise library. Rehabilitation exercise videos are shown only after an assessment is completed, as part of its result and rehabilitation guidance (D-39). They are not published as public, indexable pages. Without user accounts this is a navigation and indexing restriction, not access control.
-- **Scope:** Shoulder-related content only in the MVP. Other regions are added after the shoulder flow is validated.
+- **Scope:** Content for every assessed region (D-91). Regions are added one at a time after the shoulder.
 - **Linking:** The assessment result links to the rehabilitation information for that result. The rehabilitation information page is **not public**: it is part of the post-assessment flow and is not indexed. Information pages do not link into the assessment in the MVP. The entry point is the body map UI (click a region, then assess).
 - **Storage:** Educational content is stored in PostgreSQL (Content Management domain) and can reuse Clinical Knowledge such as condition names. The Next.js Static Export reads it at build time. Changes need a rebuild and redeploy. The build-time pipeline is defined by D-90.
 - **Disclaimers and positioning:**
@@ -1046,7 +1046,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - `sequence`: the order in a result's exercise list, lowest first; ties by key.
   - `sets` (number), `repetitions` (short text, for example "10-15" or "Until tired (about 15-20)"), `frequency` (short text, for example "Every day"), `hold_seconds` (number). All optional.
 - **API (additive to D-85):** each exercise also has `sets`, `repetitions`, `frequency`, and `holdSeconds`.
-- **Frontend:** the dose is shown as a short labeled list next to the instructions. When `holdSeconds` is set, a "Start N-second hold" countdown is offered. The timer only counts; the backend decides the time.
+- **Frontend:** the dose is shown as a short labeled list next to the instructions. The hold time is shown in writing; the countdown timer was removed (owner, 2026-12-02, D-92).
 - **Reason:** A timer needs the hold time as data, not inside the instruction text, and an explicit order keeps a progression (for example weeks 1-5, 6-10, 11-16) in the right order.
 - **Later:** `repetitions` and `frequency` are free text, so they are translated as text (T-44).
 
@@ -1062,9 +1062,10 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Status:** Confirmed. Date: 2026-12-01. Owner's decision.
 - **Decision:**
   - The assessment targets musculoskeletal problems that come from exercise, posture, and work: inflammation, overload, or weakness of muscles and tendons, and the stiff, painful shoulder. It does not try to give deep medical information.
-  - Safety screening keeps simple, sourced red flags that a user can answer (injury, dislocation, signs of infection, lump or swelling, cancer history, several painful joints, age). Mandatory safety screening is never removed (CLAUDE.md).
+  - Safety screening keeps simple, sourced red flags that a user can answer (injury, dislocation, signs of infection, lump or swelling, several painful joints, age). Mandatory safety screening is never removed (CLAUDE.md).
   - Questions about signs of heart or internal organ problems are **not** asked. The draft item `chest-or-body-symptoms` is excluded.
   - The sudden-weakness-after-injury question is not asked (owner, 2026-12-02): the injury question already stops the assessment for any injury, so it only reached users without an injury.
+  - The cancer-history question is not asked (owner, 2026-12-02); it stopped anyone with any past cancer. The safety questions show a notice instead, without a stop: "If you have or have had cancer, check with your doctor before using this assessment." The reviewer (T-06) must confirm this, since all three guidelines list a cancer history as a red flag.
   - Results stay worded as possibilities, not diagnoses.
 - **Reason:** Keep the app simple and within its purpose; deeper medical screening belongs to doctors.
 - **Risk and check:** A clinical guideline lists heart and organ signs as red flags for shoulder pain (desmeules-2025-jospt-rotator-cuff, no. 3). The professional reviewer (T-06) must confirm that leaving this out is acceptable, for example with a general notice instead.
@@ -1091,6 +1092,27 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Sources page (T-57):** built from all `EvidenceSource` rows, grouped by source type, with a link (DOI, PMC, or URL). A separate licenses page (owner, 2026-12-02) lists the sources adapted under an open license (with the license and its deed) apart from the sources used for facts only, and states that drawings and videos are our own. In development `seed_public_content` loads the accepted sources from `docs/clinical-sources.md` and the draft pages.
   - **Linking:** information pages do not link into the assessment (D-41); only the home page does. The footer on every page links to About, Not a diagnosis, Sources, and Licenses. Every educational page shows a "not a diagnosis" notice. Exercises stay non-public (D-41).
 - **Reason:** One small table and three read-only endpoints reuse the existing versioning, keep content in PostgreSQL as D-41 requires, and keep the frontend fully static.
+
+### D-91: The MVP covers the whole body
+
+- **Status:** Confirmed. Date: 2026-12-02. Owner's decision; region list, order, and content files proposed by Claude Code and accepted as recommended. Supersedes D-11.
+- **Decision:**
+  - **Scope:** the complete MVP covers eight regions: neck, shoulder, lower back, elbow, wrist and hand, hip, knee, and ankle and foot. The upper back is left out for now (few sources). The shoulder, already built, is the template.
+  - **Order:** neck → lower back → knee → elbow → hip → ankle and foot → wrist and hand. One region at a time, each finished and checked before the next, with the same steps as the shoulder (sources, safety, conditions, tests, rules, exercises, public pages, pain areas).
+  - **Focus:** D-88 applies to every region (muscle and tendon problems from exercise, posture, and work). Region-specific red flags that are musculoskeletal or spinal, such as cauda equina signs for the lower back, are part of safety screening.
+  - **Step 0 (before the next region):** the closer view and pain areas become a per-region setting in the web app; draft content moves from Python seed code to one data file per region, loaded by one command. The same files later load content into a deployed database (T-15). File format and loader details are shown to the owner before they are built.
+  - Links from "pain from elsewhere" (D-44) to another region's assessment are decided after the regions exist.
+  - Unchanged: no professional review during MVP development, review before public release (D-89); one region per assessment; region list from the API (D-87).
+- **Reason:** The owner wants the complete MVP to serve common pain anywhere in the body; the engine and API were built region-neutral (D-11 trade-off, D-87).
+
+### D-92: Results show a short exercise set
+
+- **Status:** Confirmed. Date: 2026-12-02. Owner's decision. Replaces the guided-session idea discussed the same day (not built).
+- **Decision:**
+  - A single-condition result shows **one to three** exercises a user can do alone, each with a video (a placeholder drawing until the videos exist, T-34) and the dose in writing (sets, repetitions, hold, how often; D-86). No timer (owner, 2026-12-02).
+  - No multi-week programs and no guided session. Where a source program has phases, only exercises and doses of its first phase are used.
+  - Shoulder: rotator cuff related pain shows E1 (SELF) and E2 (SExSI phase 1); E3 and E4 (SExSI phases 2 and 3) are excluded. The stiff, painful shoulder keeps E5 and E6.
+- **Reason:** The app gives short, self-guided advice, not a long rehabilitation program; long programs need follow-up the app does not provide.
 
 ---
 

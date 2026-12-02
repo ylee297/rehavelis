@@ -5,7 +5,7 @@ chosen by the owner. It is NOT reviewed by a professional (T-06) and must
 never be published outside development. Every user-facing text says so.
 
 The command reuses the shoulder region and assessment from `seed_placeholder`,
-adds the draft knowledge items, and publishes assessment version 0.3.0 with
+adds the draft knowledge items, and publishes assessment version 0.5.0 with
 only the draft items pinned, so the app can be tried end to end.
 """
 
@@ -42,8 +42,9 @@ from content.models import MediaAsset
 from core.versioning import VersionStatus
 
 DRAFT = "Draft, not reviewed by a professional."
-# 0.3.0: without the sudden-weakness question (2026-12-02).
-VERSION = {"major": 0, "minor": 3, "patch": 0}
+# 0.5.0: without the sudden-weakness and cancer questions, and with a short exercise set
+# (rc-standing-elevation and rc-unsupported-outward-rotation excluded, D-92), 2026-12-02.
+VERSION = {"major": 0, "minor": 5, "patch": 0}
 KNOWLEDGE = {"status": VersionStatus.PUBLISHED, "major": 0, "minor": 1, "patch": 0}
 
 YES_NO = [
@@ -52,7 +53,8 @@ YES_NO = [
     {"key": "not_sure", "label": "Not sure"},
 ]
 
-# content/shoulder/safety/ (chest-or-body-symptoms and sudden-weakness-after-injury are excluded).
+# content/shoulder/safety/ (chest-or-body-symptoms, sudden-weakness-after-injury, and
+# cancer-history are excluded; cancer is a notice in the web app).
 SAFETY_QUESTIONS = [
     (
         "recent-injury",
@@ -72,7 +74,6 @@ SAFETY_QUESTIONS = [
         "Have you noticed a new lump, swelling, or change in shape around your shoulder or "
         "upper arm?",
     ),
-    ("cancer-history", "Have you ever been diagnosed with cancer?"),
     ("multiple-joints", "Do you also have pain or swelling in several other joints?"),
     ("age-under-18", "Are you under 18?"),
 ]
@@ -184,36 +185,6 @@ EXERCISES = [
             "sets": 3,
             "repetitions": "Until tired (about 15-20)",
             "frequency": "Every day",
-            "hold_seconds": 5,
-        },
-    ),
-    (
-        "rc-standing-elevation",
-        "rotator-cuff-related-pain",
-        "Standing arm lift with a band",
-        "1. Stand with feet shoulder-width apart, back straight.\n2. Hold one end of an elastic "
-        "band in the hand of the painful side, the other end under the opposite foot.\n3. Lift "
-        "the arm out to the side, slightly forward, to about halfway to shoulder height "
-        "(2 seconds), hold, then lower slowly (2 seconds).\n\n" + BAND_PAIN,
-        {
-            "sets": 2,
-            "repetitions": "Until tired (about 10-15)",
-            "frequency": "Every other day, from week 6",
-            "hold_seconds": 5,
-        },
-    ),
-    (
-        "rc-unsupported-outward-rotation",
-        "rotator-cuff-related-pain",
-        "Standing outward rotation with a band",
-        "1. Stand straight, the painful arm a little away from the body, elbow bent to a right "
-        "angle, forearm across the body.\n2. Hold one end of an elastic band, the other end under "
-        "the opposite foot.\n3. Turn the forearm outward (2 seconds), hold, then return "
-        "slowly (2 seconds).\n\n" + BAND_PAIN,
-        {
-            "sets": 2,
-            "repetitions": "Until tired (about 8-10)",
-            "frequency": "Every other day, from week 11",
             "hold_seconds": 5,
         },
     ),

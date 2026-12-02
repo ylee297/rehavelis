@@ -139,7 +139,7 @@ The system must allow new body regions to be added without redesigning the entir
 
 ### 4.9 Public Educational Content (Confirmed, D-41)
 
-The platform includes public educational content that should be discoverable by search engines. In the MVP it covers the shoulder only:
+The platform includes public educational content that should be discoverable by search engines. In the MVP it covers each assessed region (D-91):
 
 - Homepage
 - Body region information
@@ -183,7 +183,7 @@ The following priorities have been identified. No specific numerical targets hav
 
 **In scope:**
 
-- Shoulder assessment only
+- Assessment of eight regions: neck, shoulder, lower back, elbow, wrist and hand, hip, knee, and ankle and foot, one region at a time, shoulder first (D-91)
 - Visual-first assessment: a whole-body illustration, then a regional illustration for selecting the approximate pain area
 - Movement test-oriented assessment, with additional questions only when needed
 - Safety screening that takes priority over normal progression
@@ -193,7 +193,7 @@ The following priorities have been identified. No specific numerical targets hav
 
 **Out of scope (MVP):**
 
-- Additional body regions
+- The upper back, and regions beyond the eight in D-91
 - More detailed anatomical assessments
 - Personalized rehabilitation guidance
 - Premium features and subscriptions
@@ -234,7 +234,7 @@ The following priorities have been identified. No specific numerical targets hav
 
 Document only. Do not design or implement these in the MVP.
 
-- Additional body regions (knee, hip and pelvis)
+- Body regions beyond the eight in D-91 (for example the upper back)
 - More detailed anatomical assessments
 - Personalized assessments
 - Personalized rehabilitation guidance

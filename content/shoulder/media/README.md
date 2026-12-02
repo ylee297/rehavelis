@@ -18,7 +18,5 @@ Simple line drawings of the start and end position for each draft test and exerc
 | hand-behind-back-range.svg | Test: reaching up the back (from behind) |
 | rc-isometric-side-press.svg | Exercise: pressing the arm out against a wall |
 | rc-supported-outward-rotation.svg | Exercise: outward rotation with the elbow on a table (from above) |
-| rc-standing-elevation.svg | Exercise: lifting the arm with a band under the other foot |
-| rc-unsupported-outward-rotation.svg | Exercise: standing outward rotation (from above) |
 | sps-pendulum.svg | Exercise: pendulum swing |
 | sps-finger-walk.svg | Exercise: finger walk up the wall |

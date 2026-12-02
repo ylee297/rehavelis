@@ -42,8 +42,10 @@ The guidance below is written for frozen shoulder. For shoulder osteoarthritis (
 |---|---|---|
 | [rc-isometric-side-press](rc-isometric-side-press.md) | Rotator cuff related pain (gentle start) | littlewood-2012-self-protocol |
 | [rc-supported-outward-rotation](rc-supported-outward-rotation.md) | Rotator cuff related pain (weeks 1-5) | clausen-2018-sexsi-protocol |
-| [rc-standing-elevation](rc-standing-elevation.md) | Rotator cuff related pain (from week 6) | clausen-2018-sexsi-protocol |
-| [rc-unsupported-outward-rotation](rc-unsupported-outward-rotation.md) | Rotator cuff related pain (from week 11) | clausen-2018-sexsi-protocol |
+| ~~[rc-standing-elevation](rc-standing-elevation.md)~~ | Excluded (D-92): SExSI phase 2 | clausen-2018-sexsi-protocol |
+| ~~[rc-unsupported-outward-rotation](rc-unsupported-outward-rotation.md)~~ | Excluded (D-92): SExSI phase 3 | clausen-2018-sexsi-protocol |
+
+**Short set only (owner, 2026-12-02, D-92):** each result shows one to three exercises a user can do alone, with a video and a written dose. No multi-week programs. The SExSI program is cumulative over 16 weeks (phase 1: one exercise; phases 2 and 3 each add one, with lower repetitions), so only its phase 1 exercise is used, with the phase 1 dose.
 | [sps-pendulum](sps-pendulum.md) | Stiff, painful shoulder | brealey-2017-uk-frost-protocol (named only; description not sourced) |
 | [sps-finger-walk](sps-finger-walk.md) | Stiff, painful shoulder | sheu-2026-frozen-shoulder-app (figure; description not sourced) |
 

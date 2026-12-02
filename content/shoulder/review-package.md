@@ -33,7 +33,7 @@ Asked first, one at a time. Answers: Yes / No / Not sure. In the draft, only "Ye
 | S3 | Has your shoulder come out of its joint, or does it feel like it is out of place now? | BESS 2025; NHS NEL 2025 (traumatic or non-traumatic dislocation); BESS 2015 (unreduced dislocation: same day) |
 | S4 | Is the skin over your shoulder red, or do you have a fever or chills, or feel generally unwell? | BESS 2025 (infection: immediate referral); NHS NEL 2025; JOSPT 2025 (fever or chills); BESS 2015 (same day) |
 | S5 | Have you noticed a new lump, swelling, or change in shape around your shoulder or upper arm? | BESS 2025; NHS NEL 2025; JOSPT 2025 (suspicious deformity) |
-| S6 | Have you ever been diagnosed with cancer? | BESS 2025 (suspected malignancy); NHS NEL 2025 (past history, with a question mark); JOSPT 2025 (history of cancer) |
+| ~~S6~~ | Removed (2026-12-02): replaced by a notice on the safety questions, without a stop: "If you have or have had cancer, check with your doctor before using this assessment." Was: "Have you ever been diagnosed with cancer?" | BESS 2025 (suspected malignancy); NHS NEL 2025 (past history, with a question mark); JOSPT 2025 (history of cancer) |
 | S7 | Do you also have pain or swelling in several other joints? | BESS 2025 (inflammation or multiple joints: rheumatology) |
 | S8 | Are you under 18? | BESS 2025 (child or adolescent: trauma and orthopaedics) |
 
@@ -45,7 +45,7 @@ Questions:
 1. Can users answer each question reliably? Is the wording right?
 2. The sources name different urgencies (same day, urgent, routine specialist). Is one stop screen enough, or does it need different advice per question?
 3. Should "Not sure" stop the assessment like "Yes"?
-4. S6: should a past cancer diagnosis alone stop the assessment?
+4. S6 was replaced by a notice that does not stop the assessment. Is that acceptable, or must a cancer history stop it?
 5. S7 and S8 lead to routine specialist care in the sources. Should they stop the assessment, or show a notice?
 6. Is it acceptable to leave out heart and organ signs, for example with a short general notice instead?
 
@@ -140,8 +140,10 @@ Shown only with a single-condition result. The guidelines recommend kinds of exe
 |---|---|---|---|
 | E1 | Press the arm out against a wall without moving it | 3 sets of 10-15, twice a day | SELF protocol (Littlewood 2012), Box 1 |
 | E2 | Supported outward rotation with an elastic band, elbow on a table | 3 sets until tired (about 15-20), every day, 5-second hold | SExSI protocol (Clausen 2018), exercise 1, phase 1 |
-| E3 | Standing arm lift with a band to about 45 degrees | 2 sets until tired (about 10-15), every other day from week 6, 5-second hold | SExSI exercise 2, phase 2 |
-| E4 | Standing outward rotation with a band | 2 sets until tired (about 8-10), every other day from week 11, 5-second hold | SExSI exercise 3, phase 3 |
+| ~~E3~~ | Removed (D-92): standing arm lift with a band, SExSI phase 2 | | |
+| ~~E4~~ | Removed (D-92): standing outward rotation with a band, SExSI phase 3 | | |
+
+Results show a short set of one to three exercises a user can do alone, not a multi-week program (owner, D-92). The SExSI program adds an exercise in each phase over 16 weeks, so only its phase 1 exercise (E2) is used.
 
 Pain advice with the band exercises (SExSI): some bearable pain during the exercise is fine; if the shoulder is worse for more than 24 hours afterwards, use less resistance next time. SELF and GRASP: pain during exercise is acceptable if it settles afterwards.
 
@@ -157,8 +159,8 @@ Evidence: an active exercise program is the first treatment (JOSPT 2025 no. 25, 
 Evidence: stretching intensity should match irritability; for a highly irritable shoulder only pain-free passive or assisted movement (JOSPT 2013 pp. A3, A11). The app does not ask about irritability, so only gentle exercises are offered, with advice to see a professional. For osteoarthritis, BESS 2016 lists physical therapy but notes a poor response to non-surgical care in established osteoarthritis (pp. 204, 211).
 
 Questions:
-19. Are E1 to E4 suitable as a self-guided home program? Without a physiotherapist testing the band resistance, how should users choose the band?
-20. Should the later phases (E3, E4) be shown at all, or only E1 and E2 with advice to see a professional for progression?
+19. Are E1 and E2 suitable as a short self-guided set? Without a physiotherapist testing the band resistance, how should users choose the band?
+20. E1 (SELF) and E2 (SExSI phase 1) come from different programs. Is it right to show them together, and should the result say when to see a professional for progression?
 21. Are E5 and E6 safe for both frozen shoulder and osteoarthritis? Please correct the instructions and add a dose.
 22. Is the pain advice right for users without supervision?
 

@@ -4,7 +4,7 @@ Persistent instructions for Claude Code sessions in this repository.
 
 ## Project Context
 
-This is a web-based physiotherapy and injury assessment platform. The MVP covers **shoulder assessment only**. It does not provide definitive medical diagnoses and does not replace professional care.
+This is a web-based physiotherapy and injury assessment platform. The MVP covers the **whole body** in eight regions, built one region at a time; the shoulder is done first (D-91). It does not provide definitive medical diagnoses and does not replace professional care.
 
 **Current phase:** Implementation started. The Dev Container (D-58, D-59, D-66) and `apps/web` (D-67) are set up. `apps/api` has not been created yet; the project owner mainly implements the backend.
 

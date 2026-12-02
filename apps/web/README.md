@@ -51,5 +51,5 @@ results (view at `/en/account/result/?id=`), deletes them, and deletes the accou
 
 ## Exercises
 
-A single-condition result lists its exercises in order, with their dose and a hold timer (D-85, D-86, `src/features/rehabilitation/`). Until the videos exist,
+A single-condition result lists its exercises in order, with their written dose (D-85, D-86, D-92, `src/features/rehabilitation/`). Until the videos exist,
 placeholder drawings from `public/media/placeholders/` are shown (T-34).

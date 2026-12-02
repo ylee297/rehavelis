@@ -1,12 +1,14 @@
 ---
 key: cancer-history
 kind: safety
-status: draft
+status: excluded
 reviewed_by:
 reviewed_on:
 ---
 
 # Cancer
+
+**Excluded as a question (owner, 2026-12-02).** The question is not asked, because it stopped anyone with any past cancer and felt too medical. Instead the safety questions show a notice: "If you have or have had cancer, check with your doctor before using this assessment." The assessment does not stop. The reviewer (T-06) confirms this is acceptable.
 
 ## Content
 Suspected cancer or a tumour needs urgent referral through the local urgent cancer pathway (BESS). The NHS pathway adds a past history of cancer as a point to check, marked with a question mark. The JOSPT guideline lists a history of cancer as a sign of serious disease (expert opinion).

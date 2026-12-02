@@ -58,7 +58,12 @@ const HEADINGS: Record<string, { title: string; intro: string }> = {
     title: "Where on the shoulder?",
     intro: "Choose the one area where it hurts most. This is a starting point, not a diagnosis.",
   },
-  question: { title: "Before any movement", intro: "A few safety questions come first." },
+  question: {
+    title: "Before any movement",
+    // Replaces the cancer-history question, without a stop (owner, 2026-12-02).
+    intro:
+      "A few safety questions come first. If you have or have had cancer, check with your doctor before using this assessment.",
+  },
   test: { title: "Movement test", intro: "Follow the instructions, then tell us what you felt." },
   result: { title: "Your result", intro: "What your answers suggest, and its limits." },
   safety_stop: { title: "Assessment stopped", intro: "Your safety comes first." },

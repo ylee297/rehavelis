@@ -1,5 +1,4 @@
 import type { ExerciseItem } from "@/shared/api/assessment-contract";
-import { HoldTimer } from "./hold-timer";
 
 // Rehabilitation exercises for a finished result (D-39). The backend chooses
 // them from the result; this component only shows them. Exercises are never
@@ -23,7 +22,6 @@ export function ExerciseList({ exercises }: { exercises: ExerciseItem[] }) {
             <ExerciseMedia exercise={exercise} />
             <Dose exercise={exercise} />
             <p className="whitespace-pre-line">{exercise.instructions}</p>
-            {exercise.holdSeconds ? <HoldTimer seconds={exercise.holdSeconds} /> : null}
           </li>
         ))}
       </ol>
