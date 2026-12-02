@@ -2,35 +2,35 @@
 
 import { usePreviewSelect } from "@/shared/ui/use-preview-select";
 import { ANATOMY_CANVAS } from "./anatomy/male-shapes";
-import { AnatomyArtwork, ShapePath, shoulderShapes } from "./figure";
-import { selectableRegions, type BodyRegion, type BodyRegionKey } from "./regions";
+import { AnatomyArtwork, ShapePath } from "./figure";
+import { shapesFor, type BodyRegion, type BodyRegionKey } from "./regions";
 
 // Whole-body map (D-63, D-64, D-65, D-69).
 // - Front and back views side by side, one body type.
-// - The shoulder region (all deltoid shapes, both sides, both views) highlights
-//   together on hover or focus (D-38, D-64).
+// - Each offered region (for the shoulder: all deltoid shapes, both sides, both
+//   views) highlights together on hover or focus (D-38, D-64).
 // - Mouse, touch, and keyboard behavior come from usePreviewSelect.
 // The map only reports the selected region key. It makes no clinical decision.
 
 interface Props {
+  /** Regions the backend offers and the artwork can draw. */
+  regions: BodyRegion[];
   initialRegion?: BodyRegionKey | null;
   onContinue: (region: BodyRegion) => void;
 }
 
-export function BodyMap({ initialRegion = null, onContinue }: Props) {
+export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
   const { active, selected, setSelected, handlersFor } =
     usePreviewSelect<BodyRegionKey>(initialRegion);
 
-  const region = selectableRegions[0];
-  const activeLabel = selectableRegions.find((r) => r.key === active)?.label;
-  const isActive = active === region.key;
-  const isSelected = selected === region.key;
+  const activeRegion = regions.find((r) => r.key === active);
+  const selectedRegion = regions.find((r) => r.key === selected);
 
-  const hitClass = isSelected
-    ? "fill-[var(--accent)] stroke-[var(--figure-line)]"
-    : isActive
-      ? "fill-[var(--accent)]/75 stroke-[var(--figure-line)]"
-      : "fill-transparent stroke-transparent";
+  function hitClass(key: BodyRegionKey) {
+    if (selected === key) return "fill-[var(--accent)] stroke-[var(--figure-line)]";
+    if (active === key) return "fill-[var(--accent)]/75 stroke-[var(--figure-line)]";
+    return "fill-transparent stroke-transparent";
+  }
 
   return (
     <div className="flex w-full flex-col items-center gap-6">
@@ -42,28 +42,31 @@ export function BodyMap({ initialRegion = null, onContinue }: Props) {
       >
         <AnatomyArtwork views={["front", "back"]} />
 
-        {/* Hit layer: one focusable group for the whole shoulder region. */}
-        <g
-          role="button"
-          tabIndex={0}
-          aria-label={region.label}
-          aria-pressed={isSelected}
-          className="cursor-pointer outline-none [&:focus-visible_path]:stroke-[var(--accent)]"
-          {...handlersFor(region.key)}
-        >
-          {shoulderShapes.map((shape, i) => (
-            <g key={i}>
-              <ShapePath shape={shape} pointerEvents="all" className={hitClass} />
-              {/* A wide transparent stroke enlarges the tap target (FR-BM-5). */}
-              <ShapePath
-                shape={shape}
-                pointerEvents="stroke"
-                strokeWidth={14}
-                className="fill-none stroke-transparent"
-              />
-            </g>
-          ))}
-        </g>
+        {/* Hit layer: one focusable group per region. */}
+        {regions.map((region) => (
+          <g
+            key={region.key}
+            role="button"
+            tabIndex={0}
+            aria-label={region.label}
+            aria-pressed={selected === region.key}
+            className="cursor-pointer outline-none [&:focus-visible_path]:stroke-[var(--accent)]"
+            {...handlersFor(region.key)}
+          >
+            {shapesFor(region.key).map((shape, i) => (
+              <g key={i}>
+                <ShapePath shape={shape} pointerEvents="all" className={hitClass(region.key)} />
+                {/* A wide transparent stroke enlarges the tap target (FR-BM-5). */}
+                <ShapePath
+                  shape={shape}
+                  pointerEvents="stroke"
+                  strokeWidth={14}
+                  className="fill-none stroke-transparent"
+                />
+              </g>
+            ))}
+          </g>
+        ))}
       </svg>
 
       {/* View labels as HTML so they stay readable on small screens. */}
@@ -76,32 +79,36 @@ export function BodyMap({ initialRegion = null, onContinue }: Props) {
       </div>
 
       <div className="flex min-h-[88px] w-full max-w-md flex-col items-center gap-3 text-center">
-        {isSelected ? (
+        {selectedRegion ? (
           <>
             <p>
-              <span className="font-medium">{region.label}</span> selected.
+              <span className="font-medium">{selectedRegion.label}</span> selected.
             </p>
             <button
               type="button"
-              onClick={() => onContinue(region)}
+              onClick={() => onContinue(selectedRegion)}
               className="rounded-md bg-[var(--accent)] px-5 py-2 font-medium text-[var(--ground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               Continue
             </button>
           </>
-        ) : activeLabel ? (
+        ) : activeRegion ? (
           <>
-            <p>{activeLabel}</p>
+            <p>{activeRegion.label}</p>
             <button
               type="button"
-              onClick={() => setSelected(region.key)}
+              onClick={() => setSelected(activeRegion.key)}
               className="rounded-md bg-[var(--accent)] px-5 py-2 font-medium text-[var(--ground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
-              Select {activeLabel.toLowerCase()}
+              Select {activeRegion.label.toLowerCase()}
             </button>
           </>
         ) : (
-          <p className="text-[var(--muted)]">Tap or click a shoulder to choose it.</p>
+          <p className="text-[var(--muted)]">
+            {regions.length === 1
+              ? `Tap or click the ${regions[0].label.toLowerCase()} to choose it.`
+              : "Tap or click an area to choose it."}
+          </p>
         )}
       </div>
     </div>

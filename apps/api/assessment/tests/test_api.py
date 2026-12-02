@@ -104,3 +104,14 @@ def test_archived_version_continues(client):
 def test_unknown_version(client):
     assert post(client, {"painLocation": "x", "responses": []}, version="9.9.9").status_code == 404
     assert post(client, {"painLocation": "x", "responses": []}, version="abc").status_code == 404
+
+
+def test_regions(client):
+    assert client.get("/api/v1/regions").json() == [{"key": "shoulder", "name": "Shoulder"}]
+
+
+def test_disabled_region_is_not_offered(client):
+    version = AssessmentVersion.objects.get()
+    version.status = VersionStatus.DISABLED
+    version.save()
+    assert client.get("/api/v1/regions").json() == []

@@ -1,6 +1,12 @@
 // Assessment progression API contract (D-70).
 // The backend engine decides every step; the frontend only displays it.
 
+/** A body region that can be assessed now (GET /api/v1/regions). */
+export interface RegionOption {
+  key: string;
+  name: string;
+}
+
 export interface PainLocationOption {
   key: string;
   label: string;

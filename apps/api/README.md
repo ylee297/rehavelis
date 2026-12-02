@@ -12,7 +12,7 @@ uv run pytest                       # tests
 uv run ruff check . && uv run ruff format --check .
 ```
 
-- API: `/api/v1/` (OpenAPI docs at `/api/v1/docs`)
+- API: `/api/v1/` (OpenAPI docs at `/api/v1/docs`); assessable regions at `/api/v1/regions` (D-87)
 - Admin: `/admin/`
 - Login API for the frontend: `/api/auth/browser/v1/` (django-allauth headless, D-79)
 - Saved results and account deletion: `/api/v1/results`, `/api/v1/account` (login session + CSRF, D-83).

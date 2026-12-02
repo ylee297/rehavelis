@@ -2,6 +2,7 @@ import type {
   ApiErrorCode,
   CurrentAssessment,
   NextRequest,
+  RegionOption,
   NextStep,
 } from "./assessment-contract";
 
@@ -30,6 +31,7 @@ export class ApiError extends Error {
 }
 
 export interface AssessmentApi {
+  getRegions(): Promise<RegionOption[]>;
   getCurrent(region: string): Promise<CurrentAssessment>;
   next(region: string, version: string, request: NextRequest): Promise<NextStep>;
 }
@@ -62,6 +64,7 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
 function httpApi(baseUrl: string): AssessmentApi {
   return {
+    getRegions: () => request<RegionOption[]>(`${baseUrl}/api/v1/regions`),
     getCurrent: (region) =>
       request<CurrentAssessment>(`${baseUrl}/api/v1/assessments/${region}/current`),
     next: (region, version, body) =>

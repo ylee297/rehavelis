@@ -1049,6 +1049,13 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Reason:** A timer needs the hold time as data, not inside the instruction text, and an explicit order keeps a progression (for example weeks 1-5, 6-10, 11-16) in the right order.
 - **Later:** `repetitions` and `frequency` are free text, so they are translated as text (T-44).
 
+### D-87: Body regions come from the API
+
+- **Status:** Confirmed. Date: 2026-12-01. Requested by the owner.
+- **Decision:** `GET /api/v1/regions` returns the regions that can be assessed now: those with a published assessment version that uses no knowledge disabled for safety, as `{key, name}`. The body map shows a region only when the backend offers it **and** the frontend artwork has shapes for it (`apps/web/src/features/body-map/regions.ts`). Texts on the map screen use the region names from the API.
+- **Reason:** A new region becomes available by publishing its content, without changing the region list in frontend code. The drawing of each region's clickable area stays frontend work, because it belongs to the artwork.
+- **Still shoulder-specific (on purpose, until a second region is added):** the pain location view and its areas (`features/pain-location/`), and the page title of the assessment.
+
 ---
 
 ## Working Assumptions

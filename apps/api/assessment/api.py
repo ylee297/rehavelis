@@ -14,6 +14,11 @@ class OptionOut(Schema):
     label: str
 
 
+class RegionOut(Schema):
+    key: str
+    name: str
+
+
 class CurrentOut(Schema):
     version: str
     painLocations: list[OptionOut]
@@ -75,6 +80,12 @@ class SafetyStopOut(Schema):
     type: Literal["safety_stop"]
     message: str
     guidance: str
+
+
+@router.get("/regions", response=list[RegionOut])
+def regions(request):
+    """Body regions that can be assessed now. The body map shows only these."""
+    return services.assessable_regions()
 
 
 @router.get("/assessments/{region}/current", response=CurrentOut)

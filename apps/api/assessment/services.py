@@ -55,6 +55,23 @@ def current_version(region_key: str) -> AssessmentVersion:
     raise AssessmentNotFound
 
 
+def assessable_regions() -> list[dict[str, str]]:
+    """Regions that have a current assessment, in name order (body map, D-63)."""
+    keys = (
+        AssessmentVersion.objects.filter(status=VersionStatus.PUBLISHED)
+        .values_list("item__region__key", "item__region__name")
+        .distinct()
+    )
+    regions = []
+    for key, name in sorted(set(keys), key=lambda kn: kn[1]):
+        try:
+            current_version(key)
+        except AssessmentNotFound:
+            continue
+        regions.append({"key": key, "name": name})
+    return regions
+
+
 def pinned_version(region_key: str, version: str) -> AssessmentVersion:
     """The version the user started with. Archived versions continue (D-70)."""
     match = VERSION_PATTERN.match(version)

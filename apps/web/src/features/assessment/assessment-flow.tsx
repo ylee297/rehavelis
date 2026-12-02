@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BodyMap } from "@/features/body-map/body-map";
-import type { BodyRegion } from "@/features/body-map/regions";
+import { drawableRegions, type BodyRegion } from "@/features/body-map/regions";
 import { PainLocationPicker } from "@/features/pain-location/pain-location-picker";
 import { ApiError, getAssessmentApi } from "@/shared/api/assessment-client";
 import type {
@@ -52,7 +52,7 @@ interface Failure {
 const HEADINGS: Record<string, { title: string; intro: string }> = {
   region: {
     title: "Where does it hurt?",
-    intro: "Choose the area where you feel pain. Right now only the shoulder can be assessed.",
+    intro: "Choose the area where you feel pain.",
   },
   location: {
     title: "Where on the shoulder?",
@@ -84,6 +84,8 @@ export function AssessmentFlow({ locale }: { locale: string }) {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
   const [resumable, setResumable] = useState<AssessmentProgress | null>(null);
+  // Regions the backend offers (GET /api/v1/regions); null while loading.
+  const [regions, setRegions] = useState<BodyRegion[] | null>(null);
   const phaseRef = useRef(phase);
 
   useEffect(() => {
@@ -92,6 +94,10 @@ export function AssessmentFlow({ locale }: { locale: string }) {
 
   const headingKey = phase.kind === "engine" ? phase.step.type : phase.kind;
   const heading = HEADINGS[headingKey];
+  const intro =
+    phase.kind === "region" && regions?.length === 1
+      ? `${heading.intro} Right now only the ${regions[0].label.toLowerCase()} can be assessed.`
+      : heading.intro;
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
@@ -135,6 +141,20 @@ export function AssessmentFlow({ locale }: { locale: string }) {
       }
     });
   }
+
+  function loadRegions() {
+    void run(async () => {
+      const api = await getAssessmentApi();
+      setRegions(drawableRegions(await api.getRegions()));
+    });
+  }
+
+  useEffect(() => {
+    // Loading data from the API after mounting (Static Export, no server).
+    loadRegions();
+    // loadRegions only uses stable setters and the API client.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Offer to continue stored progress (D-71).
   useEffect(() => {
@@ -210,7 +230,7 @@ export function AssessmentFlow({ locale }: { locale: string }) {
     <div className="flex w-full flex-col gap-8">
       <header className="flex max-w-xl flex-col gap-2">
         <h1 className="text-[28px] font-semibold leading-tight">{heading.title}</h1>
-        <p className="text-[var(--muted)]">{heading.intro}</p>
+        <p className="text-[var(--muted)]">{intro}</p>
       </header>
 
       {failure ? (
@@ -233,7 +253,12 @@ export function AssessmentFlow({ locale }: { locale: string }) {
             </section>
           )}
 
-          {phase.kind === "region" && <BodyMap onContinue={chooseRegion} />}
+          {phase.kind === "region" && regions && regions.length > 0 && (
+            <BodyMap regions={regions} onContinue={chooseRegion} />
+          )}
+          {phase.kind === "region" && regions && regions.length === 0 && (
+            <p>No assessment is available right now. Please try again later.</p>
+          )}
 
           {phase.kind === "location" && (
             <PainLocationPicker

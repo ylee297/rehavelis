@@ -81,6 +81,10 @@ function delay<T>(value: T): Promise<T> {
 }
 
 export const mockAssessmentApi: AssessmentApi = {
+  async getRegions() {
+    return delay([{ key: "shoulder", name: "Shoulder" }]);
+  },
+
   async getCurrent(region) {
     if (region !== "shoulder") throw new ApiError("assessment_not_found", 404);
     return delay(CURRENT);
