@@ -47,6 +47,14 @@ class TestOut(Schema):
     hardToDoAlone: bool
 
 
+class ExerciseOut(Schema):
+    key: str
+    title: str
+    instructions: str
+    imageUrl: str | None
+    videoUrl: str | None
+
+
 class ResultOut(Schema):
     type: Literal["result"]
     outcome: Literal["condition", "multiple", "elsewhere", "inconclusive"]
@@ -54,6 +62,8 @@ class ResultOut(Schema):
     summary: str
     limitations: list[str]
     rehabilitationAvailable: bool
+    # Only for a single supported condition (D-39).
+    exercises: list[ExerciseOut]
 
 
 class SafetyStopOut(Schema):

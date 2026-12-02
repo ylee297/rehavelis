@@ -80,6 +80,17 @@ class Condition:
 
 
 @dataclass(frozen=True)
+class Exercise:
+    """A rehabilitation exercise shown with a single-condition result (D-39)."""
+
+    key: str
+    title: str
+    instructions: str
+    media_url: str | None = None
+    media_kind: str | None = None  # "image" or "video"
+
+
+@dataclass(frozen=True)
 class SafetyRule:
     """Rule type "answer_equals": stop when the question has this answer (D-56)."""
 
@@ -101,8 +112,8 @@ class Snapshot:
     location_links: dict[str, tuple[str, ...]]
     # Pain location -> notes on possible sources elsewhere (D-44).
     alternative_links: dict[str, tuple[str, ...]]
-    # Conditions that have at least one pinned rehabilitation exercise (D-39).
-    conditions_with_exercises: frozenset[str]
+    # Condition -> its pinned rehabilitation exercises, in order (D-39).
+    exercises: dict[str, tuple[Exercise, ...]]
     safety_rules: tuple[SafetyRule, ...]
     # Outcome -> (title, text) for the special outcomes (D-45).
     result_texts: dict[str, tuple[str, str]]
@@ -306,13 +317,16 @@ def _result(
 ) -> dict[str, Any]:
     if len(supported) == 1:
         condition = snapshot.conditions[supported[0]]
+        # Exercises come only from a result, never from the pain location alone (D-39).
+        exercises = snapshot.exercises.get(condition.key, ())
         return {
             "type": "result",
             "outcome": "condition",
             "title": condition.display_name,
             "summary": condition.description,
             "limitations": limitations,
-            "rehabilitationAvailable": condition.key in snapshot.conditions_with_exercises,
+            "rehabilitationAvailable": bool(exercises),
+            "exercises": [_exercise(e) for e in exercises],
         }
 
     if len(supported) >= 2:
@@ -334,6 +348,17 @@ def _result(
         "summary": "\n\n".join([text, *extra]),
         "limitations": limitations,
         "rehabilitationAvailable": False,
+        "exercises": [],
+    }
+
+
+def _exercise(exercise: Exercise) -> dict[str, Any]:
+    return {
+        "key": exercise.key,
+        "title": exercise.title,
+        "instructions": exercise.instructions,
+        "imageUrl": exercise.media_url if exercise.media_kind == "image" else None,
+        "videoUrl": exercise.media_url if exercise.media_kind == "video" else None,
     }
 
 

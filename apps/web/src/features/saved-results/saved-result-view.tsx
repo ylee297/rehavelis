@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { resultsApi, ResultsError, type SavedResult } from "@/shared/api/results-client";
 import { quietLink } from "@/shared/ui/styles";
 import { loginHref } from "@/features/account/return-path";
+import { ExerciseList } from "@/features/rehabilitation/exercise-list";
 import { resultLabel } from "./format";
 
 // One saved result, shown again from the assessment version it was made with
@@ -107,9 +108,7 @@ export function SavedResultView({ locale }: { locale: string }) {
 
       <p className="whitespace-pre-line">{result.summary}</p>
 
-      {result.rehabilitationAvailable && (
-        <p className="text-sm text-[var(--muted)]">Rehabilitation information is not built yet.</p>
-      )}
+      <ExerciseList exercises={result.exercises} />
       <p className="text-sm text-[var(--muted)]">
         Saved results don’t include your answers, so the limits listed at the end of the assessment
         are not shown here.

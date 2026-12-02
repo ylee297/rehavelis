@@ -54,6 +54,14 @@ def test_rotator_cuff_pattern():
     assert end["outcome"] == "condition"
     assert end["title"] == "Rotator cuff related shoulder pain"
     assert end["rehabilitationAvailable"] is True
+    assert [e["key"] for e in end["exercises"]] == [
+        "rc-isometric-side-press",
+        "rc-supported-outward-rotation",
+        "rc-standing-elevation",
+        "rc-unsupported-outward-rotation",
+    ]
+    assert end["exercises"][0]["imageUrl"] == "/media/placeholders/rc-isometric-side-press.svg"
+    assert end["exercises"][0]["videoUrl"] is None
 
 
 def test_stiff_shoulder_pattern():
@@ -68,6 +76,7 @@ def test_stiff_shoulder_pattern():
     )
     assert end["outcome"] == "condition"
     assert end["title"] == "Stiff, painful shoulder"
+    assert [e["key"] for e in end["exercises"]] == ["sps-pendulum", "sps-finger-walk"]
 
 
 def test_both_patterns():
@@ -81,6 +90,8 @@ def test_both_patterns():
         }
     )
     assert end["outcome"] == "multiple"
+    # Exercises come only with a single condition (D-39).
+    assert end["exercises"] == []
 
 
 @pytest.mark.parametrize(

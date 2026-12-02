@@ -10,7 +10,7 @@ from ninja import Field, Router, Schema, Status
 from ninja.security import SessionAuth
 
 from assessment import engine
-from assessment.api import ResponseIn
+from assessment.api import ExerciseOut, ResponseIn
 
 from . import services
 from .models import SavedResult
@@ -40,6 +40,7 @@ class SavedSummaryOut(Schema):
 class SavedResultOut(SavedSummaryOut):
     summary: str
     rehabilitationAvailable: bool
+    exercises: list[ExerciseOut]
     versionDisabled: bool
 
 
@@ -65,6 +66,7 @@ def _detail(saved: SavedResult) -> dict:
         **_summary(saved, shown),
         "summary": shown["summary"],
         "rehabilitationAvailable": shown["rehabilitationAvailable"],
+        "exercises": shown["exercises"],
         "versionDisabled": services.assessment.is_disabled(saved.assessment_version),
     }
 

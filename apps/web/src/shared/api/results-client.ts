@@ -1,4 +1,4 @@
-import type { StepResponse } from "./assessment-contract";
+import type { ExerciseItem, StepResponse } from "./assessment-contract";
 import { ensureCsrfToken } from "./csrf";
 
 // Client for saved results and account deletion (D-83). Logged-in users only:
@@ -26,6 +26,7 @@ export interface SavedResultSummary {
 export interface SavedResult extends SavedResultSummary {
   summary: string;
   rehabilitationAvailable: boolean;
+  exercises: ExerciseItem[];
   /** The version was later disabled for safety (D-52). */
   versionDisabled: boolean;
 }

@@ -8,6 +8,7 @@ import {
   type NextStep,
 } from "@/shared/api/assessment-contract";
 import { primaryButton, quietLink } from "@/shared/ui/styles";
+import { ExerciseList } from "@/features/rehabilitation/exercise-list";
 
 // Screens for the steps the backend engine returns (D-70). They display what
 // the backend sends and report the user's answer. They make no decisions.
@@ -147,9 +148,7 @@ export function ResultStep({
           </ul>
         </div>
       )}
-      {step.rehabilitationAvailable && (
-        <p className="text-sm text-[var(--muted)]">Rehabilitation information is not built yet.</p>
-      )}
+      <ExerciseList exercises={step.exercises} />
       <p className="text-sm text-[var(--muted)]">
         This is not a medical diagnosis. A professional opinion may still be needed.
       </p>

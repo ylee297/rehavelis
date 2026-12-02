@@ -122,6 +122,7 @@ export const mockAssessmentApi: AssessmentApi = {
         ? ["Movement test B (placeholder) was not performed. A professional is recommended."]
         : [],
       rehabilitationAvailable: false,
+      exercises: [],
     });
   },
 };

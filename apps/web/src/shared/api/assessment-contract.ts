@@ -29,6 +29,16 @@ export interface NextRequest {
   responses: StepResponse[];
 }
 
+/** A rehabilitation exercise sent with a single-condition result (D-39). */
+export interface ExerciseItem {
+  key: string;
+  title: string;
+  instructions: string;
+  /** Drawing of the start and end position, until a video exists (T-34). */
+  imageUrl: string | null;
+  videoUrl: string | null;
+}
+
 export type NextStep =
   | { type: "question"; key: string; text: string; options: AnswerOption[] }
   | {
@@ -49,6 +59,8 @@ export type NextStep =
       limitations: string[];
       /** Only for a single supported condition (D-39, D-56). */
       rehabilitationAvailable: boolean;
+      /** Exercises chosen by the backend for this result; empty unless one condition (D-39). */
+      exercises: ExerciseItem[];
     }
   | { type: "safety_stop"; message: string; guidance: string };
 

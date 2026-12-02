@@ -38,6 +38,7 @@ from clinical_knowledge.models import (
     PainLocationLink,
     PainLocationLinkVersion,
 )
+from content.models import MediaAsset
 from core.versioning import VersionStatus
 
 DRAFT = "Draft, not reviewed by a professional."
@@ -222,6 +223,9 @@ EXERCISES = [
     ),
 ]
 
+# Relative to the web app (apps/web/public/media/placeholders/). Dev only.
+PLACEHOLDER_MEDIA = "/media/placeholders"
+
 RESULT_TEXTS = {
     ResultText.Outcome.INCONCLUSIVE: (
         "No clear pattern",
@@ -335,10 +339,18 @@ class Command(BaseCommand):
 
         exercise_versions = []
         for key, condition, title, instructions in EXERCISES:
+            # Placeholder start/end drawings served by the web app (T-34), until the videos.
+            drawing = MediaAsset.objects.create(
+                key=f"placeholder-{key}",
+                kind=MediaAsset.Kind.IMAGE,
+                url=f"{PLACEHOLDER_MEDIA}/{key}.svg",
+                alt_text=f"{title}: start and end position (placeholder drawing)",
+            )
             version = ExerciseVersion.objects.create(
                 item=identity(Exercise, key),
                 title=title,
                 instructions=f"{instructions}\n\n({DRAFT})",
+                video=drawing,
                 **KNOWLEDGE,
             )
             version.conditions.add(conditions[condition])

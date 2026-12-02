@@ -151,11 +151,22 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
     for link in version.alternative_links.select_related("pain_location"):
         alternative_links.setdefault(link.pain_location.key, []).append(link.note)
 
-    conditions_with_exercises = {
-        condition.key
-        for exercise in version.exercises.prefetch_related("conditions")
-        for condition in exercise.conditions.all()
-    }
+    # Order of entry for now; an explicit order field is not designed yet.
+    exercises: dict[str, list[engine.Exercise]] = {}
+    for exercise in (
+        version.exercises.select_related("item", "video")
+        .prefetch_related("conditions")
+        .order_by("id")
+    ):
+        shown = engine.Exercise(
+            key=exercise.item.key,
+            title=exercise.title,
+            instructions=exercise.instructions,
+            media_url=exercise.video.url if exercise.video else None,
+            media_kind=exercise.video.kind if exercise.video else None,
+        )
+        for condition in exercise.conditions.all():
+            exercises.setdefault(condition.key, []).append(shown)
 
     for key in {r.condition for r in rules} | {
         c for linked in location_links.values() for c in linked
@@ -183,7 +194,7 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
         conditions=conditions,
         location_links={k: tuple(v) for k, v in location_links.items()},
         alternative_links={k: tuple(v) for k, v in alternative_links.items()},
-        conditions_with_exercises=frozenset(conditions_with_exercises),
+        exercises={key: tuple(items) for key, items in exercises.items()},
         safety_rules=tuple(
             _safety_rule(rule, version, questions)
             for rule in version.safety_rules.select_related("question")

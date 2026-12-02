@@ -1026,6 +1026,17 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Reason:** Keeps every published item traceable to the exact evidence it was reviewed with (P-22, D-49), separate tables keep foreign keys real (D-57: relational by default), and notes in the repository give drafts a reviewable history without making the repository a second content store for the engine.
 - **Publication does not require evidence links** (owner, 2026-12-01). Links stay optional for internal traceability. Sources are credited publicly on one site-wide sources page instead (T-57).
 
+### D-85: Exercises are sent with the result
+
+- **Status:** Confirmed. Date: 2026-12-01. The owner asked for the exercise screen; Claude Code chose the smallest API change. Additive change to the D-70 result shape.
+- **Decision:**
+  - A result step (and a saved result, D-83) includes `exercises`: the pinned exercises of the supported condition, each with `key`, `title`, `instructions`, `imageUrl`, and `videoUrl`. The list is empty unless exactly one condition is supported (D-39). `rehabilitationAvailable` stays and equals "the list is not empty".
+  - The engine snapshot holds the exercises per condition instead of only the set of conditions that have exercises.
+  - The media of an exercise is its `MediaAsset`: an image (placeholder drawing, T-34) or a video. The frontend shows the video if there is one, otherwise the image.
+  - Exercises appear only on the result screen and on a saved result, never as a public library (D-39).
+- **Reason:** The engine already decides the result, so sending the exercises with it needs no new endpoint and keeps the frontend free of selection logic.
+- **Not decided here (T-58):** an explicit exercise order (for now the order of entry) and structured dose fields (sets, repetitions, hold time) that a timer could use.
+
 ---
 
 ## Working Assumptions
@@ -1179,8 +1190,9 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | T-32 | Clinical data acquisition strategy. Approach decided by D-82 (published sources, commercial-safe reuse); open: the final source list after the owner's review of [clinical-sources.md](clinical-sources.md) |
 | T-33 | Scope of AI-assisted clinical research **(Deferred)** |
 | T-06 | Clinical professional review process, workflow, and reviewers. D-82: a professional reviews compiled content rather than writing it; open: who, how, and when |
-| T-34 | Acquiring movement test and exercise media, including video source, production, and hosting. Direction (owner, 2026-12-01): simple line drawings first; the owner films and uploads the videos later. Paid exercise libraries and AI-generated media were rejected, because they cannot match the evidence-based exercises exactly. Placeholder drawings: `content/shoulder/media/` (not used by the app yet). Still open: hosting and when to switch to videos. Body illustrations: Open-Muscle-Map, MIT (D-69); professional accuracy check before release still recommended |
+| T-34 | Acquiring movement test and exercise media, including video source, production, and hosting. Direction (owner, 2026-12-01): simple line drawings first; the owner films and uploads the videos later. Paid exercise libraries and AI-generated media were rejected, because they cannot match the evidence-based exercises exactly. Placeholder drawings: `apps/web/public/media/placeholders/` (see `content/shoulder/media/README.md`); the development seed shows them with the draft exercises. Still open: hosting and when to switch to videos. Body illustrations: Open-Muscle-Map, MIT (D-69); professional accuracy check before release still recommended |
 | T-57 | Public sources page that credits the sources used across the site (D-84): content, place in the site, and whether it is built from `EvidenceSource` |
+| T-58 | Exercise order within a result and structured dose fields (sets, repetitions, hold seconds) for a hold timer (D-85). Schema change; needs approval |
 | T-46 | Build-time pipeline for educational content stored in the database: how the Static Export build reads it, and what triggers a rebuild (D-41) |
 
 ### UI and UX

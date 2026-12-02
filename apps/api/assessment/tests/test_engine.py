@@ -37,7 +37,7 @@ def make_snapshot(**overrides):
         },
         "location_links": {"front": ("x", "y")},
         "alternative_links": {},
-        "conditions_with_exercises": frozenset({"x"}),
+        "exercises": {"x": (engine.Exercise("ex", "Exercise", "Do this."),)},
         "safety_rules": (engine.SafetyRule("s1", "yes"),),
         "result_texts": {
             o: (f"{o} title", f"{o} text")

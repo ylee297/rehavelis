@@ -38,3 +38,8 @@ Logged-out users go through log in to `/en/account/save-result/`; until then the
 result's inputs wait in this tab's `sessionStorage` for at most 1 hour. The server
 recomputes the result; the frontend never decides it. The account page lists saved
 results (view at `/en/account/result/?id=`), deletes them, and deletes the account.
+
+## Exercises
+
+A single-condition result lists its exercises (D-85, `src/features/rehabilitation/`). Until the videos exist,
+placeholder drawings from `public/media/placeholders/` are shown (T-34).
