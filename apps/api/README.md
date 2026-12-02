@@ -6,6 +6,7 @@ Run everything inside the Dev Container.
 ```bash
 uv run python manage.py migrate     # apply migrations
 uv run python manage.py seed_placeholder  # PLACEHOLDER shoulder content (dev only, not clinical)
+uv run python manage.py seed_shoulder_draft  # DRAFT shoulder content from content/shoulder/ (dev only, not reviewed)
 uv run python manage.py runserver 0.0.0.0:8000
 uv run pytest                       # tests
 uv run ruff check . && uv run ruff format --check .

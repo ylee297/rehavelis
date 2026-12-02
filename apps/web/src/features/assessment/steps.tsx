@@ -88,7 +88,7 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
           "Demonstration video comes later."
         )}
       </div>
-      <p>{step.instructions}</p>
+      <p className="whitespace-pre-line">{step.instructions}</p>
 
       {step.hardToDoAlone ? (
         <>
@@ -136,7 +136,7 @@ export function ResultStep({
   return (
     <section className="flex max-w-xl flex-col gap-5">
       <h2 className="text-xl font-semibold">{step.title}</h2>
-      <p>{step.summary}</p>
+      <p className="whitespace-pre-line">{step.summary}</p>
       {step.limitations.length > 0 && (
         <div className="flex flex-col gap-2">
           <h3 className="font-medium">Limits of this result</h3>

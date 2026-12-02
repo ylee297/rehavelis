@@ -11,6 +11,8 @@ source (read where it is published; files are not kept)
   -> publication
 ```
 
+To try the drafts in the app during development, `seed_shoulder_draft` (in `apps/api`) loads them into the development database as assessment version 0.2.0. It refuses to run outside development.
+
 The notes are **not** what the application uses. The assessment engine reads only reviewed, published content from PostgreSQL. A note never changes the product by itself.
 
 ## Rules
