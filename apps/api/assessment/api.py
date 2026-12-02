@@ -53,6 +53,10 @@ class ExerciseOut(Schema):
     instructions: str
     imageUrl: str | None
     videoUrl: str | None
+    sets: int | None
+    repetitions: str | None
+    frequency: str | None
+    holdSeconds: int | None
 
 
 class ResultOut(Schema):

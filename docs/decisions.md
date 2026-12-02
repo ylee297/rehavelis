@@ -1035,7 +1035,18 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - The media of an exercise is its `MediaAsset`: an image (placeholder drawing, T-34) or a video. The frontend shows the video if there is one, otherwise the image.
   - Exercises appear only on the result screen and on a saved result, never as a public library (D-39).
 - **Reason:** The engine already decides the result, so sending the exercises with it needs no new endpoint and keeps the frontend free of selection logic.
-- **Not decided here (T-58):** an explicit exercise order (for now the order of entry) and structured dose fields (sets, repetitions, hold time) that a timer could use.
+- **Order and dose:** see D-86.
+
+### D-86: Exercise order and structured dose
+
+- **Status:** Confirmed. Date: 2026-12-01. Resolves T-58. Requested by the owner; design proposed by Claude Code and shown before commit.
+- **Decision:** `ExerciseVersion` gets:
+  - `sequence`: the order in a result's exercise list, lowest first; ties by key.
+  - `sets` (number), `repetitions` (short text, for example "10-15" or "Until tired (about 15-20)"), `frequency` (short text, for example "Every day"), `hold_seconds` (number). All optional.
+- **API (additive to D-85):** each exercise also has `sets`, `repetitions`, `frequency`, and `holdSeconds`.
+- **Frontend:** the dose is shown as a short labeled list next to the instructions. When `holdSeconds` is set, a "Start N-second hold" countdown is offered. The timer only counts; the backend decides the time.
+- **Reason:** A timer needs the hold time as data, not inside the instruction text, and an explicit order keeps a progression (for example weeks 1-5, 6-10, 11-16) in the right order.
+- **Later:** `repetitions` and `frequency` are free text, so they are translated as text (T-44).
 
 ---
 
@@ -1161,7 +1172,7 @@ This is the single consolidated list of open decisions. Existing IDs are kept so
 
 The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
-**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65. T-21 is resolved by D-84.
+**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65. T-21 is resolved by D-84. T-58 is resolved by D-86.
 
 ### Clinical Knowledge
 
@@ -1192,7 +1203,6 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | T-06 | Clinical professional review process, workflow, and reviewers. D-82: a professional reviews compiled content rather than writing it; open: who, how, and when |
 | T-34 | Acquiring movement test and exercise media, including video source, production, and hosting. Direction (owner, 2026-12-01): simple line drawings first; the owner films and uploads the videos later. Paid exercise libraries and AI-generated media were rejected, because they cannot match the evidence-based exercises exactly. Placeholder drawings: `apps/web/public/media/placeholders/` (see `content/shoulder/media/README.md`); the development seed shows them with the draft exercises. Still open: hosting and when to switch to videos. Body illustrations: Open-Muscle-Map, MIT (D-69); professional accuracy check before release still recommended |
 | T-57 | Public sources page that credits the sources used across the site (D-84): content, place in the site, and whether it is built from `EvidenceSource` |
-| T-58 | Exercise order within a result and structured dose fields (sets, repetitions, hold seconds) for a hold timer (D-85). Schema change; needs approval |
 | T-46 | Build-time pipeline for educational content stored in the database: how the Static Export build reads it, and what triggers a rebuild (D-41) |
 
 ### UI and UX

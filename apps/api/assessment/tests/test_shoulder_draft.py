@@ -62,6 +62,10 @@ def test_rotator_cuff_pattern():
     ]
     assert end["exercises"][0]["imageUrl"] == "/media/placeholders/rc-isometric-side-press.svg"
     assert end["exercises"][0]["videoUrl"] is None
+    assert end["exercises"][0]["sets"] == 3
+    assert end["exercises"][0]["holdSeconds"] is None
+    assert end["exercises"][1]["holdSeconds"] == 5
+    assert end["exercises"][1]["frequency"] == "Every day"
 
 
 def test_stiff_shoulder_pattern():

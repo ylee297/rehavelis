@@ -164,15 +164,16 @@ BAND_PAIN = (
     "than 24 hours afterwards, use less resistance next time."
 )
 
-# content/shoulder/exercises/: (key, condition, title, instructions)
+# content/shoulder/exercises/: (key, condition, title, instructions, dose). Listed in sequence.
 EXERCISES = [
     (
         "rc-isometric-side-press",
         "rotator-cuff-related-pain",
         "Pressing the arm out against a wall",
         "1. Stand with the painful side next to a wall, arm by your side.\n2. Press the arm "
-        "outward into the wall, without moving it, for a few seconds. Relax.\n\n3 sets of 10-15 "
-        "presses, twice a day. Pain during the exercise is fine if it is no worse once you stop.",
+        "outward into the wall, without moving it, for a few seconds. Relax.\n\nPain during the "
+        "exercise is fine if it is no worse once you stop.",
+        {"sets": 3, "repetitions": "10-15", "frequency": "Twice a day"},
     ),
     (
         "rc-supported-outward-rotation",
@@ -181,9 +182,14 @@ EXERCISES = [
         "1. Sit with the painful side next to a table, back straight, shoulders back.\n2. Rest the "
         "elbow on the table, bent to a right angle, forearm across your body.\n3. Hold one end of "
         "an elastic band; keep the other end under the opposite foot.\n4. Turn the forearm "
-        "outward, keeping the elbow on the table (2 seconds), hold 5 seconds, lower slowly "
-        "(2 seconds).\n\nUntil the muscles are tired (about 15-20 times), 3 sets, every day. "
-        + BAND_PAIN,
+        "outward, keeping the elbow on the table (2 seconds), hold, then lower slowly "
+        "(2 seconds).\n\n" + BAND_PAIN,
+        {
+            "sets": 3,
+            "repetitions": "Until tired (about 15-20)",
+            "frequency": "Every day",
+            "hold_seconds": 5,
+        },
     ),
     (
         "rc-standing-elevation",
@@ -192,8 +198,13 @@ EXERCISES = [
         "1. Stand with feet shoulder-width apart, back straight.\n2. Hold one end of an elastic "
         "band in the hand of the painful side, the other end under the opposite foot.\n3. Lift "
         "the arm out to the side, slightly forward, to about halfway to shoulder height "
-        "(2 seconds), hold 5 seconds, lower slowly (2 seconds).\n\nFrom week 6: until tired "
-        "(about 10-15 times), 2 sets, every other day. " + BAND_PAIN,
+        "(2 seconds), hold, then lower slowly (2 seconds).\n\n" + BAND_PAIN,
+        {
+            "sets": 2,
+            "repetitions": "Until tired (about 10-15)",
+            "frequency": "Every other day, from week 6",
+            "hold_seconds": 5,
+        },
     ),
     (
         "rc-unsupported-outward-rotation",
@@ -201,9 +212,14 @@ EXERCISES = [
         "Standing outward rotation with a band",
         "1. Stand straight, the painful arm a little away from the body, elbow bent to a right "
         "angle, forearm across the body.\n2. Hold one end of an elastic band, the other end under "
-        "the opposite foot.\n3. Turn the forearm outward (2 seconds), hold 5 seconds, return "
-        "slowly (2 seconds).\n\nFrom week 11: until tired (about 8-10 times), 2 sets, every other "
-        "day. " + BAND_PAIN,
+        "the opposite foot.\n3. Turn the forearm outward (2 seconds), hold, then return "
+        "slowly (2 seconds).\n\n" + BAND_PAIN,
+        {
+            "sets": 2,
+            "repetitions": "Until tired (about 8-10)",
+            "frequency": "Every other day, from week 11",
+            "hold_seconds": 5,
+        },
     ),
     (
         "sps-pendulum",
@@ -212,6 +228,7 @@ EXERCISES = [
         "1. Lean forward and support yourself with the other hand on a table.\n2. Let the painful "
         "arm hang down loosely.\n3. Gently sway your body so the arm swings in small circles or "
         "back and forth. Do not use the shoulder muscles.\n4. Stop if it hurts.",
+        {},
     ),
     (
         "sps-finger-walk",
@@ -220,6 +237,7 @@ EXERCISES = [
         "1. Stand facing a wall, an arm's length away.\n2. Put the fingertips of the painful arm "
         "on the wall at waist height.\n3. Walk the fingers slowly up the wall, only as far as it "
         "stays pain-free.\n4. Walk them back down.",
+        {"frequency": "Three times a day"},
     ),
 ]
 
@@ -338,7 +356,7 @@ class Command(BaseCommand):
             )
 
         exercise_versions = []
-        for key, condition, title, instructions in EXERCISES:
+        for sequence, (key, condition, title, instructions, dose) in enumerate(EXERCISES, 1):
             # Placeholder start/end drawings served by the web app (T-34), until the videos.
             drawing = MediaAsset.objects.create(
                 key=f"placeholder-{key}",
@@ -351,6 +369,8 @@ class Command(BaseCommand):
                 title=title,
                 instructions=f"{instructions}\n\n({DRAFT})",
                 video=drawing,
+                sequence=sequence,
+                **dose,
                 **KNOWLEDGE,
             )
             version.conditions.add(conditions[condition])

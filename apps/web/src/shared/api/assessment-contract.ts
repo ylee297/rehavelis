@@ -37,6 +37,12 @@ export interface ExerciseItem {
   /** Drawing of the start and end position, until a video exists (T-34). */
   imageUrl: string | null;
   videoUrl: string | null;
+  /** Structured dose (T-58); each part is optional. */
+  sets: number | null;
+  repetitions: string | null;
+  frequency: string | null;
+  /** Seconds to hold the end position; the screen offers a timer. */
+  holdSeconds: number | null;
 }
 
 export type NextStep =

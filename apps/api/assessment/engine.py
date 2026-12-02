@@ -88,6 +88,10 @@ class Exercise:
     instructions: str
     media_url: str | None = None
     media_kind: str | None = None  # "image" or "video"
+    sets: int | None = None
+    repetitions: str = ""
+    frequency: str = ""
+    hold_seconds: int | None = None
 
 
 @dataclass(frozen=True)
@@ -359,6 +363,10 @@ def _exercise(exercise: Exercise) -> dict[str, Any]:
         "instructions": exercise.instructions,
         "imageUrl": exercise.media_url if exercise.media_kind == "image" else None,
         "videoUrl": exercise.media_url if exercise.media_kind == "video" else None,
+        "sets": exercise.sets,
+        "repetitions": exercise.repetitions or None,
+        "frequency": exercise.frequency or None,
+        "holdSeconds": exercise.hold_seconds,
     }
 
 

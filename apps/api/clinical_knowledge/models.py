@@ -176,6 +176,17 @@ class ExerciseVersion(VersionedContent):
         MediaAsset, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
     conditions = models.ManyToManyField(Condition, related_name="+")
+    # Order within a result's exercise list, lowest first (D-85, T-58).
+    sequence = models.PositiveSmallIntegerField(default=0)
+    # Structured dose (T-58). All optional; shown next to the instructions.
+    sets = models.PositiveSmallIntegerField(null=True, blank=True)
+    repetitions = models.CharField(
+        max_length=60, blank=True, help_text='For example "10-15" or "Until tired (about 15-20)".'
+    )
+    frequency = models.CharField(max_length=60, blank=True, help_text='For example "Every day".')
+    hold_seconds = models.PositiveSmallIntegerField(
+        null=True, blank=True, help_text="Seconds to hold the end position; the app offers a timer."
+    )
 
     class Meta(VersionedContent.Meta):
         constraints = [version_unique_constraint("exerciseversion")]

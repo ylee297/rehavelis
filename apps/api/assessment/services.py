@@ -151,12 +151,12 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
     for link in version.alternative_links.select_related("pain_location"):
         alternative_links.setdefault(link.pain_location.key, []).append(link.note)
 
-    # Order of entry for now; an explicit order field is not designed yet.
+    # Ordered by the exercise's sequence, then its key (T-58).
     exercises: dict[str, list[engine.Exercise]] = {}
     for exercise in (
         version.exercises.select_related("item", "video")
         .prefetch_related("conditions")
-        .order_by("id")
+        .order_by("sequence", "item__key")
     ):
         shown = engine.Exercise(
             key=exercise.item.key,
@@ -164,6 +164,10 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
             instructions=exercise.instructions,
             media_url=exercise.video.url if exercise.video else None,
             media_kind=exercise.video.kind if exercise.video else None,
+            sets=exercise.sets,
+            repetitions=exercise.repetitions,
+            frequency=exercise.frequency,
+            hold_seconds=exercise.hold_seconds,
         )
         for condition in exercise.conditions.all():
             exercises.setdefault(condition.key, []).append(shown)

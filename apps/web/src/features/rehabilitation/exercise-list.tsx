@@ -1,4 +1,5 @@
 import type { ExerciseItem } from "@/shared/api/assessment-contract";
+import { HoldTimer } from "./hold-timer";
 
 // Rehabilitation exercises for a finished result (D-39). The backend chooses
 // them from the result; this component only shows them. Exercises are never
@@ -20,11 +21,34 @@ export function ExerciseList({ exercises }: { exercises: ExerciseItem[] }) {
           <li key={exercise.key} className="flex flex-col gap-3">
             <h4 className="font-medium">{exercise.title}</h4>
             <ExerciseMedia exercise={exercise} />
+            <Dose exercise={exercise} />
             <p className="whitespace-pre-line">{exercise.instructions}</p>
+            {exercise.holdSeconds ? <HoldTimer seconds={exercise.holdSeconds} /> : null}
           </li>
         ))}
       </ol>
     </section>
+  );
+}
+
+/** Sets, repetitions, hold, and how often, as sent by the backend (T-58). */
+function Dose({ exercise }: { exercise: ExerciseItem }) {
+  const rows = [
+    ["Sets", exercise.sets ? String(exercise.sets) : null],
+    ["Repetitions", exercise.repetitions],
+    ["Hold", exercise.holdSeconds ? `${exercise.holdSeconds} seconds` : null],
+    ["How often", exercise.frequency],
+  ].filter((row): row is [string, string] => Boolean(row[1]));
+  if (rows.length === 0) return null;
+  return (
+    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+      {rows.map(([label, value]) => (
+        <div key={label} className="contents">
+          <dt className="text-[var(--muted)]">{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
