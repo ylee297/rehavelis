@@ -108,3 +108,32 @@ Trial protocols that describe their home exercises. All CC BY, so descriptions m
 4. Done: evidence storage is decided (D-84).
 5. Proposed extraction order: safety screening (red flags) → MVP conditions (T-24) → movement tests (T-25) → interpretation rules → exercises.
 6. **Owner:** Find a qualified reviewer (T-06) before public release.
+
+## Neck (D-91)
+
+First survey for the neck, the second region in D-91. Same reuse rules and priority as above. Contains **no clinical content** yet.
+
+- **Status:** Draft, 2026-12-02. Waiting for the project owner's review.
+- **Caution:** Details come from search results, abstracts, and publisher pages. Full texts were not read unless stated.
+
+### Guidelines and reviews
+
+| Source | Covers (from abstract or summary) | License | Status |
+|---|---|---|---|
+| `blanpied-2017-jospt-neck-pain`: Blanpied PR et al. *Neck Pain: Revision 2017.* JOSPT 2017;47(7):A1-A83. doi:10.2519/jospt.2017.0302 | Neck pain guideline: classification into neck pain with mobility deficits, with movement coordination impairments (including whiplash), with headaches, and with radiating pain; examination and interventions | © 2017 Orthopaedic Section, APTA, and JOSPT; reproduction allowed for educational purposes. Facts only | **Accepted** as the main source. Full text read in the official Chinese translation hosted on orthopt.org (recommendations, classification figure with symptoms and expected findings per category, interventions). The reviewer should check extracted items against the English original |
+| `feller-2024-aop-neck-red-flags`: Feller D, Chiarotto A, Koes B, Maselli F, Mourad F. *Red flags for potential serious pathologies in people with neck pain: a systematic review of clinical practice guidelines.* Arch Physiother 2024;14:105-115. doi:10.33393/aop.2024.3245 | 114 red flags from 12 of 29 guidelines (fracture, cancer, infection, myelopathy, others); very little agreement between guidelines; mostly expert opinion | CC BY-NC 4.0. Facts only | **Accepted** for safety screening. Full text read. Red flags named by most guidelines: history of cancer and unexplained weight loss (cancer); fever and recent infection (infection); history of osteoporosis, corticosteroid use, and older age (osteoporotic fracture); Canadian C-Spine rule after trauma. Individual myelopathy and artery dissection flags are only in Supplementary material 4 (not read) |
+| `rushton-2023-jospt-ifompt-cervical`: Rushton A et al. *International Framework for Examination of the Cervical Region for Potential of Vascular Pathologies of the Neck Prior to Musculoskeletal Intervention.* JOSPT 2023;53(1):7-22. doi:10.2519/jospt.2022.11147 | Recognising possible vascular causes of neck pain and headache from the history | © JOSPT. Facts only | Candidate for safety screening. Full text needed (the IFOMPT PDF links return 404) |
+| Côté P et al. *Management of neck pain and associated disorders: a clinical practice guideline from the OPTIMa Collaboration.* Eur Spine J 2016;25(7):2000-2022. doi:10.1007/s00586-016-4467-7 | Neck pain under six months: exclude serious pathology, reassure, stay active; recommends against some treatments | Not confirmed open access. Facts only | Candidate, corroborating |
+| Childress MA, Stuek SJ. *Neck Pain: Initial Evaluation and Management.* Am Fam Physician 2020;102(3):150-156 | Primary-care overview including red flags | © AAFP. Facts only | Optional, corroborating |
+
+### Exercise programs from trials
+
+| Source | Covers | License | Status |
+|---|---|---|---|
+| `kashfi-2019-neck-exercise-protocol`: Kashfi P, Karimi N, Peolsson A, Rahnama L. *Deep neck muscle-specific training versus general exercises in chronic non-specific neck pain: protocol for an RCT.* BMC Musculoskelet Disord 2019;20:540. doi:10.1186/s12891-019-2880-x. PMC6857347 | Named specific and general neck exercises in tables, with dose (sets, repetitions, days per week, weekly progression) | **CC BY 4.0** | Candidate. Full text freely readable (PMC) |
+| Swiss office-worker neck exercise protocol, BMC Musculoskelet Disord 2020. doi:10.1186/s12891-020-03388-x | Workplace program with neck exercise | Likely CC BY (BMC); not confirmed | Not read; the publisher page needs a login for automated access |
+
+### Notes
+
+1. The safety review above reports that guidelines disagree on neck red flags and that most red flags rest on expert opinion. The neck safety questions will need the reviewer's attention (T-06).
+2. Of the four JOSPT categories, only neck pain with mobility deficits clearly fits D-88 (muscle and tendon problems from exercise, posture, and work). Whiplash is already stopped by the injury question; radiating arm pain and headache need an owner decision.
