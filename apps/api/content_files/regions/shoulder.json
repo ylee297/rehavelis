@@ -1,0 +1,563 @@
+{
+  "region": {
+    "key": "shoulder",
+    "name": "Shoulder"
+  },
+  "otherRegions": [
+    {
+      "key": "neck",
+      "name": "Neck"
+    }
+  ],
+  "assessmentVersion": "0.5.0",
+  "knowledgeVersion": "0.1.0",
+  "maxTests": 10,
+  "painLocations": [
+    {
+      "key": "shoulder-front",
+      "label": "Front of the shoulder"
+    },
+    {
+      "key": "shoulder-outer",
+      "label": "Outer shoulder"
+    },
+    {
+      "key": "shoulder-back",
+      "label": "Back of the shoulder"
+    },
+    {
+      "key": "shoulder-blade",
+      "label": "Shoulder blade"
+    },
+    {
+      "key": "shoulder-top",
+      "label": "Top of the shoulder, toward the neck"
+    }
+  ],
+  "media": [
+    {
+      "key": "placeholder-outward-turn-range",
+      "kind": "image",
+      "url": "/media/placeholders/outward-turn-range.svg",
+      "altText": "Outward turn: start and end position (placeholder drawing)"
+    },
+    {
+      "key": "placeholder-painful-arc",
+      "kind": "image",
+      "url": "/media/placeholders/painful-arc.svg",
+      "altText": "Lifting the arm out to the side: start and end position (placeholder drawing)"
+    },
+    {
+      "key": "placeholder-resisted-outward-turn",
+      "kind": "image",
+      "url": "/media/placeholders/resisted-outward-turn.svg",
+      "altText": "Pushing outward against a wall: start and end position (placeholder drawing)"
+    },
+    {
+      "key": "placeholder-overhead-lift-range",
+      "kind": "image",
+      "url": "/media/placeholders/overhead-lift-range.svg",
+      "altText": "Lifting the arms forward and up: start and end position (placeholder drawing)"
+    },
+    {
+      "key": "placeholder-hand-behind-back-range",
+      "kind": "image",
+      "url": "/media/placeholders/hand-behind-back-range.svg",
+      "altText": "Reaching behind the back: start and end position (placeholder drawing)"
+    },
+    {
+      "key": "placeholder-rc-isometric-side-press",
+      "kind": "image",
+      "url": "/media/placeholders/rc-isometric-side-press.svg",
+      "altText": "Pressing the arm out against a wall: start and end position (placeholder drawing)"
+    },
+    {
+      "key": "placeholder-rc-supported-outward-rotation",
+      "kind": "image",
+      "url": "/media/placeholders/rc-supported-outward-rotation.svg",
+      "altText": "Supported outward rotation with a band: start and end position (placeholder drawing)"
+    },
+    {
+      "key": "placeholder-sps-pendulum",
+      "kind": "image",
+      "url": "/media/placeholders/sps-pendulum.svg",
+      "altText": "Pendulum swing: start and end position (placeholder drawing)"
+    },
+    {
+      "key": "placeholder-sps-finger-walk",
+      "kind": "image",
+      "url": "/media/placeholders/sps-finger-walk.svg",
+      "altText": "Finger walk up the wall: start and end position (placeholder drawing)"
+    }
+  ],
+  "safetyQuestions": [
+    {
+      "key": "recent-injury",
+      "text": "Did your shoulder pain start with an injury, such as a fall, a blow, or an accident?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "dislocation",
+      "text": "Has your shoulder come out of its joint, or does it feel like it is out of place now?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "infection-signs",
+      "text": "Is the skin over your shoulder red, or do you have a fever or chills, or feel generally unwell?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "lump-or-swelling",
+      "text": "Have you noticed a new lump, swelling, or change in shape around your shoulder or upper arm?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "multiple-joints",
+      "text": "Do you also have pain or swelling in several other joints?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "age-under-18",
+      "text": "Are you under 18?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "rotator-cuff-related-pain",
+      "displayName": "Rotator cuff related shoulder pain",
+      "clinicalName": "Rotator cuff tendinopathy / subacromial pain",
+      "description": "Your answers fit a common kind of shoulder pain that comes from the tendons around the shoulder. It often gets better with the right exercises. If it does not improve within about 12 weeks, see a professional. This is not a diagnosis. (Draft, not reviewed by a professional.)",
+      "minTests": 2
+    },
+    {
+      "key": "stiff-painful-shoulder",
+      "displayName": "Stiff, painful shoulder",
+      "clinicalName": "Frozen shoulder (adhesive capsulitis) or glenohumeral osteoarthritis",
+      "description": "Your shoulder seems to be both painful and stiff. This can happen with a frozen shoulder or with wear of the joint. A professional can tell them apart, usually with an X-ray. This is not a diagnosis. (Draft, not reviewed by a professional.)",
+      "minTests": 2
+    }
+  ],
+  "tests": [
+    {
+      "key": "outward-turn-range",
+      "title": "Outward turn",
+      "instructions": "1. Stand with both elbows bent to a right angle, held against your sides, forearms pointing forward.\n2. Keeping the elbows at your sides, turn both forearms outward as far as you comfortably can.\n3. Stop if the pain becomes strong.\n\nCompared with the other arm, how did the painful side move?\n\n(Draft, not reviewed by a professional.)",
+      "media": "placeholder-outward-turn-range",
+      "hardToDoAlone": false
+    },
+    {
+      "key": "painful-arc",
+      "title": "Lifting the arm out to the side",
+      "instructions": "1. Stand with your arms by your sides.\n2. Slowly lift the painful arm out to the side, as high as you comfortably can, then lower it slowly.\n3. Stop if the pain becomes strong.\n\nDid you feel pain in the middle part of the movement?\n\n(Draft, not reviewed by a professional.)",
+      "media": "placeholder-painful-arc",
+      "hardToDoAlone": false
+    },
+    {
+      "key": "resisted-outward-turn",
+      "title": "Pushing outward against a wall",
+      "instructions": "1. Stand next to a wall or door frame with the painful side towards it.\n2. Bend the elbow to a right angle and keep it against your side.\n3. Press the back of your hand outward into the wall for a few seconds, without moving the arm.\n4. Stop if the pain becomes strong.\n\nDid pushing cause pain in the shoulder?\n\n(Draft, not reviewed by a professional.)",
+      "media": "placeholder-resisted-outward-turn",
+      "hardToDoAlone": false
+    },
+    {
+      "key": "overhead-lift-range",
+      "title": "Lifting the arms forward and up",
+      "instructions": "1. Stand with your arms by your sides, thumbs pointing forward.\n2. Lift both arms forward and up as high as you comfortably can.\n3. Stop if the pain becomes strong.\n\nCompared with the other arm, how did the painful side move?\n\n(Draft, not reviewed by a professional.)",
+      "media": "placeholder-overhead-lift-range",
+      "hardToDoAlone": false
+    },
+    {
+      "key": "hand-behind-back-range",
+      "title": "Reaching behind the back",
+      "instructions": "1. Stand up straight.\n2. Put the back of one hand on your lower back and slide it up your spine as far as you comfortably can. Then do the same with the other hand.\n3. Stop if the pain becomes strong.\n\nCompared with the other arm, how far did the painful side reach?\n\n(Draft, not reviewed by a professional.)",
+      "media": "placeholder-hand-behind-back-range",
+      "hardToDoAlone": false
+    }
+  ],
+  "rules": [
+    {
+      "key": "shoulder-rule-r1",
+      "test": "painful-arc",
+      "observation": "pain",
+      "condition": "rotator-cuff-related-pain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "shoulder-rule-r2",
+      "test": "resisted-outward-turn",
+      "observation": "pain",
+      "condition": "rotator-cuff-related-pain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "shoulder-rule-r3",
+      "test": "outward-turn-range",
+      "observation": "cannot_move_fully",
+      "condition": "stiff-painful-shoulder",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "shoulder-rule-r4",
+      "test": "overhead-lift-range",
+      "observation": "cannot_move_fully",
+      "condition": "stiff-painful-shoulder",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "shoulder-rule-r5",
+      "test": "hand-behind-back-range",
+      "observation": "cannot_move_fully",
+      "condition": "stiff-painful-shoulder",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "shoulder-rule-r6",
+      "test": "outward-turn-range",
+      "observation": "no_pain",
+      "condition": "stiff-painful-shoulder",
+      "direction": "weakens",
+      "painLocation": null
+    },
+    {
+      "key": "shoulder-rule-r7",
+      "test": "outward-turn-range",
+      "observation": "pain",
+      "condition": "stiff-painful-shoulder",
+      "direction": "weakens",
+      "painLocation": null
+    }
+  ],
+  "locationLinks": [
+    {
+      "key": "shoulder-back-rotator-cuff-related-pain",
+      "location": "shoulder-back",
+      "condition": "rotator-cuff-related-pain"
+    },
+    {
+      "key": "shoulder-back-stiff-painful-shoulder",
+      "location": "shoulder-back",
+      "condition": "stiff-painful-shoulder"
+    },
+    {
+      "key": "shoulder-blade-rotator-cuff-related-pain",
+      "location": "shoulder-blade",
+      "condition": "rotator-cuff-related-pain"
+    },
+    {
+      "key": "shoulder-blade-stiff-painful-shoulder",
+      "location": "shoulder-blade",
+      "condition": "stiff-painful-shoulder"
+    },
+    {
+      "key": "shoulder-front-rotator-cuff-related-pain",
+      "location": "shoulder-front",
+      "condition": "rotator-cuff-related-pain"
+    },
+    {
+      "key": "shoulder-front-stiff-painful-shoulder",
+      "location": "shoulder-front",
+      "condition": "stiff-painful-shoulder"
+    },
+    {
+      "key": "shoulder-outer-rotator-cuff-related-pain",
+      "location": "shoulder-outer",
+      "condition": "rotator-cuff-related-pain"
+    },
+    {
+      "key": "shoulder-outer-stiff-painful-shoulder",
+      "location": "shoulder-outer",
+      "condition": "stiff-painful-shoulder"
+    },
+    {
+      "key": "shoulder-top-rotator-cuff-related-pain",
+      "location": "shoulder-top",
+      "condition": "rotator-cuff-related-pain"
+    },
+    {
+      "key": "shoulder-top-stiff-painful-shoulder",
+      "location": "shoulder-top",
+      "condition": "stiff-painful-shoulder"
+    }
+  ],
+  "alternativeLinks": [
+    {
+      "key": "shoulder-blade-neck",
+      "location": "shoulder-blade",
+      "targetRegion": "neck",
+      "note": "Pain here can also come from the neck, especially if moving the neck sets it off, or if it spreads below the elbow, with or without tingling. A professional can check this. (Draft, not reviewed by a professional.)"
+    },
+    {
+      "key": "shoulder-top-neck",
+      "location": "shoulder-top",
+      "targetRegion": "neck",
+      "note": "Pain here can also come from the neck, especially if moving the neck sets it off, or if it spreads below the elbow, with or without tingling. A professional can check this. (Draft, not reviewed by a professional.)"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "rc-isometric-side-press",
+      "conditions": [
+        "rotator-cuff-related-pain"
+      ],
+      "title": "Pressing the arm out against a wall",
+      "instructions": "1. Stand with the painful side next to a wall, arm by your side.\n2. Press the arm outward into the wall, without moving it, for a few seconds. Relax.\n\nPain during the exercise is fine if it is no worse once you stop.\n\n(Draft, not reviewed by a professional.)",
+      "media": "placeholder-rc-isometric-side-press",
+      "sequence": 1,
+      "sets": 3,
+      "repetitions": "10-15",
+      "frequency": "Twice a day"
+    },
+    {
+      "key": "rc-supported-outward-rotation",
+      "conditions": [
+        "rotator-cuff-related-pain"
+      ],
+      "title": "Supported outward rotation with a band",
+      "instructions": "1. Sit with the painful side next to a table, back straight, shoulders back.\n2. Rest the elbow on the table, bent to a right angle, forearm across your body.\n3. Hold one end of an elastic band; keep the other end under the opposite foot.\n4. Turn the forearm outward, keeping the elbow on the table (2 seconds), hold, then lower slowly (2 seconds).\n\nSome pain during the exercise is fine if it is bearable. If your shoulder is worse for more than 24 hours afterwards, use less resistance next time.\n\n(Draft, not reviewed by a professional.)",
+      "media": "placeholder-rc-supported-outward-rotation",
+      "sequence": 2,
+      "sets": 3,
+      "repetitions": "Until tired (about 15-20)",
+      "frequency": "Every day",
+      "holdSeconds": 5
+    },
+    {
+      "key": "sps-pendulum",
+      "conditions": [
+        "stiff-painful-shoulder"
+      ],
+      "title": "Pendulum swing",
+      "instructions": "1. Lean forward and support yourself with the other hand on a table.\n2. Let the painful arm hang down loosely.\n3. Gently sway your body so the arm swings in small circles or back and forth. Do not use the shoulder muscles.\n4. Stop if it hurts.\n\n(Draft, not reviewed by a professional.)",
+      "media": "placeholder-sps-pendulum",
+      "sequence": 5
+    },
+    {
+      "key": "sps-finger-walk",
+      "conditions": [
+        "stiff-painful-shoulder"
+      ],
+      "title": "Finger walk up the wall",
+      "instructions": "1. Stand facing a wall, an arm's length away.\n2. Put the fingertips of the painful arm on the wall at waist height.\n3. Walk the fingers slowly up the wall, only as far as it stays pain-free.\n4. Walk them back down.\n\n(Draft, not reviewed by a professional.)",
+      "media": "placeholder-sps-finger-walk",
+      "sequence": 6,
+      "frequency": "Three times a day"
+    }
+  ],
+  "resultTexts": {
+    "elsewhere": {
+      "title": "The pain may come from somewhere else",
+      "text": "Your answers do not clearly match a shoulder problem. (Draft, not reviewed by a professional.)"
+    },
+    "inconclusive": {
+      "title": "No clear pattern",
+      "text": "Your answers do not clearly match the shoulder problems this assessment covers. A professional can examine your shoulder. (Draft, not reviewed by a professional.)"
+    },
+    "multiple": {
+      "title": "More than one possibility",
+      "text": "Your answers fit more than one kind of shoulder problem. A professional can tell them apart. (Draft, not reviewed by a professional.)"
+    },
+    "safety_stop": {
+      "title": "Please see a professional first",
+      "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
+    }
+  },
+  "pages": [
+    {
+      "key": "rotator-cuff-related-pain",
+      "condition": "rotator-cuff-related-pain",
+      "title": "Rotator cuff related shoulder pain",
+      "summary": "Pain from the tendons around the shoulder, the most common kind of shoulder pain. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "The rotator cuff is a group of tendons around the shoulder. Pain can come from these tendons and from the area under the top of the shoulder blade.",
+            "Guidelines group several names under this heading, including tendinopathy, subacromial pain, and bursitis, as well as partial tears."
+          ]
+        },
+        {
+          "heading": "How common it is",
+          "paragraphs": [
+            "Rotator cuff problems make up more than half of shoulder conditions."
+          ]
+        },
+        {
+          "heading": "What it often feels like",
+          "paragraphs": [
+            "Pain in the middle part of the movement when you lift your arm, made worse by activities at or above shoulder height. It usually starts gradually, without a clear injury."
+          ]
+        },
+        {
+          "heading": "How it usually goes",
+          "paragraphs": [
+            "It usually gets better with self-management and exercise. If it has not improved after about 12 weeks of care, guidelines advise seeing a specialist."
+          ]
+        },
+        {
+          "heading": "What else it can be",
+          "paragraphs": [
+            "Other problems can feel similar: a stiff shoulder, wear of the joint, a full tear of a tendon, an unstable shoulder, or pain from the neck. A professional can tell them apart."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stiff-painful-shoulder",
+      "condition": "stiff-painful-shoulder",
+      "title": "Stiff, painful shoulder",
+      "summary": "A shoulder that is painful and hard to move, as with a frozen shoulder or wear of the joint. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "A frozen shoulder and wear of the shoulder joint (osteoarthritis) look alike on examination. Both make the shoulder painful and stiff, with movement lost in every direction, especially when turning the arm outward with the elbow at the side.",
+            "An X-ray is usually needed to tell them apart, so Rehavelis shows them as one group."
+          ]
+        },
+        {
+          "heading": "Frozen shoulder",
+          "paragraphs": [
+            "It usually affects people in their 40s to 60s. It starts gradually and gets worse, and pain at night is common.",
+            "It often goes through a painful phase, a stiff phase, and a recovery phase, which can take months to years. It is linked to diabetes and thyroid disease."
+          ]
+        },
+        {
+          "heading": "Wear of the shoulder joint",
+          "paragraphs": [
+            "The joint surfaces wear, which causes pain, loss of movement, and difficulty using the arm."
+          ]
+        },
+        {
+          "heading": "What to do",
+          "paragraphs": [
+            "See a professional to find out which one it is. This usually includes an X-ray."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "shoulder",
+      "condition": null,
+      "title": "Shoulder pain",
+      "summary": "What Rehavelis covers about shoulder pain, and when to get medical help first. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What this site covers",
+          "paragraphs": [
+            "Rehavelis looks at shoulder pain from the muscles and tendons around the shoulder, such as pain linked to exercise, posture, or work. It does not give a diagnosis and does not replace a professional."
+          ]
+        },
+        {
+          "heading": "Common kinds of shoulder pain",
+          "paragraphs": [
+            "Problems with the rotator cuff, the group of tendons around the shoulder, make up more than half of shoulder conditions.",
+            "Another group is a shoulder that is both painful and stiff, as with a frozen shoulder or wear of the joint."
+          ]
+        },
+        {
+          "heading": "Pain that may come from the neck",
+          "paragraphs": [
+            "Pain on top of the shoulder or around the shoulder blade can also come from the neck, especially if moving the neck sets it off, or if it spreads below the elbow, with or without tingling. A professional can check this."
+          ]
+        },
+        {
+          "heading": "When to get medical help first",
+          "paragraphs": [
+            "Do not use this site. Get medical help if your pain started with an injury such as a fall or a blow, if you suddenly cannot lift your arm after an injury, or if your shoulder has come out of its joint.",
+            "Also get medical help for redness over the shoulder with a fever or chills, a new lump or swelling, a history of cancer, or pain and swelling in several joints. This site is not for people under 18."
+          ]
+        }
+      ]
+    }
+  ]
+}

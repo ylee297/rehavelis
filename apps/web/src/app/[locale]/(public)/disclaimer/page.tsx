@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 // Required notice (D-41). Product information, not clinical content.
 export default function Page() {
   return (
-    <Article title="Not a diagnosis" lead="Rehavelis gives general information about shoulder pain. It is not a medical diagnosis and does not replace a professional.">
+    <Article title="Not a diagnosis" lead="Rehavelis gives general information about muscle and tendon pain. It is not a medical diagnosis and does not replace a professional.">
       <Sections
         sections={[
           {

@@ -13,7 +13,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <div className="flex flex-col gap-4">
         <h1 className="text-3xl font-semibold">Rehavelis</h1>
         <p className="text-lg leading-relaxed text-[var(--muted)]">
-          A visual self-assessment for shoulder pain from the muscles and tendons. It shows what
+          A visual self-assessment for pain from the muscles and tendons. It shows what
           your answers may fit and exercises to try. It is not a medical diagnosis.
         </p>
       </div>

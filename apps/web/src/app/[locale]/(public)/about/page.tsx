@@ -3,7 +3,7 @@ import { Article, Sections } from "@/features/public-pages/prose";
 
 export const metadata: Metadata = {
   title: "About | Rehavelis",
-  description: "What Rehavelis is and how the shoulder self-assessment works.",
+  description: "What Rehavelis is and how the self-assessment works.",
 };
 
 // Product information, not clinical content, so it lives in the web app (D-90).
@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <Article
       title="About Rehavelis"
-      lead="A visual self-assessment for shoulder pain from the muscles and tendons, such as pain linked to exercise, posture, or work."
+      lead="A visual self-assessment for pain from the muscles and tendons, such as pain linked to exercise, posture, or work."
     >
       <Sections
         sections={[

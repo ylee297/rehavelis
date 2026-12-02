@@ -1,0 +1,180 @@
+[
+  {
+    "key": "desmeules-2025-jospt-rotator-cuff",
+    "citation": "Desmeules F et al. Rotator Cuff Tendinopathy Diagnosis, Nonsurgical Medical Care, and Rehabilitation: A Clinical Practice Guideline. J Orthop Sports Phys Ther. 2025;55(4):235-274.",
+    "sourceType": "guideline",
+    "year": 2025,
+    "doi": "10.2519/jospt.2025.13182",
+    "reuse": "facts_only",
+    "licenseNote": "© JOSPT, Inc.",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "nel-icb-2025-shoulder-pathway",
+    "citation": "NHS North East London Integrated Care Board. Shoulder Pathway Guidelines. 2025.",
+    "sourceType": "guideline",
+    "year": 2025,
+    "url": "https://primarycare.northeastlondon.icb.nhs.uk/wp-content/uploads/2025/09/Final-Shoulder-Pathway-Guidelines_May-2025-002.pdf",
+    "reuse": "facts_only",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "pandey-2025-bess-subacromial",
+    "citation": "Pandey RA, Singh HP, BESS Subacromial Pain Working Group. BESS Patient Care Pathway: Subacromial Pain. Shoulder & Elbow. 2025;17(6S):713-724.",
+    "sourceType": "guideline",
+    "year": 2025,
+    "doi": "10.1177/17585732251374282",
+    "pmcid": "PMC12611748",
+    "reuse": "facts_only",
+    "licenseNote": "© The Author(s) 2025",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "noorani-2019-bess-atraumatic-instability",
+    "citation": "Noorani A et al. BESS/BOA patient care pathways: Atraumatic shoulder instability. Shoulder & Elbow. 2019;11(1):60-70.",
+    "sourceType": "guideline",
+    "year": 2019,
+    "doi": "10.1177/1758573218815002",
+    "reuse": "facts_only",
+    "licenseNote": "© The Author(s)",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "thomas-2016-bess-glenohumeral-oa",
+    "citation": "Thomas M et al. BESS/BOA Patient Care Pathways: Glenohumeral osteoarthritis. Shoulder & Elbow. 2016;8(3):203-214.",
+    "sourceType": "guideline",
+    "year": 2016,
+    "doi": "10.1177/1758573216644183",
+    "reuse": "facts_only",
+    "licenseNote": "© The Author(s)",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "rangan-2015-bess-frozen-shoulder",
+    "citation": "Rangan A et al. BESS/BOA Patient Care Pathways: Frozen Shoulder. Shoulder & Elbow. 2015;7(4):299-307.",
+    "sourceType": "guideline",
+    "year": 2015,
+    "doi": "10.1177/1758573215601779",
+    "reuse": "facts_only",
+    "licenseNote": "© The Author(s) 2015",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "kelley-2013-jospt-adhesive-capsulitis",
+    "citation": "Kelley MJ et al. Shoulder Pain and Mobility Deficits: Adhesive Capsulitis. J Orthop Sports Phys Ther. 2013;43(5):A1-A31.",
+    "sourceType": "guideline",
+    "year": 2013,
+    "url": "https://www.orthopt.org/uploads/content_files/ICF/Updated_Guidelines/Shoulder_Guidelines_AdhesiveCapsulitis_JOSPT_May_2013.pdf",
+    "reuse": "facts_only",
+    "licenseNote": "© JOSPT",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "sheu-2026-frozen-shoulder-app",
+    "citation": "Sheu YJ et al. Mobile App-Guided Home Exercise Versus Conventional Pamphlet-Based Instruction After Corticosteroid Injection in Patients with Frozen Shoulder: A Pilot Randomized Trial. Healthcare. 2026;14:2647.",
+    "sourceType": "study",
+    "year": 2026,
+    "doi": "10.3390/healthcare14162647",
+    "pmcid": "PMC13512706",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "clausen-2025-sexsi-1-year",
+    "citation": "Clausen MB et al. 1-Year Results From the SExSI trial. Orthop J Sports Med. 2025.",
+    "sourceType": "study",
+    "year": 2025,
+    "doi": "10.1177/23259671251374314",
+    "pmcid": "PMC12552776",
+    "reuse": "facts_only",
+    "licenseNote": "CC BY-NC-ND",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "clausen-2023-sexsi-catastrophising",
+    "citation": "Clausen MB et al. SExSI trial, secondary analysis on pain catastrophising. Br J Sports Med. 2023.",
+    "sourceType": "study",
+    "year": 2023,
+    "doi": "10.1136/bjsports-2022-106383",
+    "pmcid": "PMC10439263",
+    "reuse": "facts_only",
+    "licenseNote": "CC BY-NC",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "clausen-2021-sexsi-results",
+    "citation": "Clausen MB et al. Effectiveness of Adding a Large Dose of Shoulder Strengthening to Current Nonoperative Care for Subacromial Impingement (SExSI Trial). Am J Sports Med. 2021.",
+    "sourceType": "study",
+    "year": 2021,
+    "doi": "10.1177/03635465211016008",
+    "pmcid": "PMC8411479",
+    "reuse": "facts_only",
+    "licenseNote": "CC BY-NC-ND",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "clausen-2018-sexsi-protocol",
+    "citation": "Clausen MB et al. The Strengthening Exercises in Shoulder Impingement trial (SExSI): study protocol. Trials. 2018;19:154.",
+    "sourceType": "study",
+    "year": 2018,
+    "doi": "10.1186/s13063-018-2509-7",
+    "pmcid": "PMC5833202",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "brealey-2017-uk-frost-protocol",
+    "citation": "Brealey S et al. United Kingdom Frozen Shoulder Trial (UK FROST): study protocol. Trials. 2017;18:614.",
+    "sourceType": "study",
+    "year": 2017,
+    "doi": "10.1186/s13063-017-2352-2",
+    "pmcid": "PMC5741880",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "hopewell-2017-grasp-protocol",
+    "citation": "Hopewell S et al. Protocol for the GRASP trial. BMJ Open. 2017;7:e018004.",
+    "sourceType": "study",
+    "year": 2017,
+    "doi": "10.1136/bmjopen-2017-018004",
+    "pmcid": "PMC5683303",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "littlewood-2016-self-results",
+    "citation": "Littlewood C et al. A self-managed single exercise programme versus usual physiotherapy treatment for rotator cuff tendinopathy (SELF). Clin Rehabil. 2016.",
+    "sourceType": "study",
+    "year": 2016,
+    "doi": "10.1177/0269215515593784",
+    "reuse": "facts_only",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "littlewood-2012-self-protocol",
+    "citation": "Littlewood C et al. Protocol for the SELF study. BMC Musculoskelet Disord. 2012;13:62.",
+    "sourceType": "study",
+    "year": 2012,
+    "doi": "10.1186/1471-2474-13-62",
+    "pmcid": "PMC3406993",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 2.0",
+    "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "gismervik-2017-shoulder-tests",
+    "citation": "Gismervik SØ et al. Physical examination tests of the shoulder: a systematic review and meta-analysis of diagnostic test performance. BMC Musculoskelet Disord. 2017;18:41.",
+    "sourceType": "systematic_review",
+    "year": 2017,
+    "doi": "10.1186/s12891-017-1400-0",
+    "pmcid": "PMC5267375",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-01"
+  }
+]

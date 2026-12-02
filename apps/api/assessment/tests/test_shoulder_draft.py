@@ -25,7 +25,7 @@ SAFETY_KEYS = [
 def seed(settings):
     settings.DEBUG = True
     call_command("seed_placeholder", stdout=None)
-    call_command("seed_shoulder_draft", stdout=None)
+    call_command("load_content", "shoulder", stdout=None)
 
 
 def run(answers: dict[str, str], location="shoulder-front"):
@@ -144,4 +144,4 @@ def test_refuses_outside_development(settings):
     from django.core.management.base import CommandError
 
     with pytest.raises(CommandError):
-        call_command("seed_shoulder_draft", stdout=None)
+        call_command("load_content", "shoulder", stdout=None)

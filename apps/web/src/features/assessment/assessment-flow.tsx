@@ -55,7 +55,7 @@ const HEADINGS: Record<string, { title: string; intro: string }> = {
     intro: "Choose the area where you feel pain.",
   },
   location: {
-    title: "Where on the shoulder?",
+    title: "Where exactly?",
     intro: "Choose the one area where it hurts most. This is a starting point, not a diagnosis.",
   },
   question: {
@@ -98,7 +98,10 @@ export function AssessmentFlow({ locale }: { locale: string }) {
   }, [phase]);
 
   const headingKey = phase.kind === "engine" ? phase.step.type : phase.kind;
-  const heading = HEADINGS[headingKey];
+  const heading =
+    phase.kind === "location"
+      ? { ...HEADINGS.location, title: `Where on the ${phase.region.label.toLowerCase()}?` }
+      : HEADINGS[headingKey];
   const intro =
     phase.kind === "region" && regions?.length === 1
       ? `${heading.intro} Right now only the ${regions[0].label.toLowerCase()} can be assessed.`
@@ -267,6 +270,7 @@ export function AssessmentFlow({ locale }: { locale: string }) {
 
           {phase.kind === "location" && (
             <PainLocationPicker
+              region={phase.region}
               locations={phase.current.painLocations}
               onBack={() => window.history.back()}
               onContinue={(painLocation) =>

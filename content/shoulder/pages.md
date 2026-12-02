@@ -1,6 +1,6 @@
 # Shoulder Public Pages: Sources of Each Part
 
-Public educational pages (D-41, D-90), loaded in development by `seed_public_content`. **Status: draft**, not reviewed (D-89, T-06). Texts are our own words, taken from the notes below; no new clinical statements were added.
+Public educational pages (D-41, D-90), stored in `apps/api/content_files/regions/shoulder.json` (`pages`). **Status: draft**, not reviewed (D-89, T-06). Texts are our own words, taken from the notes below; no new clinical statements were added.
 
 ## shoulder (overview, `/en/learn/shoulder/`)
 

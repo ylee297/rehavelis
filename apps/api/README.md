@@ -6,8 +6,7 @@ Run everything inside the Dev Container.
 ```bash
 uv run python manage.py migrate     # apply migrations
 uv run python manage.py seed_placeholder  # PLACEHOLDER shoulder content (dev only, not clinical)
-uv run python manage.py seed_shoulder_draft  # DRAFT shoulder content from content/shoulder/ (dev only, not reviewed)
-uv run python manage.py seed_public_content  # sources and DRAFT public pages (dev only, after seed_shoulder_draft)
+uv run python manage.py load_content shoulder  # DRAFT region content from content_files/ (dev only, not reviewed, D-91)
 uv run python manage.py runserver 0.0.0.0:8000
 uv run pytest                       # tests
 uv run ruff check . && uv run ruff format --check .
@@ -38,6 +37,11 @@ Public pages (D-90) are edited in Admin: Content → Education pages (identity) 
 Education page versions (title, summary, sections). Sections are a JSON list of
 `{"heading": "...", "paragraphs": ["..."]}`. Publish a version by setting its status;
 the site shows it after the next web build.
+
+Region content (D-91) lives in `content_files/`: `sources.json`, `observations.json`,
+and `regions/<key>.json`. `load_content` is all or nothing and safe to repeat: identical
+versions are reused, and a changed item needs a higher version in the file (published
+content never changes, D-49).
 
 ## Production settings (D-78)
 

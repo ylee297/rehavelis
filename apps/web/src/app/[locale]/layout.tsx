@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Rehavelis",
   description:
-    "Visual-first shoulder pain self-assessment. Not a medical diagnosis.",
+    "Visual-first self-assessment for muscle and tendon pain. Not a medical diagnosis.",
 };
 
 // Static Export: build one copy of every page per supported locale (D-61).

@@ -11,7 +11,7 @@ source (read where it is published; files are not kept)
   -> publication
 ```
 
-To try the drafts in the app during development, `seed_shoulder_draft` (in `apps/api`) loads them into the development database as assessment version 0.5.0. It refuses to run outside development. `seed_public_content` then loads the sources and the public pages written from these notes ([shoulder/pages.md](shoulder/pages.md), D-90).
+What the app uses is written from these notes into `apps/api/content_files/` (D-91): `sources.json`, `observations.json`, and one `regions/<key>.json` per region, including the public pages ([shoulder/pages.md](shoulder/pages.md), D-90). `uv run python manage.py load_content shoulder` (in `apps/api`) loads a region into the development database; it refuses to run outside development. When a note changes, update the region file and raise the item's version.
 
 The notes are **not** what the application uses. The assessment engine reads only reviewed, published content from PostgreSQL. A note never changes the product by itself.
 

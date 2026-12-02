@@ -2,7 +2,7 @@
 
 import pytest
 from django.core.exceptions import ValidationError
-from django.core.management import CommandError, call_command
+from django.core.management import call_command
 from django.test import Client
 
 from clinical_knowledge.models import EvidenceSource
@@ -18,8 +18,7 @@ SECTIONS = [{"heading": "What it is", "paragraphs": ["Text."]}]
 def seeded(settings):
     settings.DEBUG = True
     call_command("seed_placeholder", stdout=None)
-    call_command("seed_shoulder_draft", stdout=None)
-    call_command("seed_public_content", stdout=None)
+    call_command("load_content", "shoulder", stdout=None)
 
 
 @pytest.mark.parametrize(
@@ -100,14 +99,3 @@ def test_sources_list_every_source(seeded):
     assert gismervik["reuse"] == "attribution"
     assert gismervik["doi"] == "10.1186/s12891-017-1400-0"
     assert gismervik["isbn"] is None
-
-
-def test_seed_refuses_outside_development(settings):
-    settings.DEBUG = False
-    with pytest.raises(CommandError):
-        call_command("seed_public_content")
-
-
-def test_seed_runs_once(seeded):
-    with pytest.raises(CommandError):
-        call_command("seed_public_content")

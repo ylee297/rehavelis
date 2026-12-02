@@ -1,0 +1,36 @@
+import { maleShapes, type AnatomyShape, type AnatomyView } from "@/features/body-map/anatomy/male-shapes";
+import { shoulder } from "./shoulder";
+import type { RegionConfig, ShapeMatch } from "./types";
+
+export type { RegionConfig } from "./types";
+
+// Regions the web app can draw (D-87, D-91). A region appears only when the
+// backend offers it and it is listed here.
+const CONFIGS: RegionConfig[] = [shoulder];
+
+export function regionConfig(key: string): RegionConfig | undefined {
+  return CONFIGS.find((config) => config.key === key);
+}
+
+function matches(shape: AnatomyShape, match: ShapeMatch[]) {
+  return match.some(
+    (m) =>
+      m.muscleId === shape.muscleId && (m.subregion === undefined || m.subregion === shape.subregion),
+  );
+}
+
+/** Shapes of a region on the whole-body map. */
+export function mapShapes(key: string): AnatomyShape[] {
+  const config = regionConfig(key);
+  return config ? maleShapes.filter((shape) => matches(shape, config.map)) : [];
+}
+
+/** Shapes of one pain area in one view of the region's closer view. */
+export function painAreaShapes(config: RegionConfig, areaKey: string, view: AnatomyView) {
+  const area = config.painAreas.find((a) => a.key === areaKey);
+  if (!area) return [];
+  return maleShapes.filter(
+    (shape) =>
+      shape.view === view && shape.side === config.closerView.side[view] && matches(shape, area.match),
+  );
+}

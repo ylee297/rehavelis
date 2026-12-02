@@ -3,7 +3,7 @@ import { AssessmentFlow } from "@/features/assessment/assessment-flow";
 
 // App pages are not indexed by search engines (D-41, D-61).
 export const metadata: Metadata = {
-  title: "Shoulder assessment | Rehavelis",
+  title: "Assessment | Rehavelis",
   robots: { index: false, follow: false },
 };
 

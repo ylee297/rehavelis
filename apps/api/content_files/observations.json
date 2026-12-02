@@ -1,0 +1,22 @@
+[
+  {
+    "key": "no_pain",
+    "label": "No pain"
+  },
+  {
+    "key": "pain",
+    "label": "Pain"
+  },
+  {
+    "key": "cannot_move_fully",
+    "label": "I can't move it fully"
+  },
+  {
+    "key": "cannot_perform",
+    "label": "I can't do this movement"
+  },
+  {
+    "key": "not_sure",
+    "label": "Not sure"
+  }
+]

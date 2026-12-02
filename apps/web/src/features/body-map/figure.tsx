@@ -9,15 +9,6 @@ import { maleShapes, type AnatomyShape, type AnatomyView } from "./anatomy/male-
 
 export type FigureView = AnatomyView;
 
-// Muscles that make up the "shoulder" region on the whole-body map (MVP).
-export const SHOULDER_MUSCLES = new Set(["anterior_deltoid", "lateral_deltoid", "posterior_deltoid"]);
-
-export function isShoulderShape(shape: AnatomyShape) {
-  return shape.muscleId !== null && SHOULDER_MUSCLES.has(shape.muscleId);
-}
-
-export const shoulderShapes = maleShapes.filter(isShoulderShape);
-
 interface ShapePathProps {
   shape: AnatomyShape;
   className?: string;
@@ -46,9 +37,11 @@ interface ArtworkProps {
   views: FigureView[];
   /** Outline width in screen pixels. */
   strokeWidth?: number;
+  /** Shapes drawn in the lighter "can be chosen" fill. */
+  selectable?: Set<AnatomyShape>;
 }
 
-export function AnatomyArtwork({ views, strokeWidth = 1.5 }: ArtworkProps) {
+export function AnatomyArtwork({ views, strokeWidth = 1.5, selectable }: ArtworkProps) {
   const shapes = maleShapes.filter((s) => views.includes(s.view));
 
   return (
@@ -61,7 +54,7 @@ export function AnatomyArtwork({ views, strokeWidth = 1.5 }: ArtworkProps) {
           className={
             shape.kind === "silhouette"
               ? "fill-[var(--ground)] stroke-[var(--figure-line)]"
-              : isShoulderShape(shape)
+              : selectable?.has(shape)
                 ? "fill-[var(--figure-fill-selectable)] stroke-[var(--figure-line)]"
                 : "fill-[var(--figure-fill)] stroke-[var(--figure-line)]"
           }

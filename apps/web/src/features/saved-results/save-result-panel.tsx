@@ -81,7 +81,7 @@ export function SaveResultPanel({
           <h3 className="font-medium">Save results to your account?</h3>
           {/* General consent wording until the privacy approach is decided (T-02). */}
           <p className="text-[var(--muted)]">
-            A saved result describes your shoulder pain, so it is health information. We need
+            A saved result describes your pain, so it is health information. We need
             your consent to keep it.
           </p>
           <ul className="list-disc pl-5 text-[var(--muted)]">

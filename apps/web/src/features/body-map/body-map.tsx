@@ -7,7 +7,7 @@ import { shapesFor, type BodyRegion, type BodyRegionKey } from "./regions";
 
 // Whole-body map (D-63, D-64, D-65, D-69).
 // - Front and back views side by side, one body type.
-// - Each offered region (for the shoulder: all deltoid shapes, both sides, both
+// - Each offered region (its shapes from features/regions, both sides, both
 //   views) highlights together on hover or focus (D-38, D-64).
 // - Mouse, touch, and keyboard behavior come from usePreviewSelect.
 // The map only reports the selected region key. It makes no clinical decision.
@@ -23,6 +23,7 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
   const { active, selected, setSelected, handlersFor } =
     usePreviewSelect<BodyRegionKey>(initialRegion);
 
+  const selectable = new Set(regions.flatMap((r) => shapesFor(r.key)));
   const activeRegion = regions.find((r) => r.key === active);
   const selectedRegion = regions.find((r) => r.key === selected);
 
@@ -40,7 +41,7 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
         aria-label="Body map, front and back"
         className="w-full max-w-[640px] select-none"
       >
-        <AnatomyArtwork views={["front", "back"]} />
+        <AnatomyArtwork views={["front", "back"]} selectable={selectable} />
 
         {/* Hit layer: one focusable group per region. */}
         {regions.map((region) => (
