@@ -53,6 +53,8 @@ export type NextStep =
       title: string;
       instructions: string;
       videoUrl: string | null;
+      /** Drawing of the start and end position, until a video exists (T-34). */
+      imageUrl: string | null;
       options: AnswerOption[];
       /** The user is not asked to perform it; a professional is recommended (D-43). */
       hardToDoAlone: boolean;

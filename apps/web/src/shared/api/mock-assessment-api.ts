@@ -60,6 +60,7 @@ const SCRIPT: Exclude<NextStep, { type: "result" } | { type: "safety_stop" }>[] 
     instructions:
       "Placeholder instructions. The real movement tests and their videos come later.",
     videoUrl: null,
+    imageUrl: null,
     options: TEST_OPTIONS,
     hardToDoAlone: false,
   },
@@ -69,6 +70,7 @@ const SCRIPT: Exclude<NextStep, { type: "result" } | { type: "safety_stop" }>[] 
     title: "Movement test B (placeholder)",
     instructions: "Placeholder for a test that is hard to do alone.",
     videoUrl: null,
+    imageUrl: null,
     options: TEST_OPTIONS,
     hardToDoAlone: true,
   },

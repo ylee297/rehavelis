@@ -82,13 +82,23 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
   return (
     <section className="flex max-w-xl flex-col gap-5">
       <h2 className="text-xl font-semibold">{step.title}</h2>
-      <div className="flex aspect-video w-full items-center justify-center rounded-md border border-[var(--figure-line)]/25 text-sm text-[var(--muted)]">
-        {step.videoUrl ? (
+      {step.videoUrl ? (
+        <div className="aspect-video w-full">
           <video src={step.videoUrl} controls playsInline className="h-full w-full rounded-md" />
-        ) : (
-          "Demonstration video comes later."
-        )}
-      </div>
+        </div>
+      ) : step.imageUrl ? (
+        // Media URLs come from the API at run time; Static Export has no image optimizer.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={step.imageUrl}
+          alt={`${step.title}: start and end position`}
+          className="w-full rounded-md border border-[var(--figure-line)]/15 bg-white"
+        />
+      ) : (
+        <div className="flex aspect-video w-full items-center justify-center rounded-md border border-[var(--figure-line)]/25 text-sm text-[var(--muted)]">
+          Demonstration video comes later.
+        </div>
+      )}
       <p className="whitespace-pre-line">{step.instructions}</p>
 
       {step.hardToDoAlone ? (

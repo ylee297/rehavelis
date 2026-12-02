@@ -1033,6 +1033,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - A result step (and a saved result, D-83) includes `exercises`: the pinned exercises of the supported condition, each with `key`, `title`, `instructions`, `imageUrl`, and `videoUrl`. The list is empty unless exactly one condition is supported (D-39). `rehabilitationAvailable` stays and equals "the list is not empty".
   - The engine snapshot holds the exercises per condition instead of only the set of conditions that have exercises.
   - The media of an exercise is its `MediaAsset`: an image (placeholder drawing, T-34) or a video. The frontend shows the video if there is one, otherwise the image.
+  - Movement tests work the same way: a test step has `imageUrl` next to `videoUrl` (added 2026-12-01).
   - Exercises appear only on the result screen and on a saved result, never as a public library (D-39).
 - **Reason:** The engine already decides the result, so sending the exercises with it needs no new endpoint and keeps the frontend free of selection logic.
 - **Order and dose:** see D-86.

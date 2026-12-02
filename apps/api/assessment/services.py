@@ -94,8 +94,9 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
             key=v.item.key,
             title=v.title,
             instructions=v.instructions,
-            video_url=v.video.url if v.video else None,
+            video_url=v.video.url if v.video and v.video.kind == "video" else None,
             hard_to_do_alone=v.hard_to_do_alone,
+            image_url=v.video.url if v.video and v.video.kind == "image" else None,
         )
         for v in version.tests.select_related("item", "video")
     }

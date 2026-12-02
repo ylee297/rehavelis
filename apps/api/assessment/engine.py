@@ -51,6 +51,8 @@ class Test:
     instructions: str
     video_url: str | None
     hard_to_do_alone: bool
+    # Drawing of the start and end position, until a video exists (T-34).
+    image_url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -286,6 +288,7 @@ def _present(snapshot: Snapshot, step: Step) -> dict[str, Any]:
         "title": test.title,
         "instructions": test.instructions,
         "videoUrl": test.video_url,
+        "imageUrl": test.image_url,
         "options": [_option(option) for option in snapshot.test_options],
         "hardToDoAlone": test.hard_to_do_alone,
     }

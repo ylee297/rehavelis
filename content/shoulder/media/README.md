@@ -2,7 +2,7 @@
 
 Simple line drawings of the start and end position for each draft test and exercise. **PLACEHOLDER: not reviewed and not anatomically checked.** Each file says so in its heading.
 
-**Location:** `apps/web/public/media/placeholders/`, so the web app can serve them. The development seed (`seed_shoulder_draft`) links the exercise drawings to the draft exercises; the test drawings are not shown yet.
+**Location:** `apps/web/public/media/placeholders/`, so the web app can serve them. The development seed (`seed_shoulder_draft`) links every drawing to its draft test or exercise; the test and result screens show them.
 
 - Drawn by Claude Code (2026-12-01) from the draft notes in `../tests/` and `../exercises/`, so they are only as good as those drafts.
 - The blue arm is the painful arm. Grey lines are props (wall, table, band).

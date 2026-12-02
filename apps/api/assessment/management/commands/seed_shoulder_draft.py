@@ -267,6 +267,16 @@ RESULT_TEXTS = {
 }
 
 
+def placeholder_drawing(key: str, title: str) -> MediaAsset:
+    """Start and end position drawing served by the web app (T-34), until the videos."""
+    return MediaAsset.objects.create(
+        key=f"placeholder-{key}",
+        kind=MediaAsset.Kind.IMAGE,
+        url=f"{PLACEHOLDER_MEDIA}/{key}.svg",
+        alt_text=f"{title}: start and end position (placeholder drawing)",
+    )
+
+
 class Command(BaseCommand):
     help = "Development only: load the DRAFT shoulder content (not reviewed)."
 
@@ -310,6 +320,7 @@ class Command(BaseCommand):
                     item=tests[key],
                     title=title,
                     instructions=f"{instructions}\n\n({DRAFT})",
+                    video=placeholder_drawing(key, title),
                     **KNOWLEDGE,
                 )
             )
@@ -357,13 +368,7 @@ class Command(BaseCommand):
 
         exercise_versions = []
         for sequence, (key, condition, title, instructions, dose) in enumerate(EXERCISES, 1):
-            # Placeholder start/end drawings served by the web app (T-34), until the videos.
-            drawing = MediaAsset.objects.create(
-                key=f"placeholder-{key}",
-                kind=MediaAsset.Kind.IMAGE,
-                url=f"{PLACEHOLDER_MEDIA}/{key}.svg",
-                alt_text=f"{title}: start and end position (placeholder drawing)",
-            )
+            drawing = placeholder_drawing(key, title)
             version = ExerciseVersion.objects.create(
                 item=identity(Exercise, key),
                 title=title,

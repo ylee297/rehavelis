@@ -43,6 +43,7 @@ class TestOut(Schema):
     title: str
     instructions: str
     videoUrl: str | None
+    imageUrl: str | None
     options: list[OptionOut]
     hardToDoAlone: bool
 
