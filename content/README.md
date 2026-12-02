@@ -15,6 +15,8 @@ To try the drafts in the app during development, `seed_shoulder_draft` (in `apps
 
 The notes are **not** what the application uses. The assessment engine reads only reviewed, published content from PostgreSQL. A note never changes the product by itself.
 
+For the professional review, all shoulder notes are summarised in one document: [shoulder/review-package.md](shoulder/review-package.md). Keep it in step with the notes.
+
 ## Rules
 
 - **Accepted sources only.** Notes use sources marked accepted in the source register (D-82).

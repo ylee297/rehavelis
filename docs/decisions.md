@@ -991,7 +991,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Sources:** Clinical content is compiled from published sources in the priority order of P-21: clinical practice guidelines and care pathways, then systematic reviews, then individual studies, then textbooks (facts only). Physiopedia and similar wikis are background reading only.
   - **Commercial use assumed:** Rehavelis may become a paid service. Text, tables, and figures are reused only from sources whose license allows commercial use (for example CC BY), with attribution. From all other sources only facts are used, written in our own words and cited. Sources whose terms forbid commercial use without a licence are not used. Test and exercise media are produced by us (T-34).
   - **Traceability:** Every knowledge item and rule records the sources it is based on (P-22). How this is stored is D-84.
-  - **Review, not authoring:** A qualified professional reviews the compiled content before public release instead of writing it. Who reviews and how is T-06.
+  - **Review, not authoring:** A qualified professional reviews the compiled content before public release instead of writing it. Who reviews and how is T-06. *Amended by D-89: not part of MVP development; still required before public release.*
   - **First step:** A source survey: [clinical-sources.md](clinical-sources.md). Clinical content is extracted only after the owner reviews the survey. Storage is decided by D-84.
 - **Reason:** Published sources make the content traceable and cut the professional's work to a review. The review stays because the rules must be interpreted from the literature (sources do not state them in the engine's form, D-54), missed safety screening can cause harm, and CLAUDE.md requires review before public release.
 
@@ -1066,6 +1066,16 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Results stay worded as possibilities, not diagnoses.
 - **Reason:** Keep the app simple and within its purpose; deeper medical screening belongs to doctors.
 - **Risk and check:** A clinical guideline lists heart and organ signs as red flags for shoulder pain (desmeules-2025-jospt-rotator-cuff, no. 3). The professional reviewer (T-06) must confirm that leaving this out is acceptable, for example with a general notice instead.
+
+### D-89: The MVP is built without professional review
+
+- **Status:** Confirmed. Date: 2026-12-01. Owner's decision, choosing between "MVP development only" and "also at public release"; the owner chose MVP development only.
+- **Decision:**
+  - The MVP is completed, tested, and may run non-publicly using only the content compiled from published sources (D-82). No professional review and no review workflow are part of MVP development.
+  - The rule in CLAUDE.md stays: qualified professionals review clinical content **before public release**. The review package (`content/shoulder/review-package.md`) is kept for that moment.
+  - Results stay worded as possibilities, never as diagnoses.
+  - How reviewed or sourced content is loaded into a deployed database is decided with deployment (T-15). Until then, content is loaded in development with `seed_shoulder_draft`.
+- **Reason:** The owner wants to finish the product with published material first; review is a release gate, not a development step.
 
 ---
 
@@ -1219,7 +1229,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 |---|---|
 | T-32 | Clinical data acquisition strategy. Approach decided by D-82 (published sources, commercial-safe reuse); open: the final source list after the owner's review of [clinical-sources.md](clinical-sources.md) |
 | T-33 | Scope of AI-assisted clinical research **(Deferred)** |
-| T-06 | Clinical professional review process, workflow, and reviewers. D-82: a professional reviews compiled content rather than writing it; open: who, how, and when |
+| T-06 | Clinical professional review process, workflow, and reviewers. D-82: a professional reviews compiled content rather than writing it. D-89: not part of MVP development; required before public release. Review package: `content/shoulder/review-package.md`. Open: who, how, and when |
 | T-34 | Acquiring movement test and exercise media, including video source, production, and hosting. Direction (owner, 2026-12-01): simple line drawings first; the owner films and uploads the videos later. Paid exercise libraries and AI-generated media were rejected, because they cannot match the evidence-based exercises exactly. Placeholder drawings: `apps/web/public/media/placeholders/` (see `content/shoulder/media/README.md`); the development seed shows them with the draft exercises. Still open: hosting and when to switch to videos. Body illustrations: Open-Muscle-Map, MIT (D-69); professional accuracy check before release still recommended |
 | T-57 | Public sources page that credits the sources used across the site (D-84): content, place in the site, and whether it is built from `EvidenceSource` |
 | T-46 | Build-time pipeline for educational content stored in the database: how the Static Export build reads it, and what triggers a rebuild (D-41) |
