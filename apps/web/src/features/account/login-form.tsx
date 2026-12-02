@@ -74,7 +74,7 @@ export function LoginForm({ locale }: { locale: string }) {
         <Link href={`/${locale}/account/reset-password/`} className={quietLink + " self-start"}>
           Forgot your password?
         </Link>
-        <p className="text-sm text-[var(--muted)]">
+        <p className="text-sm text-ink-muted">
           No account?{" "}
           <Link href={signupHref} className={quietLink}>
             Create one

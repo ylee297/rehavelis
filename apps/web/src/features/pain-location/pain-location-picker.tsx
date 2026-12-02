@@ -4,6 +4,7 @@ import { AnatomyArtwork, ShapePath, type FigureView } from "@/features/body-map/
 import type { BodyRegion } from "@/features/body-map/regions";
 import { painAreaShapes, regionConfig } from "@/features/regions";
 import type { PainLocationOption } from "@/shared/api/assessment-contract";
+import { primaryButton, quietLink } from "@/shared/ui/styles";
 import { usePreviewSelect } from "@/shared/ui/use-preview-select";
 
 // Closer view of one region (FR-BM-5, D-28, D-91): the same artwork, cropped
@@ -44,9 +45,9 @@ export function PainLocationPicker({ region, locations, onBack, onContinue }: Pr
     : [];
 
   function areaClass(key: string) {
-    if (selected === key) return "fill-[var(--accent)] stroke-[var(--figure-line)]";
-    if (active === key) return "fill-[var(--accent)]/75 stroke-[var(--figure-line)]";
-    return "fill-[var(--figure-fill-selectable)] stroke-[var(--figure-line)]";
+    if (selected === key) return "fill-accent stroke-on-stage";
+    if (active === key) return "fill-accent/75 stroke-on-stage";
+    return "fill-figure-fill-selectable stroke-on-stage";
   }
 
   function renderView(view: FigureView, title: string) {
@@ -72,7 +73,7 @@ export function PainLocationPicker({ region, locations, onBack, onContinue }: Pr
                 aria-hidden={isPrimary ? undefined : true}
                 aria-label={area.label}
                 aria-pressed={selected === area.key}
-                className="cursor-pointer outline-none [&:focus-visible_path]:stroke-[var(--accent)]"
+                className="cursor-pointer outline-none [&:focus-visible_path]:stroke-accent"
                 {...handlersFor(area.key)}
               >
                 {entry.byView[view].map((shape, i) => (
@@ -91,19 +92,19 @@ export function PainLocationPicker({ region, locations, onBack, onContinue }: Pr
             );
           })}
         </svg>
-        <figcaption className="text-sm text-[var(--muted)]">{title}</figcaption>
+        <figcaption className="text-sm text-on-stage">{title}</figcaption>
       </figure>
     );
   }
 
   return (
     <div className="flex w-full flex-col items-center gap-6">
-      <div className="grid w-full max-w-[640px] grid-cols-2 gap-4">
+      <div className="grid w-full max-w-[680px] grid-cols-2 gap-4 rounded-xl bg-stage p-3 sm:p-5">
         {renderView("front", "Front")}
         {renderView("back", "Back")}
       </div>
 
-      <p className="max-w-md text-center text-sm text-[var(--muted)]">
+      <p className="max-w-md text-center text-sm text-ink-muted">
         The lighter areas can be chosen. They follow the drawing and are still pending clinical
         review.
       </p>
@@ -117,7 +118,7 @@ export function PainLocationPicker({ region, locations, onBack, onContinue }: Pr
             <button
               type="button"
               onClick={() => onContinue(selectedArea)}
-              className="rounded-md bg-[var(--accent)] px-5 py-2 font-medium text-[var(--ground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className={primaryButton}
             >
               Continue
             </button>
@@ -128,18 +129,18 @@ export function PainLocationPicker({ region, locations, onBack, onContinue }: Pr
             <button
               type="button"
               onClick={() => setSelected(activeArea.key)}
-              className="rounded-md bg-[var(--accent)] px-5 py-2 font-medium text-[var(--ground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className={primaryButton}
             >
               Select this area
             </button>
           </>
         ) : (
-          <p className="text-[var(--muted)]">Tap or click the area where it hurts most.</p>
+          <p className="text-ink-muted">Tap or click the area where it hurts most.</p>
         )}
         <button
           type="button"
           onClick={onBack}
-          className="text-sm text-[var(--muted)] underline underline-offset-4 hover:text-[var(--text)]"
+          className={quietLink}
         >
           Back to the body map
         </button>

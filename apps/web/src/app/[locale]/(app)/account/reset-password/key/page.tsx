@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default async function Page({ params }: PageProps<"/[locale]/account/reset-password/key">) {
   const { locale } = await params;
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-10">
+    <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-10">
       {/* Reads the query string in the browser (Static Export). */}
       <Suspense>
         <ResetPasswordWithKey locale={locale} />

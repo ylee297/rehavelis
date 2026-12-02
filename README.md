@@ -131,6 +131,8 @@ These features are possible later additions. They are outside the MVP:
 | [docs/architecture.md](docs/architecture.md) | System architecture, technology stack, and boundaries |
 | [docs/decisions.md](docs/decisions.md) | Architectural and technical decision log |
 | [docs/clinical-sources.md](docs/clinical-sources.md) | Clinical source survey for the shoulder MVP (D-82) |
+| [docs/design-system.md](docs/design-system.md) | Visual design system for the web app (proposed) |
+| [docs/ux-guidelines.md](docs/ux-guidelines.md) | Interaction, states, safety, and accessibility rules for the web app (proposed) |
 | [CLAUDE.md](CLAUDE.md) | Development instructions for Claude Code sessions |
 
 ## Medical Disclaimer

@@ -63,7 +63,7 @@ export function SavedResultView({ locale }: { locale: string }) {
 
   if (state.kind === "loading") {
     return (
-      <p aria-live="polite" className="text-[var(--muted)]">
+      <p aria-live="polite" className="text-ink-muted">
         Loading…
       </p>
     );
@@ -95,12 +95,12 @@ export function SavedResultView({ locale }: { locale: string }) {
   return (
     <section className="flex max-w-xl flex-col gap-5">
       <header className="flex flex-col gap-2">
-        <p className="text-sm text-[var(--muted)]">{resultLabel(result)}</p>
+        <p className="text-sm text-ink-muted">{resultLabel(result)}</p>
         <h1 className="text-[28px] font-semibold leading-tight">{result.title}</h1>
       </header>
 
       {result.versionDisabled && (
-        <p role="note" className="rounded-md border border-[var(--accent)]/60 p-4">
+        <p role="note" className="rounded-md border border-line bg-surface-subtle p-4">
           This assessment version was later withdrawn for safety reasons. This result may no longer
           be reliable. Start a new assessment for an up-to-date result.
         </p>
@@ -109,11 +109,11 @@ export function SavedResultView({ locale }: { locale: string }) {
       <p className="whitespace-pre-line">{result.summary}</p>
 
       <ExerciseList exercises={result.exercises} />
-      <p className="text-sm text-[var(--muted)]">
+      <p className="text-sm text-ink-muted">
         Saved results don’t include your answers, so the limits listed at the end of the assessment
         are not shown here.
       </p>
-      <p className="text-sm text-[var(--muted)]">
+      <p className="text-sm text-ink-muted">
         This is not a medical diagnosis. A professional opinion may still be needed.
       </p>
 

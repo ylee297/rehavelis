@@ -1,5 +1,6 @@
 "use client";
 
+import { primaryButton } from "@/shared/ui/styles";
 import { usePreviewSelect } from "@/shared/ui/use-preview-select";
 import { ANATOMY_CANVAS } from "./anatomy/male-shapes";
 import { AnatomyArtwork, ShapePath } from "./figure";
@@ -28,13 +29,15 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
   const selectedRegion = regions.find((r) => r.key === selected);
 
   function hitClass(key: BodyRegionKey) {
-    if (selected === key) return "fill-[var(--accent)] stroke-[var(--figure-line)]";
-    if (active === key) return "fill-[var(--accent)]/75 stroke-[var(--figure-line)]";
+    if (selected === key) return "fill-accent stroke-on-stage";
+    if (active === key) return "fill-accent/75 stroke-on-stage";
     return "fill-transparent stroke-transparent";
   }
 
   return (
     <div className="flex w-full flex-col items-center gap-6">
+      {/* The figure sits on the dark teal stage (D-65, D-93). */}
+      <div className="flex w-full max-w-[680px] flex-col items-center gap-2 rounded-xl bg-stage px-3 pb-4 pt-3 sm:px-5">
       <svg
         viewBox={`0 20 ${ANATOMY_CANVAS} ${ANATOMY_CANVAS - 40}`}
         role="group"
@@ -51,7 +54,7 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
             tabIndex={0}
             aria-label={region.label}
             aria-pressed={selected === region.key}
-            className="cursor-pointer outline-none [&:focus-visible_path]:stroke-[var(--accent)]"
+            className="cursor-pointer outline-none [&:focus-visible_path]:stroke-accent"
             {...handlersFor(region.key)}
           >
             {shapesFor(region.key).map((shape, i) => (
@@ -73,10 +76,11 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
       {/* View labels as HTML so they stay readable on small screens. */}
       <div
         aria-hidden="true"
-        className="-mt-4 grid w-full max-w-[640px] grid-cols-2 text-center text-sm text-[var(--muted)]"
+        className="grid w-full max-w-[640px] grid-cols-2 text-center text-sm text-on-stage"
       >
         <span>Front</span>
         <span>Back</span>
+      </div>
       </div>
 
       <div className="flex min-h-[88px] w-full max-w-md flex-col items-center gap-3 text-center">
@@ -88,7 +92,7 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
             <button
               type="button"
               onClick={() => onContinue(selectedRegion)}
-              className="rounded-md bg-[var(--accent)] px-5 py-2 font-medium text-[var(--ground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className={primaryButton}
             >
               Continue
             </button>
@@ -99,13 +103,13 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
             <button
               type="button"
               onClick={() => setSelected(activeRegion.key)}
-              className="rounded-md bg-[var(--accent)] px-5 py-2 font-medium text-[var(--ground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className={primaryButton}
             >
               Select {activeRegion.label.toLowerCase()}
             </button>
           </>
         ) : (
-          <p className="text-[var(--muted)]">
+          <p className="text-ink-muted">
             {regions.length === 1
               ? `Tap or click the ${regions[0].label.toLowerCase()} to choose it.`
               : "Tap or click an area to choose it."}

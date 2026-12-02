@@ -238,7 +238,7 @@ export function AssessmentFlow({ locale }: { locale: string }) {
     <div className="flex w-full flex-col gap-8">
       <header className="flex max-w-xl flex-col gap-2">
         <h1 className="text-[28px] font-semibold leading-tight">{heading.title}</h1>
-        <p className="text-[var(--muted)]">{intro}</p>
+        <p className="text-ink-muted">{intro}</p>
       </header>
 
       {failure ? (
@@ -246,7 +246,7 @@ export function AssessmentFlow({ locale }: { locale: string }) {
       ) : (
         <>
           {phase.kind === "region" && resumable && (
-            <section className="flex max-w-xl flex-col gap-3 rounded-md border border-[var(--accent)]/50 p-4">
+            <section className="flex max-w-xl flex-col gap-3 rounded-md border border-line bg-surface-subtle p-4">
               <p>
                 You have an unfinished assessment on this device ({resumable.painLocation.label}).
               </p>
@@ -297,13 +297,13 @@ export function AssessmentFlow({ locale }: { locale: string }) {
       )}
 
       {busy && (
-        <p role="status" className="text-sm text-[var(--muted)]">
+        <p role="status" className="text-sm text-ink-muted">
           Loading…
         </p>
       )}
 
       {showsNotice && (
-        <p className="text-sm text-[var(--muted)]">
+        <p className="text-sm text-ink-muted">
           Your progress is kept only on this device and is deleted after 24 hours.
         </p>
       )}

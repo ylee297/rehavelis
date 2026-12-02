@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-/* Design tokens (D-65: dark background, flat gray regions, white outlines). */
+/* Design tokens (docs/design-system.md, D-93). Components use these, never raw hex. */
 :root {
-  --ground: #16191d;
-  --text: #ecebe8;
-  --muted: #a3a6aa;
+  --surface: #ffffff;
+  --surface-subtle: #f3f6f5;
+  --ink: #17201f;
+  --ink-muted: #5a6b69;
+  --line: #d5dedc;
+  --line-strong: #7a8f8c;
+  --primary: #0f4c4a;
+  --on-primary: #ffffff;
+  --primary-hover: #0a3533;
+  /* Body map stage: the dark figure style of D-65 on deep teal. */
+  --stage: #0a3533;
+  --on-stage: #ecebe8;
   --figure-fill: #6b6967;
   --figure-fill-selectable: #8e8b87;
-  --figure-line: #ecebe8;
-  /* The one accent: hover, selection, and keyboard focus. */
-  --accent: #7fd1c7;
+  /* Coral marks only the user's selection and current step. Never white text on it. */
+  --accent: #f2785c;
+  --on-accent: #17201f;
+  --accent-text: #b8432a;
+  --danger: #b42318;
+  --danger-subtle: #fdecea;
+  --success: #1f6b45;
 }
 
 @theme inline {
-  --color-background: var(--ground);
-  --color-foreground: var(--text);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-stage: var(--stage);
+  --color-on-stage: var(--on-stage);
+  --color-figure-fill: var(--figure-fill);
+  --color-figure-fill-selectable: var(--figure-fill-selectable);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-success: var(--success);
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  /* Type scale (ratio 1.25, base 16 px). */
+  --text-display: 2.4375rem;
+  --text-display--line-height: 2.75rem;
+  --text-h1: 1.9375rem;
+  --text-h1--line-height: 2.375rem;
+  --text-h2: 1.5625rem;
+  --text-h2--line-height: 2rem;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.75rem;
+}
+
+html {
+  background: var(--surface);
 }
 
 body {
-  background: var(--ground);
-  color: var(--text);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-atkinson), system-ui, sans-serif;
+  line-height: 1.625;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

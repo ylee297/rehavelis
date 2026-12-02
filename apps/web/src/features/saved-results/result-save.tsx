@@ -17,7 +17,7 @@ export function ResultSave({ input, locale }: { input: SaveResultInput; locale: 
   if (session.status === "authenticated") return <SaveResultPanel input={input} locale={locale} />;
 
   return (
-    <section aria-label="Save this result" className="flex flex-col gap-3 border-t border-[var(--figure-line)]/20 pt-5">
+    <section aria-label="Save this result" className="flex flex-col gap-3 border-t border-line pt-5">
       <p>Want to keep this result? Log in or create an account to save it for one year.</p>
       <Link
         href={loginHref(locale, `/${locale}/account/save-result/`)}

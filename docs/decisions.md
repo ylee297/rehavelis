@@ -730,7 +730,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Inline SVG as React components.** Each selectable area is a DOM element, so click, hover, keyboard, and screen readers work natively, and the map scales cleanly. Not an image map, canvas, or 3D.
   - **Artwork separated from hit areas.** The SVG has a decorative artwork layer (not clickable) and a separate layer of simple, large, transparent hit areas. This keeps areas easy to tap (FR-BM-5) and no finer than needed (FR-BM-6), and lets the artwork change (T-36) without changing the hit areas.
   - **Both shoulders together (D-38):** left and right shapes share one key, so hovering or selecting one highlights both.
-  - **Accessibility:** areas are reachable with Tab and selectable with Enter or Space, and each has a readable name. On touch screens, the first tap highlights an area and a second tap or a confirm button selects it. The conformance level is T-39.
+  - **Accessibility:** areas are reachable with Tab and selectable with Enter or Space, and each has a readable name. On touch screens, the first tap highlights an area and a second tap or a confirm button selects it. The conformance level is WCAG 2.2 AA (D-93).
   - **Keys match the backend:** each hit area's key equals the pain location key in the Anatomy domain. The frontend only sends the selected key; the backend decides what it means.
   - **Location of the SVG (MVP):** the SVG lives in `apps/web`. Moving it to Content Management media (served at build time) is considered when more regions are added.
   - **Placeholder first:** until illustrations are acquired (T-34, Deferred) and the style is chosen (T-36), the map uses simple placeholder shapes.
@@ -1114,6 +1114,19 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Shoulder: rotator cuff related pain shows E1 (SELF) and E2 (SExSI phase 1); E3 and E4 (SExSI phases 2 and 3) are excluded. The stiff, painful shoulder keeps E5 and E6.
 - **Reason:** The app gives short, self-guided advice, not a long rehabilitation program; long programs need follow-up the app does not provide.
 
+### D-93: Design system and UX guidelines
+
+- **Status:** Confirmed. Date: 2026-12-02. Resolves T-39. Proposed by Claude Code and accepted by the owner (recommendations 1 to 4).
+- **Decision:**
+  - The web app follows [design-system.md](design-system.md) and [ux-guidelines.md](ux-guidelines.md).
+  - Brand colors (owner): deep teal `#0F4C4A` as the primary color and coral `#F2785C` as the accent. Coral marks only the user's selection and current step; white text on coral is not used.
+  - Pages are light; the body map keeps the dark style of D-65 on a dark teal stage.
+  - Font: Atkinson Hyperlegible Next (replaces Geist), loaded with `next/font/google`.
+  - Accessibility target: **WCAG 2.2 level AA** (resolves T-39).
+  - Design skills have fixed roles (CLAUDE.md): ui-ux-pro-max for strategy, frontend-design for implementation, web-design-guidelines for review.
+- **Unchanged:** D-23, D-63 to D-65, D-69. T-23 (detailed screens) stays open; screens are redesigned one at a time with the owner.
+- **Reason:** A consistent, accessible look built on the owner's brand colors.
+
 ---
 
 ## Working Assumptions
@@ -1274,7 +1287,6 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | ID | Decision |
 |---|---|
 | T-23 | Detailed UI design and individual assessment screens |
-| T-39 | Accessibility standard or conformance level |
 | T-44 | Internationalization approach: frontend i18n library, how translated content is stored and versioned, and which languages are added after English (D-37) |
 
 ### Infrastructure and Other

@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 export default async function AssessPage({ params }: PageProps<"/[locale]/assess">) {
   const { locale } = await params;
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
+    <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
       <AssessmentFlow locale={locale} />
 
-      <p className="text-sm text-[var(--muted)]">
+      <p className="text-sm text-ink-muted">
         This is not a medical diagnosis. A professional opinion may still be needed.
       </p>
     </main>

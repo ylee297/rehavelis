@@ -27,7 +27,7 @@ export function SavePending({ locale }: { locale: string }) {
   if (session.status === "loading" || pending === undefined) {
     return (
       <AccountScreen title="Save your result">
-        <p aria-live="polite" className="text-[var(--muted)]">
+        <p aria-live="polite" className="text-ink-muted">
           Loading…
         </p>
       </AccountScreen>

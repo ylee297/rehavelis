@@ -43,7 +43,7 @@ export default async function Page({ params }: PageProps<"/[locale]/sources">) {
           </section>
         );
       })}
-      <p className="text-sm text-[var(--muted)]">
+      <p className="text-sm text-ink-muted">
         How each source may be used is listed on the{" "}
         <Link href={`/${locale}/licenses/`} className="underline underline-offset-4">
           licenses page

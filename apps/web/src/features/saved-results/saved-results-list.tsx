@@ -56,7 +56,7 @@ export function SavedResultsList({ locale }: { locale: string }) {
       </h2>
 
       {state.kind === "loading" && (
-        <p aria-live="polite" className="text-[var(--muted)]">
+        <p aria-live="polite" className="text-ink-muted">
           Loading…
         </p>
       )}
@@ -72,7 +72,7 @@ export function SavedResultsList({ locale }: { locale: string }) {
 
       {state.kind === "loaded" && state.results.length === 0 && (
         <div className="flex flex-col gap-3">
-          <p className="text-[var(--muted)]">
+          <p className="text-ink-muted">
             No saved results yet. Finish an assessment, then save its result.
           </p>
           <Link href={`/${locale}/assess/`} className={primaryButton + " self-start"}>
@@ -82,13 +82,13 @@ export function SavedResultsList({ locale }: { locale: string }) {
       )}
 
       {state.kind === "loaded" && state.results.length > 0 && (
-        <ul className="flex flex-col divide-y divide-[var(--figure-line)]/20">
+        <ul className="flex flex-col divide-y divide-line">
           {state.results.map((result) => (
             <li key={result.id} className="flex flex-col gap-1 py-3">
               <Link href={resultHref(locale, result.id)} className="font-medium underline-offset-4 hover:underline">
                 {result.title}
               </Link>
-              <span className="text-sm text-[var(--muted)]">{resultLabel(result)}</span>
+              <span className="text-sm text-ink-muted">{resultLabel(result)}</span>
               {confirming === result.id ? (
                 <div className="flex items-center gap-4 pt-1 text-sm">
                   <span>Delete this result?</span>
@@ -121,7 +121,7 @@ export function SavedResultsList({ locale }: { locale: string }) {
         </ul>
       )}
 
-      <p className="text-sm text-[var(--muted)]">
+      <p className="text-sm text-ink-muted">
         Saved results are deleted automatically one year after you saved them.
       </p>
     </section>

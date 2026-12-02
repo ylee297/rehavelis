@@ -88,7 +88,7 @@ export function SignupForm({ locale }: { locale: string }) {
           {busy ? "Creating account…" : "Create account"}
         </button>
       </form>
-      <p className="text-sm text-[var(--muted)]">
+      <p className="text-sm text-ink-muted">
         Already have an account?{" "}
         <Link href={loginHref(locale, next ?? undefined)} className={quietLink}>
           Log in

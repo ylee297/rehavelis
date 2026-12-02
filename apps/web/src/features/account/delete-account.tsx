@@ -38,17 +38,17 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   }
 
   return (
-    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-3 border-t border-[var(--figure-line)]/20 pt-6">
+    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-3 border-t border-line pt-6">
       <h2 id={`${id}-title`} className="text-xl font-semibold">
         Delete account
       </h2>
-      <p className="text-[var(--muted)]">
+      <p className="text-ink-muted">
         This deletes your account and all your saved results. It can’t be undone.
       </p>
       {!open ? (
         <button
           type="button"
-          className="self-start rounded-md border border-[var(--text)]/50 px-5 py-2 font-medium hover:border-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          className="self-start rounded-md border border-ink/50 px-5 py-2 font-medium hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           onClick={() => setOpen(true)}
         >
           Delete account…
@@ -65,20 +65,20 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="w-full rounded-md border border-[var(--figure-line)]/25 bg-transparent px-3 py-2 focus-visible:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="w-full rounded-md border border-line bg-surface px-3 py-2 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
           {error && <p role="alert">{error}</p>}
           <div className="flex items-center gap-5">
             <button
               type="submit"
               disabled={busy || typed.trim().toLowerCase() !== "delete"}
-              className="rounded-md border border-[var(--text)] px-5 py-2 font-medium disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="rounded-md border border-ink px-5 py-2 font-medium disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {busy ? "Deleting…" : "Delete my account"}
             </button>
             <button
               type="button"
-              className="text-sm text-[var(--muted)] underline underline-offset-4"
+              className="text-sm text-ink-muted underline underline-offset-4"
               onClick={() => {
                 setOpen(false);
                 setTyped("");

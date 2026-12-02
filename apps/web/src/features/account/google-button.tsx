@@ -36,11 +36,11 @@ export function GoogleButton({ locale, next }: { locale: string; next: string | 
         type="button"
         onClick={start}
         disabled={busy}
-        className="self-start rounded-md border border-[var(--figure-line)]/40 px-5 py-2 font-medium hover:border-[var(--figure-line)] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        className="self-start rounded-md border border-line px-5 py-2 font-medium hover:border-primary disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {busy ? "Opening Google…" : "Continue with Google"}
       </button>
-      <p className="text-sm text-[var(--muted)]">Or use your email:</p>
+      <p className="text-sm text-ink-muted">Or use your email:</p>
     </div>
   );
 }

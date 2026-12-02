@@ -1,16 +1,38 @@
 import Link from "next/link";
-import { quietLink } from "@/shared/ui/styles";
+import { focusRing, quietLink } from "@/shared/ui/styles";
 
-const focus =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+// Skip link: the first focusable element on every page (WCAG 2.4.1, D-93).
+export function SkipLink() {
+  return (
+    <a
+      href="#main"
+      className={`sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:font-semibold focus:text-primary ${focusRing}`}
+    >
+      Skip to content
+    </a>
+  );
+}
+
+// The wordmark, used in both headers.
+export function Wordmark({ locale }: { locale: string }) {
+  return (
+    <Link
+      href={`/${locale}/`}
+      translate="no"
+      className={`rounded-sm text-h3 font-bold tracking-tight text-primary ${focusRing}`}
+    >
+      Rehavelis
+    </Link>
+  );
+}
 
 // Header for public pages. Only the home page leads into the assessment (D-41).
 export function PublicHeader({ locale }: { locale: string }) {
   return (
-    <header className="mx-auto flex w-full max-w-3xl items-center gap-4 px-5 pt-5">
-      <Link href={`/${locale}/`} className={`font-semibold ${focus}`}>
-        Rehavelis
-      </Link>
+    <header className="border-b border-line">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center px-4 sm:px-6">
+        <Wordmark locale={locale} />
+      </div>
     </header>
   );
 }
@@ -18,21 +40,26 @@ export function PublicHeader({ locale }: { locale: string }) {
 // Footer on every page: the information pages and the sources (D-41, D-84).
 export function SiteFooter({ locale }: { locale: string }) {
   return (
-    <footer className="mx-auto w-full max-w-3xl px-5 pb-8 pt-12">
-      <nav aria-label="Site information" className="flex flex-wrap gap-x-6 gap-y-2">
-        <Link href={`/${locale}/about/`} className={quietLink}>
-          About
-        </Link>
-        <Link href={`/${locale}/disclaimer/`} className={quietLink}>
-          Not a diagnosis
-        </Link>
-        <Link href={`/${locale}/sources/`} className={quietLink}>
-          Sources
-        </Link>
-        <Link href={`/${locale}/licenses/`} className={quietLink}>
-          Licenses
-        </Link>
-      </nav>
+    <footer className="mt-16 border-t border-line bg-surface-subtle">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 sm:px-6">
+        <nav aria-label="Site information" className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href={`/${locale}/about/`} className={quietLink}>
+            About
+          </Link>
+          <Link href={`/${locale}/disclaimer/`} className={quietLink}>
+            Not a diagnosis
+          </Link>
+          <Link href={`/${locale}/sources/`} className={quietLink}>
+            Sources
+          </Link>
+          <Link href={`/${locale}/licenses/`} className={quietLink}>
+            Licenses
+          </Link>
+        </nav>
+        <p className="max-w-[70ch] text-sm text-ink-muted">
+          Rehavelis does not give medical diagnoses and does not replace care from a professional.
+        </p>
+      </div>
     </footer>
   );
 }

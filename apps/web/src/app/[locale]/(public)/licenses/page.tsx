@@ -24,7 +24,7 @@ function SourceList({ sources, showDeed }: { sources: PublicSource[]; showDeed: 
           <li key={source.key} className="leading-relaxed">
             {source.citation} <SourceLink source={source} />
             {source.licenseNote && (
-              <span className="block text-sm text-[var(--muted)]">
+              <span className="block text-sm text-ink-muted">
                 {deed ? (
                   <a href={deed} className="underline underline-offset-4" rel="noopener noreferrer">
                     {source.licenseNote}

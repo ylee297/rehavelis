@@ -34,7 +34,7 @@ export function AccountOverview({ locale }: { locale: string }) {
   if (session.status === "loading") {
     return (
       <AccountScreen title="Your account">
-        <p aria-live="polite" className="text-[var(--muted)]">
+        <p aria-live="polite" className="text-ink-muted">
           Loading…
         </p>
       </AccountScreen>
@@ -45,7 +45,7 @@ export function AccountOverview({ locale }: { locale: string }) {
     return (
       <AccountScreen title="Account deleted">
         <p>Your account and all your saved results were deleted.</p>
-        <p className="text-[var(--muted)]">You can keep using everything without an account.</p>
+        <p className="text-ink-muted">You can keep using everything without an account.</p>
       </AccountScreen>
     );
   }

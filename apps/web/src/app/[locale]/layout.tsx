@@ -1,24 +1,29 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Geist, Geist_Mono } from "next/font/google";
-import { SiteFooter } from "@/features/public-pages/site-nav";
+import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { SiteFooter, SkipLink } from "@/features/public-pages/site-nav";
 import { isLocale, locales } from "@/shared/i18n/locales";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// One family for headings and text (D-93): built for legibility.
+const atkinson = Atkinson_Hyperlegible_Next({
+  variable: "--font-atkinson",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  // next/font has no metrics for this family, so it cannot build an adjusted fallback.
+  adjustFontFallback: false,
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
   title: "Rehavelis",
   description:
     "Visual-first self-assessment for muscle and tendon pain. Not a medical diagnosis.",
+};
+
+// Browser UI color matches the page surface (docs/design-system.md).
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 // Static Export: build one copy of every page per supported locale (D-61).
@@ -36,9 +41,10 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${atkinson.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <SkipLink />
         {children}
         <SiteFooter locale={locale} />
       </body>

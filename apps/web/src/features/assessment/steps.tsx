@@ -32,10 +32,10 @@ function OptionList({
       {options.map((option) => (
         <label
           key={option.key}
-          className={`flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--accent)] ${
+          className={`flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary ${
             value === option.key
-              ? "border-[var(--accent)] bg-[var(--accent)]/10"
-              : "border-[var(--figure-line)]/25 hover:border-[var(--figure-line)]/60"
+              ? "border-primary bg-primary/5"
+              : "border-line hover:border-line-strong"
           }`}
         >
           <input
@@ -44,7 +44,7 @@ function OptionList({
             value={option.key}
             checked={value === option.key}
             onChange={() => onChange(option.key)}
-            className="accent-[var(--accent)]"
+            className="accent-primary"
           />
           {option.label}
         </label>
@@ -92,10 +92,10 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
         <img
           src={step.imageUrl}
           alt={`${step.title}: start and end position`}
-          className="w-full rounded-md border border-[var(--figure-line)]/15 bg-white"
+          className="w-full rounded-md border border-line bg-surface"
         />
       ) : (
-        <div className="flex aspect-video w-full items-center justify-center rounded-md border border-[var(--figure-line)]/25 text-sm text-[var(--muted)]">
+        <div className="flex aspect-video w-full items-center justify-center rounded-md border border-line text-sm text-ink-muted">
           Demonstration video comes later.
         </div>
       )}
@@ -103,7 +103,7 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
 
       {step.hardToDoAlone ? (
         <>
-          <p className="rounded-md border border-[var(--accent)]/50 px-4 py-3">
+          <p className="rounded-md border border-line bg-surface-subtle px-4 py-3">
             This test is hard to do on your own. Please ask a health professional to do it with
             you. You can skip it here.
           </p>
@@ -118,7 +118,7 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
         </>
       ) : (
         <>
-          <p className="text-sm text-[var(--muted)]">What did you feel?</p>
+          <p className="text-sm text-ink-muted">What did you feel?</p>
           <OptionList name={step.key} options={step.options} value={value} onChange={setValue} />
           <div className="flex items-center gap-5">
             <button type="button" className={primaryButton} disabled={!value || busy} onClick={() => value && onAnswer(value)}>
@@ -151,7 +151,7 @@ export function ResultStep({
       {step.limitations.length > 0 && (
         <div className="flex flex-col gap-2">
           <h3 className="font-medium">Limits of this result</h3>
-          <ul className="list-disc pl-5 text-[var(--muted)]">
+          <ul className="list-disc pl-5 text-ink-muted">
             {step.limitations.map((l) => (
               <li key={l}>{l}</li>
             ))}
@@ -159,7 +159,7 @@ export function ResultStep({
         </div>
       )}
       <ExerciseList exercises={step.exercises} />
-      <p className="text-sm text-[var(--muted)]">
+      <p className="text-sm text-ink-muted">
         This is not a medical diagnosis. A professional opinion may still be needed.
       </p>
       {children}
@@ -172,7 +172,7 @@ export function ResultStep({
 
 export function SafetyStopStep({ step, onRestart }: { step: Step<"safety_stop">; onRestart: () => void }) {
   return (
-    <section className="flex max-w-xl flex-col gap-4 rounded-md border border-[var(--accent)]/60 p-5">
+    <section className="flex max-w-xl flex-col gap-4 rounded-md border border-line bg-surface-subtle p-5">
       <h2 className="text-xl font-semibold">Please stop here</h2>
       <p>{step.message}</p>
       <p>{step.guidance}</p>

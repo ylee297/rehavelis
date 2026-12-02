@@ -91,7 +91,7 @@ The monorepo does not merge the frontend and backend into one application. The m
 | Monitoring | Amazon CloudWatch |
 | Secret management | AWS Secrets Manager |
 
-**Body map:** inline SVG React components with a separate hit-area layer (D-63); front and back views together (D-64); style: dark background, flat gray regions, white outlines (D-65). Terraform may be considered later (T-42); it is not required for the MVP.
+**Body map:** inline SVG React components with a separate hit-area layer (D-63); front and back views together (D-64); style: dark background, flat gray regions, white outlines (D-65), shown on a dark teal stage in otherwise light pages (D-93, [design-system.md](design-system.md)). Terraform may be considered later (T-42); it is not required for the MVP.
 
 Linters, formatters, and test tools are approved one by one when needed.
 

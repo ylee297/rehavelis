@@ -12,11 +12,11 @@ export function Article({
   children: ReactNode;
 }) {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-10">
+    <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-5 py-10">
       <article className="flex flex-col gap-8">
         <header className="flex flex-col gap-3">
           <h1 className="text-3xl font-semibold leading-tight">{title}</h1>
-          {lead && <p className="text-lg leading-relaxed text-[var(--muted)]">{lead}</p>}
+          {lead && <p className="text-lg leading-relaxed text-ink-muted">{lead}</p>}
         </header>
         {children}
       </article>
@@ -44,7 +44,7 @@ export function Sections({ sections }: { sections: PageSection[] }) {
 /** Shown on every educational page (D-41). */
 export function NotADiagnosis() {
   return (
-    <aside className="rounded-md border border-[var(--muted)]/40 p-4 text-sm leading-relaxed text-[var(--muted)]">
+    <aside className="rounded-md border border-line bg-surface-subtle p-4 text-sm leading-relaxed text-ink-muted">
       This page is general information, not a diagnosis, and does not replace a professional.
       The content is a draft that has not yet been reviewed by a professional.
     </aside>

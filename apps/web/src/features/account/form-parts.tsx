@@ -7,9 +7,9 @@ import type { FieldError } from "@/shared/api/auth-client";
 // the backend (allauth) and are shown under the field they belong to.
 
 const inputClass =
-  "w-full rounded-md border border-[var(--figure-line)]/25 bg-transparent px-3 py-2 text-[var(--text)] " +
-  "hover:border-[var(--figure-line)]/60 focus-visible:border-[var(--accent)] focus-visible:outline-2 " +
-  "focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] aria-[invalid=true]:border-[var(--text)]";
+  "w-full rounded-md border border-line bg-surface px-3 py-2 text-ink " +
+  "hover:border-line-strong focus-visible:border-primary focus-visible:outline-2 " +
+  "focus-visible:outline-offset-2 focus-visible:outline-primary aria-[invalid=true]:border-danger";
 
 export function errorsFor(errors: FieldError[], param: string) {
   return errors.filter((e) => e.param === param).map((e) => e.message);
@@ -21,7 +21,7 @@ export function formErrors(errors: FieldError[], params: string[]) {
 
 function FieldMessages({ id, messages, hint }: { id: string; messages: string[]; hint?: string }) {
   if (messages.length === 0) {
-    return hint ? <p id={id} className="text-sm text-[var(--muted)]">{hint}</p> : null;
+    return hint ? <p id={id} className="text-sm text-ink-muted">{hint}</p> : null;
   }
   return (
     <div id={id} className="flex flex-col gap-1 text-sm">
@@ -93,7 +93,7 @@ export function PasswordField({
           onClick={() => setVisible((v) => !v)}
           aria-controls={id}
           aria-pressed={visible}
-          className="text-sm text-[var(--muted)] underline underline-offset-4 hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          className="text-sm text-ink-muted underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {visible ? "Hide" : "Show"}
         </button>
@@ -142,7 +142,7 @@ export function AccountScreen({
     <section className="flex w-full max-w-sm flex-col gap-6">
       <header className="flex flex-col gap-2">
         <h1 className="text-[28px] font-semibold leading-tight">{title}</h1>
-        {intro && <div className="text-[var(--muted)]">{intro}</div>}
+        {intro && <div className="text-ink-muted">{intro}</div>}
       </header>
       {children}
     </section>

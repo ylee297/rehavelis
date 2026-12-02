@@ -53,10 +53,10 @@ export function AnatomyArtwork({ views, strokeWidth = 1.5, selectable }: Artwork
           strokeWidth={strokeWidth}
           className={
             shape.kind === "silhouette"
-              ? "fill-[var(--ground)] stroke-[var(--figure-line)]"
+              ? "fill-stage stroke-on-stage"
               : selectable?.has(shape)
-                ? "fill-[var(--figure-fill-selectable)] stroke-[var(--figure-line)]"
-                : "fill-[var(--figure-fill)] stroke-[var(--figure-line)]"
+                ? "fill-figure-fill-selectable stroke-on-stage"
+                : "fill-figure-fill stroke-on-stage"
           }
         />
       ))}

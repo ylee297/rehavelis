@@ -42,7 +42,7 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[page]
                 <Link href={`/${locale}/learn/${p.key}/`} className="underline underline-offset-4">
                   {p.title}
                 </Link>
-                <p className="text-sm text-[var(--muted)]">{p.summary}</p>
+                <p className="text-sm text-ink-muted">{p.summary}</p>
               </li>
             ))}
           </ul>

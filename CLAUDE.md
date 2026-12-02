@@ -19,6 +19,11 @@ Read these before starting any development work:
 3. [docs/architecture.md](docs/architecture.md): architecture and boundaries
 4. [docs/decisions.md](docs/decisions.md): decision log (Confirmed / Proposed / TBD)
 
+For frontend design or implementation work, also read:
+
+5. [docs/design-system.md](docs/design-system.md): colors, typography, spacing, components, body map styling
+6. [docs/ux-guidelines.md](docs/ux-guidelines.md): interaction, states, healthcare safety rules, WCAG 2.2 AA checklist
+
 ## Roles
 
 - **Claude Code:** Mainly helps with frontend development, including components and layouts, and with documentation. Helps with other implementation only when explicitly asked.
@@ -40,6 +45,16 @@ Read these before starting any development work:
 
 - **Local development (D-58):** VS Code Dev Containers with Docker Compose is the primary environment for the frontend, the backend, and PostgreSQL. npm and uv are used inside the containers. One workspace container (Node.js + Python) plus PostgreSQL, configured in `.devcontainer/`; this is the only supported local workflow (D-59).
 - **Production:** The frontend is static files on Amazon S3 + CloudFront, with no Docker. The backend is a Docker container on Amazon EC2. The database is Amazon RDS for PostgreSQL, with no PostgreSQL container.
+
+### Frontend design workflow
+
+- Every new or changed page and component follows [docs/design-system.md](docs/design-system.md) and [docs/ux-guidelines.md](docs/ux-guidelines.md). Use their tokens; no raw hex values in components.
+- Use the design skills for these jobs only, so their advice does not overlap:
+  - **ui-ux-pro-max** (project skill): design strategy, design-system changes, and focused UX questions. Its output is a suggestion: check it against the design docs and the product rules before using it. Do not use its `--persist` option; `docs/design-system.md` is the only design system file.
+  - **frontend-design** (installed plugin): page layouts, reusable components, and implementation.
+  - **web-design-guidelines** (project skill): accessibility, responsiveness, and usability review of changed files before a frontend change is done.
+- Order of authority when they disagree: this file and `docs/decisions.md`, then `docs/design-system.md` and `docs/ux-guidelines.md`, then skill output.
+- Design work never adds clinical claims, testimonials, ratings, or numbers we do not have.
 
 ### Frontend and backend boundaries
 

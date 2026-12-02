@@ -6,12 +6,12 @@ import type { ExerciseItem } from "@/shared/api/assessment-contract";
 export function ExerciseList({ exercises }: { exercises: ExerciseItem[] }) {
   if (exercises.length === 0) return null;
   return (
-    <section aria-labelledby="exercises-title" className="flex flex-col gap-5 border-t border-[var(--figure-line)]/20 pt-5">
+    <section aria-labelledby="exercises-title" className="flex flex-col gap-5 border-t border-line pt-5">
       <header className="flex flex-col gap-1">
         <h3 id="exercises-title" className="text-lg font-semibold">
           Exercises for this result
         </h3>
-        <p className="text-sm text-[var(--muted)]">
+        <p className="text-sm text-ink-muted">
           Suggested from your result. Follow each exercise as it is described.
         </p>
       </header>
@@ -42,7 +42,7 @@ function Dose({ exercise }: { exercise: ExerciseItem }) {
     <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
       {rows.map(([label, value]) => (
         <div key={label} className="contents">
-          <dt className="text-[var(--muted)]">{label}</dt>
+          <dt className="text-ink-muted">{label}</dt>
           <dd>{value}</dd>
         </div>
       ))}
@@ -57,7 +57,7 @@ function ExerciseMedia({ exercise }: { exercise: ExerciseItem }) {
         src={exercise.videoUrl}
         controls
         playsInline
-        className="w-full rounded-md bg-[var(--figure-line)]/5"
+        className="w-full rounded-md bg-surface-subtle"
         aria-label={`${exercise.title}: demonstration`}
       />
     );
@@ -71,9 +71,9 @@ function ExerciseMedia({ exercise }: { exercise: ExerciseItem }) {
         src={exercise.imageUrl}
         alt={`${exercise.title}: start and end position`}
         loading="lazy"
-        className="w-full rounded-md border border-[var(--figure-line)]/15 bg-white"
+        className="w-full rounded-md border border-line bg-surface"
       />
     );
   }
-  return <p className="text-sm text-[var(--muted)]">A demonstration comes later.</p>;
+  return <p className="text-sm text-ink-muted">A demonstration comes later.</p>;
 }
