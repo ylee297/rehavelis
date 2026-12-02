@@ -29,6 +29,9 @@ export function SiteFooter({ locale }: { locale: string }) {
         <Link href={`/${locale}/sources/`} className={quietLink}>
           Sources
         </Link>
+        <Link href={`/${locale}/licenses/`} className={quietLink}>
+          Licenses
+        </Link>
       </nav>
     </footer>
   );

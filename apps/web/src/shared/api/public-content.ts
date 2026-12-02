@@ -42,6 +42,8 @@ export interface PublicSource {
   pmcid: string | null;
   isbn: string | null;
   url: string | null;
+  /** "attribution": parts reused under the license; "facts_only": our own words. */
+  reuse: "attribution" | "facts_only";
   licenseNote: string | null;
 }
 
@@ -55,7 +57,9 @@ function apiUrl(path: string): string {
 
 async function get<T>(path: string): Promise<T> {
   const url = apiUrl(path);
-  const response = await fetch(url, { cache: "force-cache" });
+  // Default caching: fetched once per build and never kept between builds, so a
+  // rebuild always shows the current content (no `force-cache`).
+  const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`Public content request failed: ${response.status} ${url}`);
   }

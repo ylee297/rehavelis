@@ -97,6 +97,7 @@ def test_sources_list_every_source(seeded):
     assert len(sources) == EvidenceSource.objects.count() == 17
     gismervik = next(s for s in sources if s["key"] == "gismervik-2017-shoulder-tests")
     assert gismervik["licenseNote"] == "CC BY 4.0"
+    assert gismervik["reuse"] == "attribution"
     assert gismervik["doi"] == "10.1186/s12891-017-1400-0"
     assert gismervik["isbn"] is None
 

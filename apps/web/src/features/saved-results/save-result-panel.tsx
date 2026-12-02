@@ -79,10 +79,18 @@ export function SaveResultPanel({
       return (
         <Panel>
           <h3 className="font-medium">Save results to your account?</h3>
+          {/* General consent wording until the privacy approach is decided (T-02). */}
+          <p className="text-[var(--muted)]">
+            A saved result describes your shoulder pain, so it is health information. We need
+            your consent to keep it.
+          </p>
           <ul className="list-disc pl-5 text-[var(--muted)]">
-            <li>We keep the result for one year, then delete it.</li>
-            <li>Only the result is kept, not your answers.</li>
-            <li>You can delete a result, or your whole account, at any time.</li>
+            <li>We keep only the result, not your answers, and use it only to show it to you.</li>
+            <li>We do not share it with anyone or use it for advertising.</li>
+            <li>We keep it for one year, then delete it.</li>
+            <li>
+              You can delete a result, or your whole account with all its results, at any time.
+            </li>
           </ul>
           <p className="text-sm text-[var(--muted)]">You are asked once. Later results are saved directly.</p>
           <div className="flex items-center gap-5">

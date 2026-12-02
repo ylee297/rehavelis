@@ -47,6 +47,7 @@ class SourceOut(Schema):
     pmcid: str | None
     isbn: str | None
     url: str | None
+    reuse: str
     licenseNote: str | None
 
 

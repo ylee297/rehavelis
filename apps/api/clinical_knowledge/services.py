@@ -22,6 +22,7 @@ def public_sources() -> list[dict]:
             "pmcid": source.pmcid or None,
             "isbn": source.isbn or None,
             "url": source.url or None,
+            "reuse": source.reuse,
             "licenseNote": source.license_note or None,
         }
         for source in EvidenceSource.objects.order_by("source_type", "-year", "key")
