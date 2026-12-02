@@ -1062,8 +1062,9 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Status:** Confirmed. Date: 2026-12-01. Owner's decision.
 - **Decision:**
   - The assessment targets musculoskeletal problems that come from exercise, posture, and work: inflammation, overload, or weakness of muscles and tendons, and the stiff, painful shoulder. It does not try to give deep medical information.
-  - Safety screening keeps simple, sourced red flags that a user can answer (injury, sudden weakness, dislocation, signs of infection, lump or swelling, cancer history, several painful joints, age). Mandatory safety screening is never removed (CLAUDE.md).
+  - Safety screening keeps simple, sourced red flags that a user can answer (injury, dislocation, signs of infection, lump or swelling, cancer history, several painful joints, age). Mandatory safety screening is never removed (CLAUDE.md).
   - Questions about signs of heart or internal organ problems are **not** asked. The draft item `chest-or-body-symptoms` is excluded.
+  - The sudden-weakness-after-injury question is not asked (owner, 2026-12-02): the injury question already stops the assessment for any injury, so it only reached users without an injury.
   - Results stay worded as possibilities, not diagnoses.
 - **Reason:** Keep the app simple and within its purpose; deeper medical screening belongs to doctors.
 - **Risk and check:** A clinical guideline lists heart and organ signs as red flags for shoulder pain (desmeules-2025-jospt-rotator-cuff, no. 3). The professional reviewer (T-06) must confirm that leaving this out is acceptable, for example with a general notice instead.

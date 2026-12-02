@@ -29,7 +29,7 @@ Asked first, one at a time. Answers: Yes / No / Not sure. In the draft, only "Ye
 | # | Draft question for users | Based on |
 |---|---|---|
 | S1 | Did your shoulder pain start with an injury, such as a fall, a blow, or an accident? | BESS 2025 (injury likely to cause fracture or dislocation); NHS NEL 2025 |
-| S2 | After an injury, did you suddenly become unable to lift or use your arm with your usual strength? | NHS NEL 2025 (acute loss of power after trauma); BESS 2019 (acute cuff tear after trauma: urgent referral) |
+| ~~S2~~ | Removed (2026-12-02): S1 already stops for any injury, so S2 only reached users without one. Was: "After an injury, did you suddenly become unable to lift or use your arm with your usual strength?" | NHS NEL 2025 (acute loss of power after trauma); BESS 2019 (acute cuff tear after trauma: urgent referral) |
 | S3 | Has your shoulder come out of its joint, or does it feel like it is out of place now? | BESS 2025; NHS NEL 2025 (traumatic or non-traumatic dislocation); BESS 2015 (unreduced dislocation: same day) |
 | S4 | Is the skin over your shoulder red, or do you have a fever or chills, or feel generally unwell? | BESS 2025 (infection: immediate referral); NHS NEL 2025; JOSPT 2025 (fever or chills); BESS 2015 (same day) |
 | S5 | Have you noticed a new lump, swelling, or change in shape around your shoulder or upper arm? | BESS 2025; NHS NEL 2025; JOSPT 2025 (suspicious deformity) |

@@ -10,10 +10,9 @@ from django.test import Client
 
 pytestmark = pytest.mark.django_db
 
-NEXT = "/api/v1/assessments/shoulder/versions/0.2.0/next"
+NEXT = "/api/v1/assessments/shoulder/versions/0.3.0/next"
 SAFETY_KEYS = [
     "recent-injury",
-    "sudden-weakness-after-injury",
     "dislocation",
     "infection-signs",
     "lump-or-swelling",
@@ -52,7 +51,7 @@ def run(answers: dict[str, str], location="shoulder-front"):
 
 def test_draft_version_is_current():
     data = Client().get("/api/v1/assessments/shoulder/current").json()
-    assert data["version"] == "0.2.0"
+    assert data["version"] == "0.3.0"
 
 
 def test_tests_show_placeholder_drawings():

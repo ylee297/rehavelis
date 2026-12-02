@@ -5,7 +5,7 @@ chosen by the owner. It is NOT reviewed by a professional (T-06) and must
 never be published outside development. Every user-facing text says so.
 
 The command reuses the shoulder region and assessment from `seed_placeholder`,
-adds the draft knowledge items, and publishes assessment version 0.2.0 with
+adds the draft knowledge items, and publishes assessment version 0.3.0 with
 only the draft items pinned, so the app can be tried end to end.
 """
 
@@ -42,7 +42,8 @@ from content.models import MediaAsset
 from core.versioning import VersionStatus
 
 DRAFT = "Draft, not reviewed by a professional."
-VERSION = {"major": 0, "minor": 2, "patch": 0}
+# 0.3.0: without the sudden-weakness question (2026-12-02).
+VERSION = {"major": 0, "minor": 3, "patch": 0}
 KNOWLEDGE = {"status": VersionStatus.PUBLISHED, "major": 0, "minor": 1, "patch": 0}
 
 YES_NO = [
@@ -51,16 +52,11 @@ YES_NO = [
     {"key": "not_sure", "label": "Not sure"},
 ]
 
-# content/shoulder/safety/ (chest-or-body-symptoms has no wording yet, so it is left out).
+# content/shoulder/safety/ (chest-or-body-symptoms and sudden-weakness-after-injury are excluded).
 SAFETY_QUESTIONS = [
     (
         "recent-injury",
         "Did your shoulder pain start with an injury, such as a fall, a blow, or an accident?",
-    ),
-    (
-        "sudden-weakness-after-injury",
-        "After an injury, did you suddenly become unable to lift or use your arm with your "
-        "usual strength?",
     ),
     (
         "dislocation",

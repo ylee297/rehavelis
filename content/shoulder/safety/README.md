@@ -7,7 +7,6 @@ Red flags for the shoulder assessment, from published guidelines (D-82, D-84). *
 | Key | Topic | Sources | Referral the source names |
 |---|---|---|---|
 | [recent-injury](recent-injury.md) | An injury that could have broken a bone or dislocated the joint | pandey-2025-bess-subacromial, nel-icb-2025-shoulder-pathway | Fracture clinic |
-| [sudden-weakness-after-injury](sudden-weakness-after-injury.md) | Sudden loss of strength after an injury | nel-icb-2025-shoulder-pathway | Urgent (red flag) |
 | [dislocation](dislocation.md) | The shoulder came out of its joint, with or without an injury | pandey-2025-bess-subacromial, nel-icb-2025-shoulder-pathway | Fracture clinic or urgent |
 | [infection-signs](infection-signs.md) | Signs of infection | pandey-2025-bess-subacromial, nel-icb-2025-shoulder-pathway | Immediate |
 | [lump-or-swelling](lump-or-swelling.md) | A lump, mass, or swelling | pandey-2025-bess-subacromial, nel-icb-2025-shoulder-pathway | Orthopaedic clinic |
@@ -15,7 +14,10 @@ Red flags for the shoulder assessment, from published guidelines (D-82, D-84). *
 | [multiple-joints](multiple-joints.md) | Inflammation or several painful joints | pandey-2025-bess-subacromial | Rheumatology |
 | [age-under-18](age-under-18.md) | A child or adolescent | pandey-2025-bess-subacromial | Trauma and orthopaedics |
 
-Not in the draft (owner, 2026-12-01, D-88): [chest-or-body-symptoms](chest-or-body-symptoms.md). The app targets muscle and tendon problems and does not ask deeper medical questions; the reviewer confirms this is acceptable.
+Not in the draft:
+
+- [chest-or-body-symptoms](chest-or-body-symptoms.md) (owner, 2026-12-01, D-88). The app targets muscle and tendon problems and does not ask deeper medical questions; the reviewer confirms this is acceptable.
+- [sudden-weakness-after-injury](sudden-weakness-after-injury.md) (owner, 2026-12-02). The injury question already stops the assessment for any injury, so this question only reached users without an injury.
 
 ## Questions for the reviewer (all items)
 
