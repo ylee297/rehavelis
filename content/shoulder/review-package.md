@@ -162,6 +162,8 @@ Questions:
 21. Are E5 and E6 safe for both frozen shoulder and osteoarthritis? Please correct the instructions and add a dose.
 22. Is the pain advice right for users without supervision?
 
+**Public pages.** The site also has public information pages on shoulder pain and on both conditions, written from the same notes. Each part and its source are listed in [pages.md](pages.md).
+
 ## 8. Not in this version
 
 - Contraindication checks before tests or exercises (D-76): left out until reviewed criteria exist. Please tell us if the first version should not launch without them.
@@ -173,6 +175,7 @@ Questions:
 Safety: 1 to 6. Conditions: 7 to 9. Tests: 10 to 14. Rules: 15 to 18. Exercises: 19 to 22.
 
 23. Is there anything that could put a user at risk that we have not asked about?
+24. Are the public pages ([pages.md](pages.md)) accurate and easy to read for the public?
 
 ## 10. Sources
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SiteFooter } from "@/features/public-pages/site-nav";
 import { isLocale, locales } from "@/shared/i18n/locales";
 import "../globals.css";
 
@@ -37,7 +38,10 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <SiteFooter locale={locale} />
+      </body>
     </html>
   );
 }

@@ -446,7 +446,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Not public:** There is no public exercise library. Rehabilitation exercise videos are shown only after an assessment is completed, as part of its result and rehabilitation guidance (D-39). They are not published as public, indexable pages. Without user accounts this is a navigation and indexing restriction, not access control.
 - **Scope:** Shoulder-related content only in the MVP. Other regions are added after the shoulder flow is validated.
 - **Linking:** The assessment result links to the rehabilitation information for that result. The rehabilitation information page is **not public**: it is part of the post-assessment flow and is not indexed. Information pages do not link into the assessment in the MVP. The entry point is the body map UI (click a region, then assess).
-- **Storage:** Educational content is stored in PostgreSQL (Content Management domain) and can reuse Clinical Knowledge such as condition names. The Next.js Static Export reads it at build time. Changes need a rebuild and redeploy. The build-time pipeline is TBD (T-46).
+- **Storage:** Educational content is stored in PostgreSQL (Content Management domain) and can reuse Clinical Knowledge such as condition names. The Next.js Static Export reads it at build time. Changes need a rebuild and redeploy. The build-time pipeline is defined by D-90.
 - **Disclaimers and positioning:**
   - Pages and results clearly state that the platform is not a medical diagnosis and that a professional opinion may be needed.
   - Product positioning (owner): the platform makes the kind of self-assessment guidance people find on YouTube or blogs more accessible and faster, in a structured form. It is not a doctor's diagnosis.
@@ -1024,7 +1024,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Frozen with the version:** links can be added, changed, or removed only while the version (for questions: the assessment version) is a draft. Adding evidence to released content means a new version (D-49 MINOR). A source that is linked cannot be deleted.
   - **Not stored:** copied text from sources and the source files.
 - **Reason:** Keeps every published item traceable to the exact evidence it was reviewed with (P-22, D-49), separate tables keep foreign keys real (D-57: relational by default), and notes in the repository give drafts a reviewable history without making the repository a second content store for the engine.
-- **Publication does not require evidence links** (owner, 2026-12-01). Links stay optional for internal traceability. Sources are credited publicly on one site-wide sources page instead (T-57).
+- **Publication does not require evidence links** (owner, 2026-12-01). Links stay optional for internal traceability. Sources are credited publicly on one site-wide sources page instead (D-90).
 
 ### D-85: Exercises are sent with the result
 
@@ -1076,6 +1076,19 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - Results stay worded as possibilities, never as diagnoses.
   - How reviewed or sourced content is loaded into a deployed database is decided with deployment (T-15). Until then, content is loaded in development with `seed_shoulder_draft`.
 - **Reason:** The owner wants to finish the product with published material first; review is a release gate, not a development step.
+
+### D-90: Public educational pages and sources page
+
+- **Status:** Confirmed. Date: 2026-12-02. Resolves T-46 and T-57. Design proposed by Claude Code and accepted by the owner as recommended.
+- **Decision:**
+  - **Pages (MVP):** home; one overview page per region; one page per condition; a sources page; and "About" and "Not a diagnosis" pages. Addresses: `/<locale>/learn/<key>/`, `/<locale>/sources/`, `/<locale>/about/`, `/<locale>/disclaimer/`. All are SSG and indexed. General education pages (posture, injury prevention) are postponed: they need new source research. A privacy page follows T-02.
+  - **Storage:** `EducationPage` (identity: key, region, optional condition; no condition means the region overview) and `EducationPageVersion` (versioned like other content, D-49: title, summary, and sections) in the Content Management app. Sections are a small validated JSON list of `{heading, paragraphs}` in plain text, so the web app needs no Markdown or HTML renderer and no new dependency. Only the newest published version is public.
+  - **About and disclaimer:** product information, not clinical content, so their text lives in the web app.
+  - **Public API (read-only, no login):** `GET /api/v1/public/pages`, `GET /api/v1/public/pages/{key}`, and `GET /api/v1/public/sources`. Only published pages are returned.
+  - **Build-time pipeline (T-46):** `next build` reads the public API (`CONTENT_API_URL`, falling back to `NEXT_PUBLIC_API_BASE_URL` in development) and writes one HTML file per page with `generateStaticParams` and `dynamicParams = false`. A build without a reachable API fails, so the site is never published with missing pages. A content change needs a rebuild and redeploy (D-41); in the MVP this is manual, and automation is decided with deployment (T-15).
+  - **Sources page (T-57):** built from all `EvidenceSource` rows, grouped by source type, with a link (DOI, PMC, or URL) and the license note. In development `seed_public_content` loads the accepted sources from `docs/clinical-sources.md` and the draft pages.
+  - **Linking:** information pages do not link into the assessment (D-41); only the home page does. The footer on every page links to About, Not a diagnosis, and Sources. Every educational page shows a "not a diagnosis" notice. Exercises stay non-public (D-41).
+- **Reason:** One small table and three read-only endpoints reuse the existing versioning, keep content in PostgreSQL as D-41 requires, and keep the frontend fully static.
 
 ---
 
@@ -1201,7 +1214,7 @@ This is the single consolidated list of open decisions. Existing IDs are kept so
 
 The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
-**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65. T-21 is resolved by D-84. T-58 is resolved by D-86.
+**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65. T-21 is resolved by D-84. T-58 is resolved by D-86. T-46 and T-57 are resolved by D-90.
 
 ### Clinical Knowledge
 
@@ -1231,8 +1244,6 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | T-33 | Scope of AI-assisted clinical research **(Deferred)** |
 | T-06 | Clinical professional review process, workflow, and reviewers. D-82: a professional reviews compiled content rather than writing it. D-89: not part of MVP development; required before public release. Review package: `content/shoulder/review-package.md`. Open: who, how, and when |
 | T-34 | Acquiring movement test and exercise media, including video source, production, and hosting. Direction (owner, 2026-12-01): simple line drawings first; the owner films and uploads the videos later. Paid exercise libraries and AI-generated media were rejected, because they cannot match the evidence-based exercises exactly. Placeholder drawings: `apps/web/public/media/placeholders/` (see `content/shoulder/media/README.md`); the development seed shows them with the draft exercises. Still open: hosting and when to switch to videos. Body illustrations: Open-Muscle-Map, MIT (D-69); professional accuracy check before release still recommended |
-| T-57 | Public sources page that credits the sources used across the site (D-84): content, place in the site, and whether it is built from `EvidenceSource` |
-| T-46 | Build-time pipeline for educational content stored in the database: how the Static Export build reads it, and what triggers a rebuild (D-41) |
 
 ### UI and UX
 

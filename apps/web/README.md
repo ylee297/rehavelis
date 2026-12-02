@@ -24,6 +24,16 @@ npm run lint
   set it. `.env.local` also applies to `npm run build`, so a local build made with
   it calls `localhost:8000`.
 
+## Public pages
+
+`/en/learn/<key>/` (region overview and condition pages) and `/en/sources/` are
+built from the database at `next build` (D-90). The build reads the public API at
+`CONTENT_API_URL` (in development it falls back to `NEXT_PUBLIC_API_BASE_URL`) and
+fails if the API cannot be reached. In development the API needs
+`seed_shoulder_draft` and then `seed_public_content` (in `apps/api`). After content
+changes, rebuild and redeploy. `/en/about/` and `/en/disclaimer/` are plain pages
+in the web app. Information pages never link into the assessment (D-41).
+
 ## Account pages
 
 `/en/account/...` (log in, sign up, verify email, reset password) call the

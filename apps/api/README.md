@@ -7,6 +7,7 @@ Run everything inside the Dev Container.
 uv run python manage.py migrate     # apply migrations
 uv run python manage.py seed_placeholder  # PLACEHOLDER shoulder content (dev only, not clinical)
 uv run python manage.py seed_shoulder_draft  # DRAFT shoulder content from content/shoulder/ (dev only, not reviewed)
+uv run python manage.py seed_public_content  # sources and DRAFT public pages (dev only, after seed_shoulder_draft)
 uv run python manage.py runserver 0.0.0.0:8000
 uv run pytest                       # tests
 uv run ruff check . && uv run ruff format --check .
@@ -17,6 +18,8 @@ uv run ruff check . && uv run ruff format --check .
 - Login API for the frontend: `/api/auth/browser/v1/` (django-allauth headless, D-79)
 - Saved results and account deletion: `/api/v1/results`, `/api/v1/account` (login session + CSRF, D-83).
   Run `uv run python manage.py purge_expired_results` daily in production (T-15).
+- Public pages and sources for the web build: `/api/v1/public/pages`, `/api/v1/public/pages/{key}`,
+  `/api/v1/public/sources` (read-only, published content only, D-90)
 
 The assessment engine core is a pure function in `assessment/engine.py` (D-57);
 `assessment/services.py` builds its input from the pinned assessment version.
@@ -30,6 +33,11 @@ Evidence (D-84): sources are `EvidenceSource` rows (Admin: Clinical Knowledge â†
 Evidence sources). Each knowledge version and each assessment question has an
 Evidence section that links it to sources with a page or section. Evidence can
 change only while the version is a draft; released content needs a new version.
+
+Public pages (D-90) are edited in Admin: Content â†’ Education pages (identity) and
+Education page versions (title, summary, sections). Sections are a JSON list of
+`{"heading": "...", "paragraphs": ["..."]}`. Publish a version by setting its status;
+the site shows it after the next web build.
 
 ## Production settings (D-78)
 

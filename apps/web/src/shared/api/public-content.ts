@@ -1,0 +1,69 @@
+// Public content read at build time only (D-41, D-90). Server code: the Static
+// Export calls these during `next build`, and browsers never do.
+//
+// Set CONTENT_API_URL to the API the build reads from. In development it falls
+// back to NEXT_PUBLIC_API_BASE_URL. A build without an API fails on purpose,
+// so the site is never published with missing pages.
+
+export interface RegionRef {
+  key: string;
+  name: string;
+}
+
+export interface PageSummary {
+  key: string;
+  region: RegionRef;
+  /** Condition key, or null for the region's overview page. */
+  condition: string | null;
+  title: string;
+  summary: string;
+  version: string;
+}
+
+export interface PageSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface PublicPage extends PageSummary {
+  sections: PageSection[];
+}
+
+export type SourceType = "guideline" | "systematic_review" | "study" | "reference";
+
+export interface PublicSource {
+  key: string;
+  citation: string;
+  sourceType: SourceType;
+  year: number;
+  edition: string | null;
+  doi: string | null;
+  pmid: string | null;
+  pmcid: string | null;
+  isbn: string | null;
+  url: string | null;
+  licenseNote: string | null;
+}
+
+function apiUrl(path: string): string {
+  const base = process.env.CONTENT_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
+  if (!base) {
+    throw new Error("Set CONTENT_API_URL so the build can read the public content (D-90).");
+  }
+  return `${base.replace(/\/$/, "")}/api/v1/public${path}`;
+}
+
+async function get<T>(path: string): Promise<T> {
+  const url = apiUrl(path);
+  const response = await fetch(url, { cache: "force-cache" });
+  if (!response.ok) {
+    throw new Error(`Public content request failed: ${response.status} ${url}`);
+  }
+  return (await response.json()) as T;
+}
+
+export const publicContent = {
+  pages: () => get<PageSummary[]>("/pages"),
+  page: (key: string) => get<PublicPage>(`/pages/${encodeURIComponent(key)}`),
+  sources: () => get<PublicSource[]>("/sources"),
+};

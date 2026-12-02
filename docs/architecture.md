@@ -179,7 +179,7 @@ The frontend only displays what the backend decides. It does not choose the next
 
 - SSG content is indexable by search engines, which supports the SEO requirement.
 - Educational content changes rarely. When it changes, the site is regenerated and redeployed.
-- Educational content is stored in PostgreSQL (Content Management) and read at build time (D-41). The build-time pipeline is **TBD** (T-46).
+- Educational content is stored in PostgreSQL (Content Management) and read at build time (D-41): `next build` reads the read-only public API (`/api/v1/public/...`) and writes one HTML page per published page (D-90).
 - Rehabilitation exercise videos are not public SSG pages. They appear only in the CSR result flow after a completed assessment (D-39, D-41).
 
 ## 7. Backend Architecture

@@ -9,6 +9,8 @@ from accounts import services as accounts
 from accounts.api import router as accounts_router
 from assessment import engine, services
 from assessment.api import router as assessment_router
+from content import services as content
+from content.api import router as content_router
 from core.api import router as core_router
 from core.problems import problem
 
@@ -19,6 +21,7 @@ api = NinjaAPI(title="Rehavelis API", version="0.1.0")
 api.add_router("/", core_router)
 api.add_router("/", assessment_router)
 api.add_router("/", accounts_router)
+api.add_router("/", content_router)
 
 
 # Errors follow D-70. Bodies and logs never include user answers.
@@ -82,3 +85,8 @@ def result_not_found(request, exc):
 @api.exception_handler(accounts.StaffAccount)
 def staff_account(request, exc):
     return problem(403, "staff_account", "Staff accounts are managed by an administrator.")
+
+
+@api.exception_handler(content.PageNotFound)
+def page_not_found(request, exc):
+    return problem(404, "page_not_found", "Page not found.")
