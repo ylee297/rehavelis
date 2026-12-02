@@ -2,7 +2,7 @@
 
 What the accepted guidelines say about exercise for the two MVP conditions (D-39). **Status: draft.** Nothing here is reviewed or in the database.
 
-**Important gap.** The guidelines recommend *kinds* of exercise and how to dose them. They do **not** describe specific exercises step by step. No specific exercise is listed here, because that would mean inventing clinical content. Specific exercises need another source (see "Next step") and the reviewer.
+**Specific exercises** come from trial protocols that describe their home programs (CC BY), listed below. The guidelines only recommend kinds of exercise.
 
 ## Rotator cuff related shoulder pain
 
@@ -36,11 +36,24 @@ The guidance below is written for frozen shoulder. Shoulder osteoarthritis is in
    **Owner's draft choice (2026-12-01): gentle, pain-free movement exercises only, with a recommendation to see a professional for more.** No extra questions. The reviewer confirms.
 3. **Both:** stop or reduce an exercise that clearly increases pain afterwards (kelley-2013-jospt-adhesive-capsulitis: stretching "without producing posttreatment ... pain", p. A11). The exact advice for users needs review.
 
-## Next step: a source for specific exercises
+## Draft exercises
+
+| Key | For | Source |
+|---|---|---|
+| [rc-isometric-side-press](rc-isometric-side-press.md) | Rotator cuff related pain (gentle start) | littlewood-2012-self-protocol |
+| [rc-supported-outward-rotation](rc-supported-outward-rotation.md) | Rotator cuff related pain (weeks 1-5) | clausen-2018-sexsi-protocol |
+| [rc-standing-elevation](rc-standing-elevation.md) | Rotator cuff related pain (from week 6) | clausen-2018-sexsi-protocol |
+| [rc-unsupported-outward-rotation](rc-unsupported-outward-rotation.md) | Rotator cuff related pain (from week 11) | clausen-2018-sexsi-protocol |
+| [sps-pendulum](sps-pendulum.md) | Stiff, painful shoulder | brealey-2017-uk-frost-protocol (named only; description not sourced) |
+| [sps-finger-walk](sps-finger-walk.md) | Stiff, painful shoulder | sheu-2026-frozen-shoulder-app (figure; description not sourced) |
+
+The trial results were not read yet; the reviewer should check that these programs worked.
+
+## Sources for specific exercises
 
 Options, in order of preference:
 
-1. **Open-access trial protocols (CC BY)** that describe their home exercise programs in detail. These could be reused with attribution, including the descriptions. Chosen by the owner (2026-12-01).
+1. **Open-access trial protocols (CC BY)** that describe their home exercise programs in detail. These could be reused with attribution, including the descriptions. Chosen by the owner (2026-12-01); used above.
 2. **StatPearls** chapters on rotator cuff tendinopathy and adhesive capsulitis (free to read, facts only).
 3. **The reviewer** proposes exercises, recorded with the reviewer as the source.
 

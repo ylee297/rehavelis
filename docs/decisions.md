@@ -1179,7 +1179,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | T-32 | Clinical data acquisition strategy. Approach decided by D-82 (published sources, commercial-safe reuse); open: the final source list after the owner's review of [clinical-sources.md](clinical-sources.md) |
 | T-33 | Scope of AI-assisted clinical research **(Deferred)** |
 | T-06 | Clinical professional review process, workflow, and reviewers. D-82: a professional reviews compiled content rather than writing it; open: who, how, and when |
-| T-34 | Acquiring movement test and exercise media, including video source, production, and hosting **(Deferred)**. Body illustrations: Open-Muscle-Map, MIT (D-69); professional accuracy check before release still recommended |
+| T-34 | Acquiring movement test and exercise media, including video source, production, and hosting. Direction (owner, 2026-12-01): simple line drawings first; the owner films and uploads the videos later. Paid exercise libraries and AI-generated media were rejected, because they cannot match the evidence-based exercises exactly. Placeholder drawings: `content/shoulder/media/` (not used by the app yet). Still open: hosting and when to switch to videos. Body illustrations: Open-Muscle-Map, MIT (D-69); professional accuracy check before release still recommended |
 | T-57 | Public sources page that credits the sources used across the site (D-84): content, place in the site, and whether it is built from `EvidenceSource` |
 | T-46 | Build-time pipeline for educational content stored in the database: how the Static Export build reads it, and what triggers a rebuild (D-41) |
 

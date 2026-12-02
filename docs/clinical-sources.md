@@ -54,6 +54,18 @@ Images and videos of tests and exercises are always produced by us (T-34).
 | Hegedus EJ et al. Systematic review with meta-analysis of shoulder physical examination tests. Br J Sports Med 2008, updated 2012;46(14):964-978 | Pooled accuracy of individual tests and combinations | © BMJ. Facts only | Full text needed |
 | Hanchard NC et al. *Physical tests for shoulder impingements and local lesions of bursa, tendon or labrum that may accompany impingement.* Cochrane 2013, CD007427. PMC6464770 | Tests for impingement and related lesions | © Cochrane/Wiley. Facts only | Open access copy in PMC |
 
+### 2b. Exercise programs from trials
+
+Trial protocols that describe their home exercises. All CC BY, so descriptions may be reused with attribution, including commercial use. Photos in the trial leaflets are third-party stock images and are **not** covered; we never reuse them. The trial results (whether the programs worked) were not read yet.
+
+| Source | Covers | License | Status |
+|---|---|---|---|
+| `clausen-2018-sexsi-protocol`: Clausen MB et al. *The Strengthening Exercises in Shoulder Impingement trial (SExSI): study protocol.* Trials 2018;19:154. doi:10.1186/s13063-018-2509-7. PMC5833202. Including Additional file 3 (intervention description) | Three home elastic band exercises for long-lasting subacromial pain, dosage, pain guidance | **CC BY 4.0** | **Accepted.** Full text and Additional file 3 read |
+| `littlewood-2012-self-protocol`: Littlewood C et al. *Protocol for the SELF study.* BMC Musculoskelet Disord 2012;13:62. doi:10.1186/1471-2474-13-62. PMC3406993 | Self-managed loaded exercise for rotator cuff disorders, typical progression (Box 1), pain guidance | **CC BY 2.0** | **Accepted.** Full text read |
+| `hopewell-2017-grasp-protocol`: Hopewell S et al. *Protocol for the GRASP trial.* BMJ Open 2017;7:e018004. doi:10.1136/bmjopen-2017-018004. PMC5683303 | Progressive home exercise for rotator cuff disorders, pain guidance; exercises not listed in the protocol | **CC BY 4.0** | **Accepted.** Full text read |
+| `brealey-2017-uk-frost-protocol`: Brealey S et al. *United Kingdom Frozen Shoulder Trial (UK FROST): study protocol.* Trials 2017;18:614. doi:10.1186/s13063-017-2352-2. PMC5741880 | Frozen shoulder physiotherapy: graded home program from gentle pendular exercises to firm stretching; exercises not described | **CC BY 4.0** | **Accepted.** Full text read |
+| `sheu-2026-frozen-shoulder-app`: Sheu YJ et al. *Mobile App-Guided Home Exercise Versus Conventional Pamphlet-Based Instruction After Corticosteroid Injection in Patients with Frozen Shoulder: A Pilot Randomized Trial.* Healthcare 2026;14:2647. doi:10.3390/healthcare14162647. PMC13512706 | Seven home exercises for frozen shoulder (named, with figures); pilot trial after injection | **CC BY 4.0** | **Accepted.** Full text read |
+
 ### 3. Tests performed without a clinician
 
 | Source | Covers | Status |

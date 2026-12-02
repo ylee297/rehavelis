@@ -32,6 +32,7 @@ content/
     tests/         one file per movement test
     rules/         interpretation rules
     exercises/     one file per exercise
+    media/         placeholder drawings (start and end position), until the owner's videos
 ```
 
 One file per knowledge item. The file name is the item's key, for example `tests/<key>.md`.
