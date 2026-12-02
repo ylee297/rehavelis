@@ -17,7 +17,7 @@ What the accepted guidelines say about exercise for the two MVP conditions (D-39
 
 ## Stiff, painful shoulder
 
-The guidance below is written for frozen shoulder. Shoulder osteoarthritis is in the same result group but has its own pathway; its exercise advice was not extracted yet.
+The guidance below is written for frozen shoulder. For shoulder osteoarthritis (same result group), the BESS pathway lists physical therapy among treatments suitable for primary care, but says most people with established osteoarthritis respond poorly to non-surgical treatment and that evidence for non-surgical treatments is poor; failure should lead to referral (thomas-2016-bess-glenohumeral-oa, p. 204 and p. 211). It gives no specific exercises. The gentle exercises below are therefore offered for the whole group, with the advice to see a professional.
 
 | Point (in our words) | Source | Where |
 |---|---|---|
@@ -47,7 +47,10 @@ The guidance below is written for frozen shoulder. Shoulder osteoarthritis is in
 | [sps-pendulum](sps-pendulum.md) | Stiff, painful shoulder | brealey-2017-uk-frost-protocol (named only; description not sourced) |
 | [sps-finger-walk](sps-finger-walk.md) | Stiff, painful shoulder | sheu-2026-frozen-shoulder-app (figure; description not sourced) |
 
-The trial results were not read yet; the reviewer should check that these programs worked.
+**What the trials found (abstracts):**
+- **SExSI:** adding this home program to usual exercise-based care gave no clinically relevant extra benefit at 4 months or 1 year; both groups improved (clausen-2021-sexsi-results, clausen-2025-sexsi-1-year). A secondary analysis found extra benefit for people with less pain catastrophising (clausen-2023-sexsi-catastrophising).
+- **SELF:** a self-managed single exercise did about as well as usual physiotherapy, with no significant difference; the trial was small (littlewood-2016-self-results).
+- **Meaning for the app:** there is no evidence that these specific programs beat other exercise care, but exercise itself is the recommended first treatment (desmeules-2025-jospt-rotator-cuff, no. 25, grade A), and home exercise does as well as supervised exercise (p. 259). The programs are used as clear, well-described examples of that kind of exercise, not as superior programs. The reviewer confirms.
 
 ## Sources for specific exercises
 

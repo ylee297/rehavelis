@@ -1056,6 +1056,17 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Reason:** A new region becomes available by publishing its content, without changing the region list in frontend code. The drawing of each region's clickable area stays frontend work, because it belongs to the artwork.
 - **Still shoulder-specific (on purpose, until a second region is added):** the pain location view and its areas (`features/pain-location/`), and the page title of the assessment.
 
+### D-88: Focus on muscle and tendon problems
+
+- **Status:** Confirmed. Date: 2026-12-01. Owner's decision.
+- **Decision:**
+  - The assessment targets musculoskeletal problems that come from exercise, posture, and work: inflammation, overload, or weakness of muscles and tendons, and the stiff, painful shoulder. It does not try to give deep medical information.
+  - Safety screening keeps simple, sourced red flags that a user can answer (injury, sudden weakness, dislocation, signs of infection, lump or swelling, cancer history, several painful joints, age). Mandatory safety screening is never removed (CLAUDE.md).
+  - Questions about signs of heart or internal organ problems are **not** asked. The draft item `chest-or-body-symptoms` is excluded.
+  - Results stay worded as possibilities, not diagnoses.
+- **Reason:** Keep the app simple and within its purpose; deeper medical screening belongs to doctors.
+- **Risk and check:** A clinical guideline lists heart and organ signs as red flags for shoulder pain (desmeules-2025-jospt-rotator-cuff, no. 3). The professional reviewer (T-06) must confirm that leaving this out is acceptable, for example with a general notice instead.
+
 ---
 
 ## Working Assumptions

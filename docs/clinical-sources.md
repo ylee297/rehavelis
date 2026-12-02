@@ -56,7 +56,7 @@ Images and videos of tests and exercises are always produced by us (T-34).
 
 ### 2b. Exercise programs from trials
 
-Trial protocols that describe their home exercises. All CC BY, so descriptions may be reused with attribution, including commercial use. Photos in the trial leaflets are third-party stock images and are **not** covered; we never reuse them. The trial results (whether the programs worked) were not read yet.
+Trial protocols that describe their home exercises. All CC BY, so descriptions may be reused with attribution, including commercial use. Photos in the trial leaflets are third-party stock images and are **not** covered; we never reuse them. Trial results are in 2c.
 
 | Source | Covers | License | Status |
 |---|---|---|---|
@@ -65,6 +65,15 @@ Trial protocols that describe their home exercises. All CC BY, so descriptions m
 | `hopewell-2017-grasp-protocol`: Hopewell S et al. *Protocol for the GRASP trial.* BMJ Open 2017;7:e018004. doi:10.1136/bmjopen-2017-018004. PMC5683303 | Progressive home exercise for rotator cuff disorders, pain guidance; exercises not listed in the protocol | **CC BY 4.0** | **Accepted.** Full text read |
 | `brealey-2017-uk-frost-protocol`: Brealey S et al. *United Kingdom Frozen Shoulder Trial (UK FROST): study protocol.* Trials 2017;18:614. doi:10.1186/s13063-017-2352-2. PMC5741880 | Frozen shoulder physiotherapy: graded home program from gentle pendular exercises to firm stretching; exercises not described | **CC BY 4.0** | **Accepted.** Full text read |
 | `sheu-2026-frozen-shoulder-app`: Sheu YJ et al. *Mobile App-Guided Home Exercise Versus Conventional Pamphlet-Based Instruction After Corticosteroid Injection in Patients with Frozen Shoulder: A Pilot Randomized Trial.* Healthcare 2026;14:2647. doi:10.3390/healthcare14162647. PMC13512706 | Seven home exercises for frozen shoulder (named, with figures); pilot trial after injection | **CC BY 4.0** | **Accepted.** Full text read |
+
+### 2c. Trial results (abstracts read)
+
+| Source | Finding (our words) | License | Status |
+|---|---|---|---|
+| `clausen-2021-sexsi-results`: Clausen MB et al. *Effectiveness of Adding a Large Dose of Shoulder Strengthening to Current Nonoperative Care for Subacromial Impingement (SExSI Trial).* Am J Sports Med 2021. doi:10.1177/03635465211016008. PMC8411479 | Adding the SExSI home program to usual exercise-based care gave no clinically relevant extra benefit at 4 months; both groups improved | CC BY-NC-ND. Facts only | **Accepted.** Abstract read |
+| `clausen-2025-sexsi-1-year`: Clausen MB et al. *1-Year Results From the SExSI trial.* Orthop J Sports Med 2025. doi:10.1177/23259671251374314. PMC12552776 | No difference at 1 year in disability, quality of life, sick leave, or surgery | CC BY-NC-ND. Facts only | **Accepted.** Abstract read |
+| `clausen-2023-sexsi-catastrophising`: Clausen MB et al. Br J Sports Med 2023. doi:10.1136/bjsports-2022-106383. PMC10439263 | Secondary analysis: the extra exercise helped people with less pain catastrophising | CC BY-NC. Facts only | **Accepted.** Abstract read |
+| `littlewood-2016-self-results`: Littlewood C et al. *A self-managed single exercise programme versus usual physiotherapy treatment for rotator cuff tendinopathy (SELF).* Clin Rehabil 2016. doi:10.1177/0269215515593784 | No significant difference between self-managed single exercise and usual physiotherapy at 3, 6, and 12 months; small trial with many missing follow-ups | Not open access. Facts only | **Accepted.** Abstract read |
 
 ### 3. Tests performed without a clinician
 
@@ -78,7 +87,7 @@ Trial protocols that describe their home exercises. All CC BY, so descriptions m
 
 | Source | Note |
 |---|---|
-| StatPearls (NCBI Bookshelf) | Free, regularly updated reference chapters, for example on the shoulder examination and on single conditions. Believed to be CC BY-NC-ND; verify. Facts only. Useful for structure; the primary studies it cites are recorded as the evidence. |
+| StatPearls (NCBI Bookshelf) | Free, regularly updated reference chapters, for example on the shoulder examination and on single conditions. Believed to be CC BY-NC-ND; verify. Facts only. Useful for structure; the primary studies it cites are recorded as the evidence. **Automated access is blocked** (bot checks on NCBI and Europe PMC, 2026-12-01); it can only be read in a browser. |
 | PEDro (pedro.org.au) | Free database of physiotherapy trials, systematic reviews, and guidelines. A search tool, not a source to cite. |
 | Physiopedia | License for reuse is unclear (the copyright page could not be read). Its terms restrict commercial use and bulk extraction. Background reading only. |
 | Textbooks | Optional. The MVP uses free primary sources. If needed, read through a library, not bought: Magee, *Orthopedic Physical Assessment*; Cleland et al., *Netter's Orthopaedic Clinical Examination: An Evidence-Based Approach*; Kisner & Colby, *Therapeutic Exercise*. Facts only, cited, never copied. Unlicensed copies (shared PDFs) are never used. |

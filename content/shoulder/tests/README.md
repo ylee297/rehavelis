@@ -10,7 +10,7 @@ Movement tests for the two MVP conditions (T-25). **Status: draft.** Nothing her
 
 ## About the draft instructions
 
-The sources name the tests and report their accuracy, but the sources read so far do not describe step by step how to perform them. The draft instructions in each note are written by Claude Code from common descriptions of these tests, adapted for doing alone. They are **not sourced** and must be checked by the reviewer, ideally against a reference that describes the procedures (for example StatPearls or a textbook).
+The sources name the tests and report their accuracy, but the sources read so far do not describe step by step how to perform them. The draft instructions in each note are written by Claude Code from common descriptions of these tests, adapted for doing alone. They are **not sourced** and must be checked by the reviewer, ideally against a reference that describes the procedures (for example StatPearls or a textbook). StatPearls could not be read automatically (bot checks, 2026-12-01); it can be read in a browser.
 
 ## Proposed tests
 
