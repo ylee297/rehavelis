@@ -36,7 +36,7 @@ def test_loads_into_an_empty_database(files):
     call_command("load_content", "shoulder", stdout=None)
     current = Client().get("/api/v1/assessments/shoulder/current").json()
     assert current["version"] == "0.5.0"
-    assert EvidenceSource.objects.count() == 17
+    assert EvidenceSource.objects.count() == 20
     assert len(Client().get("/api/v1/public/pages").json()) == 3
 
 

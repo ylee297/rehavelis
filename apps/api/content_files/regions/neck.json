@@ -1,0 +1,340 @@
+{
+  "region": {
+    "key": "neck",
+    "name": "Neck"
+  },
+  "otherRegions": [],
+  "assessmentVersion": "0.1.0",
+  "knowledgeVersion": "0.1.0",
+  "maxTests": 3,
+  "painLocations": [
+    {
+      "key": "neck-back-middle",
+      "label": "Back of the neck, middle"
+    },
+    {
+      "key": "neck-back-side",
+      "label": "Back of the neck, one side"
+    },
+    {
+      "key": "neck-base",
+      "label": "Where the neck meets the shoulder"
+    }
+  ],
+  "media": [],
+  "safetyQuestions": [
+    {
+      "key": "recent-injury",
+      "text": "Did your neck pain start with an injury, such as a fall, a blow, or a car accident?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "stroke-like-symptoms",
+      "text": "Along with your neck pain, have you had a sudden, severe headache, trouble seeing or speaking, confusion, or weakness or numbness on one side of your body?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "spinal-cord-signs",
+      "text": "Have your hands become clumsy, or has your walking become unsteady? Or do you have new problems controlling your bladder or bowel?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "arm-symptoms",
+      "text": "Does pain, tingling, or numbness spread from your neck down your arm, below the elbow?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "infection-signs",
+      "text": "Do you have a fever, or have you had an infection recently, for example of the skin, chest, or urine?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "multiple-joints",
+      "text": "Do you have pain and swelling in several joints, or stiffness that lasts more than an hour in the morning?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "weight-loss",
+      "text": "Have you lost weight recently without trying?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "age-under-18",
+      "text": "Are you under 18?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "neck-pain-mobility-deficits",
+      "displayName": "Neck pain with limited movement",
+      "clinicalName": "Neck pain with mobility deficits",
+      "description": "Your answers fit neck pain that limits how far you can move your neck. This kind of neck pain is common. Its exact source is usually not known, and it is rarely a sign of something serious when there are no warning signs. Gentle movement and regular exercise usually help. If you also have headaches that seem to start in your neck, see a health professional. This is not a diagnosis. (Draft, not reviewed by a professional.)",
+      "minTests": 2
+    }
+  ],
+  "tests": [
+    {
+      "key": "neck-turn-range",
+      "title": "Turning the head",
+      "instructions": "1. Sit upright on a chair and look straight ahead.\n2. Slowly turn your head to look over your right shoulder, as far as you comfortably can. Come back to the middle.\n3. Do the same to the left.\n4. Stop if the pain becomes strong, or if you feel dizzy or sick or your vision changes.\n\nHow did the movement feel? Count only your usual neck pain, not a light stretch.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "neck-tilt-range",
+      "title": "Tilting the head",
+      "instructions": "1. Sit upright on a chair, look straight ahead, and let your shoulders relax.\n2. Slowly tilt your head to bring your right ear toward your right shoulder, as far as you comfortably can. Do not lift the shoulder. Come back to the middle.\n3. Do the same to the left.\n4. Stop if the pain becomes strong, or if you feel dizzy or sick or your vision changes.\n\nHow did the movement feel? Count only your usual neck pain, not a light stretch.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "neck-bend-range",
+      "title": "Bending the head forward and back",
+      "instructions": "1. Sit upright on a chair and look straight ahead.\n2. Slowly bend your head forward, bringing your chin toward your chest, as far as you comfortably can. Come back to the middle.\n3. Slowly tip your head back to look up at the ceiling, as far as you comfortably can. Come back to the middle.\n4. Stop if the pain becomes strong, or if you feel dizzy or sick or your vision changes.\n\nHow did the movement feel? Count only your usual neck pain, not a light stretch.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    }
+  ],
+  "rules": [
+    {
+      "key": "neck-rule-n1",
+      "test": "neck-turn-range",
+      "observation": "cannot_move_fully",
+      "condition": "neck-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "neck-rule-n2",
+      "test": "neck-turn-range",
+      "observation": "pain",
+      "condition": "neck-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "neck-rule-n3",
+      "test": "neck-tilt-range",
+      "observation": "cannot_move_fully",
+      "condition": "neck-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "neck-rule-n4",
+      "test": "neck-tilt-range",
+      "observation": "pain",
+      "condition": "neck-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "neck-rule-n5",
+      "test": "neck-bend-range",
+      "observation": "cannot_move_fully",
+      "condition": "neck-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "neck-rule-n6",
+      "test": "neck-bend-range",
+      "observation": "pain",
+      "condition": "neck-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    }
+  ],
+  "locationLinks": [
+    {
+      "key": "neck-back-middle-neck-pain-mobility-deficits",
+      "location": "neck-back-middle",
+      "condition": "neck-pain-mobility-deficits"
+    },
+    {
+      "key": "neck-back-side-neck-pain-mobility-deficits",
+      "location": "neck-back-side",
+      "condition": "neck-pain-mobility-deficits"
+    },
+    {
+      "key": "neck-base-neck-pain-mobility-deficits",
+      "location": "neck-base",
+      "condition": "neck-pain-mobility-deficits"
+    }
+  ],
+  "alternativeLinks": [],
+  "exercises": [
+    {
+      "key": "neck-range-movements",
+      "conditions": [
+        "neck-pain-mobility-deficits"
+      ],
+      "title": "Neck movements",
+      "instructions": "1. Stand or sit upright, head level, looking straight ahead.\n2. Slowly look down, then up. Do not hold at the end.\n3. Slowly turn your head to look toward one shoulder, then the other.\n4. Slowly tilt your head to bring one ear toward its shoulder, then the other.\n5. Move only as far as is comfortable.\n\nKeep to a number of repetitions that does not bring on pain.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 1,
+      "sets": 3,
+      "repetitions": "5",
+      "frequency": "3 days a week"
+    },
+    {
+      "key": "neck-chin-tuck",
+      "conditions": [
+        "neck-pain-mobility-deficits"
+      ],
+      "title": "Chin tuck lying down",
+      "instructions": "1. Lie on your back with your knees bent and your arms relaxed by your sides.\n2. Put a thin folded towel under your head, so your face points straight at the ceiling.\n3. Gently draw your chin in toward your chest, as if making a small nod, without lifting your head. Hold.\n4. Relax.\n\nKeep to a number of repetitions that does not bring on pain.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 2,
+      "sets": 3,
+      "repetitions": "5",
+      "frequency": "3 days a week",
+      "holdSeconds": 5
+    },
+    {
+      "key": "neck-shoulder-shrug",
+      "conditions": [
+        "neck-pain-mobility-deficits"
+      ],
+      "title": "Shoulder shrugs",
+      "instructions": "1. Stand upright with your arms by your sides, head level, looking straight ahead.\n2. Lift both shoulders up toward your ears, then lower them slowly. Do not hold at the top.\n\nKeep to a number of repetitions that does not bring on pain.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 3,
+      "sets": 3,
+      "repetitions": "5",
+      "frequency": "3 days a week"
+    }
+  ],
+  "resultTexts": {
+    "elsewhere": {
+      "title": "The pain may come from somewhere else",
+      "text": "Your answers do not clearly match a neck problem. (Draft, not reviewed by a professional.)"
+    },
+    "inconclusive": {
+      "title": "No clear pattern",
+      "text": "Your answers do not clearly match the neck problem this assessment covers. A professional can examine your neck. (Draft, not reviewed by a professional.)"
+    },
+    "multiple": {
+      "title": "More than one possibility",
+      "text": "Your answers fit more than one kind of neck problem. A professional can tell them apart. (Draft, not reviewed by a professional.)"
+    },
+    "safety_stop": {
+      "title": "Please see a professional first",
+      "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
+    }
+  },
+  "pages": []
+}

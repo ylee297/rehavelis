@@ -176,5 +176,36 @@
     "reuse": "attribution",
     "licenseNote": "CC BY 4.0",
     "accessedOn": "2026-12-01"
+  },
+  {
+    "key": "blanpied-2017-jospt-neck-pain",
+    "citation": "Blanpied PR et al. Neck Pain: Revision 2017. Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health From the Orthopaedic Section of the American Physical Therapy Association. J Orthop Sports Phys Ther. 2017;47(7):A1-A83.",
+    "sourceType": "guideline",
+    "year": 2017,
+    "doi": "10.2519/jospt.2017.0302",
+    "reuse": "facts_only",
+    "licenseNote": "© 2017 Orthopaedic Section, APTA, and JOSPT; reproduction allowed for educational purposes. Read in the official Chinese translation.",
+    "accessedOn": "2026-12-02"
+  },
+  {
+    "key": "feller-2024-aop-neck-red-flags",
+    "citation": "Feller D, Chiarotto A, Koes B, Maselli F, Mourad F. Red flags for potential serious pathologies in people with neck pain: a systematic review of clinical practice guidelines. Arch Physiother. 2024;14:105-115.",
+    "sourceType": "systematic_review",
+    "year": 2024,
+    "doi": "10.33393/aop.2024.3245",
+    "reuse": "facts_only",
+    "licenseNote": "CC BY-NC 4.0",
+    "accessedOn": "2026-12-02"
+  },
+  {
+    "key": "kashfi-2019-neck-exercise-protocol",
+    "citation": "Kashfi P, Karimi N, Peolsson A, Rahnama L. The effects of deep neck muscle-specific training versus general exercises on deep neck muscle thickness, pain and disability in patients with chronic non-specific neck pain: protocol for a randomized clinical trial (RCT). BMC Musculoskelet Disord. 2019;20:540.",
+    "sourceType": "study",
+    "year": 2019,
+    "doi": "10.1186/s12891-019-2880-x",
+    "pmcid": "PMC6857347",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-03"
   }
 ]
