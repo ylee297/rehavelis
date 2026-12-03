@@ -327,5 +327,80 @@
       "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
     }
   },
-  "pages": []
+  "pages": [
+    {
+      "key": "low-back-pain-mobility-deficits",
+      "condition": "low-back-pain-mobility-deficits",
+      "title": "Low back pain with limited movement",
+      "summary": "Low back pain that limits how far you can move your back, the kind of back pain Rehavelis looks at. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "Pain in the low back, sometimes spreading to the buttock or thigh, usually on one side, with back movement that is limited and painful at the end of the movement. It often starts after an awkward movement or position, and some people feel stiff.",
+            "It is different from pain that spreads down the leg below the knee with tingling, numbness, or weakness, which can come from a nerve."
+          ]
+        },
+        {
+          "heading": "How common it is",
+          "paragraphs": [
+            "Low back pain is very common: about 8 in 10 people have it at some point. In most people no specific cause is found."
+          ]
+        },
+        {
+          "heading": "What causes it",
+          "paragraphs": [
+            "The exact source of this kind of back pain is rarely found. Scans often show changes in people who have no back pain at all, so scans are not needed when there are no warning signs."
+          ]
+        },
+        {
+          "heading": "How it usually goes",
+          "paragraphs": [
+            "It often gets better, but it can come back: in one study, about two in three people with recent back pain had another episode within a year. Guidelines put a high priority on preventing new episodes."
+          ]
+        },
+        {
+          "heading": "What helps",
+          "paragraphs": [
+            "Guidelines recommend exercise, such as stretching, strengthening, and exercises for the deep trunk muscles, together with staying active. Active treatment works better than advice alone.",
+            "If the pain does not improve within about a month, see a health professional."
+          ]
+        },
+        {
+          "heading": "What else it can be",
+          "paragraphs": [
+            "Pain that spreads down the leg, back pain that keeps coming back with poor control of movement, and widespread pain are other kinds of back pain. A professional can tell them apart."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lower-back",
+      "condition": null,
+      "title": "Low back pain",
+      "summary": "What Rehavelis covers about low back pain, and when to get medical help first. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What this site covers",
+          "paragraphs": [
+            "Rehavelis looks at low back pain from the muscles and joints of the back, such as pain linked to exercise, posture, or work. It does not give a diagnosis and does not replace a professional."
+          ]
+        },
+        {
+          "heading": "Common kinds of low back pain",
+          "paragraphs": [
+            "Most low back pain has no specific cause that can be found. Guidelines describe several kinds: back pain with limited movement, back pain that keeps coming back with poor control of movement, back pain with pain spreading into the leg, and widespread pain.",
+            "Rehavelis looks only at low back pain with limited movement. For the other kinds, see a professional."
+          ]
+        },
+        {
+          "heading": "When to get medical help first",
+          "paragraphs": [
+            "Do not use this site. Get medical help if your back pain started with an injury such as a fall, a blow, or a car accident, or if you have numbness around your bottom or genitals, new problems controlling your bladder or bowel, or weakness or numbness in both legs.",
+            "Also get medical help if pain, tingling, or numbness spreads down your leg below the knee, or for a fever or a recent infection, long-term use of steroid tablets or medicines that weaken the immune system, pain and swelling in several joints or long morning stiffness, weight loss without trying, or a history of cancer. This site is not for people under 18."
+          ]
+        }
+      ]
+    }
+  ]
 }
