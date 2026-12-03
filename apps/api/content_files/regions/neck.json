@@ -336,5 +336,80 @@
       "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
     }
   },
-  "pages": []
+  "pages": [
+    {
+      "key": "neck-pain-mobility-deficits",
+      "condition": "neck-pain-mobility-deficits",
+      "title": "Neck pain with limited movement",
+      "summary": "Neck pain that limits how far you can move your neck, the kind of neck pain Rehavelis looks at. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "Pain in the middle of the neck, on one side, or both, with neck movement that is limited and brings on the usual pain. The pain may spread to the shoulder area or the upper arm.",
+            "It is different from pain that spreads down the arm with tingling, numbness, or weakness, which comes from a nerve."
+          ]
+        },
+        {
+          "heading": "How common it is",
+          "paragraphs": [
+            "Neck pain is very common. Guidelines estimate that between about a fifth and two thirds of people have neck pain at some point in their lives."
+          ]
+        },
+        {
+          "heading": "What causes it",
+          "paragraphs": [
+            "The exact source of this kind of neck pain is usually not known. Scans are not needed when there are no warning signs."
+          ]
+        },
+        {
+          "heading": "How it usually goes",
+          "paragraphs": [
+            "Most improvement happens in the first 6 to 12 weeks, and then it slows down. Neck pain that lasts longer often comes and goes."
+          ]
+        },
+        {
+          "heading": "What helps",
+          "paragraphs": [
+            "Guidelines recommend exercise at every stage: neck movement exercises, exercises for the muscles around the shoulder blades, and exercises that build endurance, together with staying active."
+          ]
+        },
+        {
+          "heading": "What else it can be",
+          "paragraphs": [
+            "Pain that spreads down the arm, headaches that start in the neck, and neck pain after an injury such as whiplash are other kinds of neck pain. A professional can tell them apart."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "neck",
+      "condition": null,
+      "title": "Neck pain",
+      "summary": "What Rehavelis covers about neck pain, and when to get medical help first. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What this site covers",
+          "paragraphs": [
+            "Rehavelis looks at neck pain from the muscles and joints of the neck, such as pain linked to exercise, posture, or work. It does not give a diagnosis and does not replace a professional."
+          ]
+        },
+        {
+          "heading": "Common kinds of neck pain",
+          "paragraphs": [
+            "Guidelines describe four common kinds of neck pain: neck pain with limited movement, neck pain after an injury such as whiplash, neck pain with headaches, and neck pain that spreads down the arm.",
+            "Rehavelis looks only at neck pain with limited movement. For the other kinds, see a professional."
+          ]
+        },
+        {
+          "heading": "When to get medical help first",
+          "paragraphs": [
+            "Do not use this site. Get medical help if your neck pain started with an injury such as a fall, a blow, or a car accident, or if you have had a sudden, severe headache, trouble seeing or speaking, confusion, or weakness or numbness on one side of your body.",
+            "Also get medical help if your hands have become clumsy or your walking unsteady, if you have new problems controlling your bladder or bowel, or if pain, tingling, or numbness spreads down your arm below the elbow.",
+            "Also get medical help for a fever or a recent infection, pain and swelling in several joints, weight loss without trying, or a history of cancer. This site is not for people under 18."
+          ]
+        }
+      ]
+    }
+  ]
 }

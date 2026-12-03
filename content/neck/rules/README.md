@@ -37,7 +37,7 @@ There are no neck pain locations yet; they come with the region setup and the bo
 | neck-back-side | Back of the neck, one side |
 | neck-base | Where the neck meets the shoulder |
 
-The front of the neck is left out: the sources describe neck pain at the back and sides only, and pain in the front can have other causes. The selected location is a starting point, not a diagnosis (CLAUDE.md), so the condition is linked to **all three** locations.
+The front of the neck is left out (owner, 2026-12-03). The JOSPT guideline describes central or one-sided neck pain without saying front or back. The exercise trial (`kashfi-2019-neck-exercise-protocol`, Methods, participants) defines neck pain as pain at the back of the neck, from the base of the skull to the first thoracic vertebra, so the exercise evidence fits that area. Leaving the front out is a cautious choice, not a statement from a source. On the whole-body map the front neck muscles still open the neck region, so users looking at the front view can find it. The selected location is a starting point, not a diagnosis (CLAUDE.md), so the condition is linked to **all three** locations.
 
 **Pain from elsewhere:** no link is proposed. The shoulder already links its "top of the shoulder" and "shoulder blade" locations to the neck. Whether neck-base pain could come from the shoulder is not stated in the neck sources read.
 
