@@ -351,5 +351,35 @@
     "reuse": "facts_only",
     "licenseNote": "© AAFP; personal use only.",
     "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "koc-2023-jospt-heel-pain",
+    "citation": "Koc TA, Bise CG, Neville C, Carreira D, Martin RL, McDonough CM. Heel Pain - Plantar Fasciitis: Revision 2023. J Orthop Sports Phys Ther. 2023;53(12):CPG1-CPG39.",
+    "sourceType": "guideline",
+    "year": 2023,
+    "doi": "10.2519/jospt.2023.0303",
+    "reuse": "facts_only",
+    "licenseNote": "© 2023 AOPT, APTA; reproduction allowed for educational purposes.",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "riel-2020-trials-fix-heel-protocol",
+    "citation": "Riel H, Vicenzino B, Olesen JL, Jensen MB, Ehlers LH, Rathleff MS. Corticosteroid injection plus exercise versus exercise, beyond advice and a heel cup for patients with plantar fasciopathy: protocol for a randomised clinical superiority trial (the FIX-Heel trial). Trials. 2020;21:5.",
+    "sourceType": "study",
+    "year": 2020,
+    "doi": "10.1186/s13063-019-3977-0",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "franettovich-2020-jfar-feet-protocol",
+    "citation": "Franettovich Smith MM, Collins NJ, Mellor R, et al. Foot exercise plus education versus wait and see for the treatment of plantar heel pain (FEET trial): a protocol for a feasibility study. J Foot Ankle Res. 2020;13:20.",
+    "sourceType": "study",
+    "year": 2020,
+    "doi": "10.1186/s13047-020-00384-1",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-03"
   }
 ]

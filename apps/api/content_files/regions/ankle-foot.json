@@ -1,0 +1,288 @@
+{
+  "region": {
+    "key": "ankle-foot",
+    "name": "Ankle and foot"
+  },
+  "otherRegions": [],
+  "assessmentVersion": "0.1.0",
+  "knowledgeVersion": "0.1.0",
+  "maxTests": 3,
+  "painLocations": [
+    {
+      "key": "foot-heel",
+      "label": "Heel"
+    },
+    {
+      "key": "ankle-back",
+      "label": "Back of the ankle"
+    }
+  ],
+  "media": [],
+  "safetyQuestions": [
+    {
+      "key": "recent-injury",
+      "text": "Did your pain start with an injury, such as a fall, a twist, or landing badly?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "nerve-symptoms",
+      "text": "Do you have burning, tingling, or numbness in your heel, sole, or toes?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "inflammatory-signs",
+      "text": "Do you also have pain and swelling in several other joints, or back stiffness that lasts more than an hour in the morning?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "age-under-18",
+      "text": "Are you under 18?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "plantar-heel-pain",
+      "displayName": "Pain under the heel",
+      "clinicalName": "Plantar heel pain (plantar fasciitis)",
+      "description": "Your answers fit pain under the heel, often called plantar fasciitis, where the thick band under the foot attaches to the heel bone. It is common, especially after more standing, walking, or running. Stretching the sole and calf and strengthening the calf usually help. This is not a diagnosis. (Draft, not reviewed by a professional.)",
+      "minTests": 2
+    }
+  ],
+  "tests": [
+    {
+      "key": "foot-heel-press",
+      "title": "Pressing under the heel",
+      "instructions": "1. Sit and rest the painful foot on the other knee.\n2. With your thumb, press firmly on the inner part of the underside of the heel, where the heel meets the arch.\n3. Stop if the pain becomes strong.\n\nDid you feel your usual pain under the heel?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "foot-big-toe-lift",
+      "title": "Bending the big toe up",
+      "instructions": "1. Sit and rest the painful foot on the other knee.\n2. With your hand, bend the big toe up as far as is comfortable and hold for a few seconds.\n3. Stop if the pain becomes strong.\n\nDid you feel your usual pain under the heel?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "foot-first-steps",
+      "title": "First steps after rest",
+      "instructions": "1. Sit or lie still for at least 10 minutes.\n2. Stand up and take a few steps.\n3. Stop if the pain becomes strong.\n\nDid you feel your usual pain under the heel?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    }
+  ],
+  "rules": [
+    {
+      "key": "foot-rule-f1",
+      "test": "foot-heel-press",
+      "observation": "pain",
+      "condition": "plantar-heel-pain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "foot-rule-f2",
+      "test": "foot-first-steps",
+      "observation": "pain",
+      "condition": "plantar-heel-pain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "foot-rule-f3",
+      "test": "foot-big-toe-lift",
+      "observation": "pain",
+      "condition": "plantar-heel-pain",
+      "direction": "supports",
+      "painLocation": null
+    }
+  ],
+  "locationLinks": [
+    {
+      "key": "foot-heel-plantar-heel-pain",
+      "location": "foot-heel",
+      "condition": "plantar-heel-pain"
+    }
+  ],
+  "alternativeLinks": [],
+  "exercises": [
+    {
+      "key": "foot-plantar-fascia-stretch",
+      "conditions": [
+        "plantar-heel-pain"
+      ],
+      "title": "Sole stretch",
+      "instructions": "1. Sit and rest the painful foot on the other knee.\n2. Pull the toes back toward the shin with your hand until you feel a stretch under the foot, and hold.\n\nSome discomfort while stretching is fine if it stops afterwards.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 1,
+      "sets": 3,
+      "repetitions": "",
+      "frequency": "",
+      "holdSeconds": 30
+    },
+    {
+      "key": "foot-calf-stretch",
+      "conditions": [
+        "plantar-heel-pain"
+      ],
+      "title": "Calf stretch against a wall",
+      "instructions": "1. Stand facing a wall with your hands on it, the painful foot behind, heel down, knee straight.\n2. Lean forward until you feel a stretch in the calf, and hold.\n\nSome discomfort while stretching is fine if it stops afterwards.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 2,
+      "sets": 3,
+      "repetitions": "",
+      "frequency": "",
+      "holdSeconds": 30
+    },
+    {
+      "key": "foot-heel-raise",
+      "conditions": [
+        "plantar-heel-pain"
+      ],
+      "title": "Heel raise with a towel under the toes",
+      "instructions": "1. Stand with the front of the painful foot on a step and a rolled towel under the toes, so the toes are bent up. Hold a wall or rail for balance.\n2. Rise up on your toes over 3 seconds, hold for 2 seconds at the top, then lower the heel below the step over 3 seconds.\n3. Do as many as you can, up to about 8. Rest 2 minutes between sets.\n\nPain during the exercise is fine as long as it is tolerable.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 3,
+      "sets": null,
+      "repetitions": "Up to 8",
+      "frequency": "Every other day"
+    }
+  ],
+  "resultTexts": {
+    "elsewhere": {
+      "title": "The pain may come from somewhere else",
+      "text": "Your answers do not clearly match a foot or ankle problem. (Draft, not reviewed by a professional.)"
+    },
+    "inconclusive": {
+      "title": "No clear pattern",
+      "text": "Your answers do not clearly match the foot problem this assessment covers. A professional can examine your foot and ankle. (Draft, not reviewed by a professional.)"
+    },
+    "multiple": {
+      "title": "More than one possibility",
+      "text": "Your answers fit more than one kind of foot problem. A professional can tell them apart. (Draft, not reviewed by a professional.)"
+    },
+    "safety_stop": {
+      "title": "Please see a professional first",
+      "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
+    }
+  },
+  "pages": [
+    {
+      "key": "plantar-heel-pain",
+      "condition": "plantar-heel-pain",
+      "title": "Pain under the heel",
+      "summary": "Plantar fasciitis: pain under the heel that is worst with the first steps after rest, the kind of foot pain Rehavelis looks at. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "Pain under the inner part of the heel, where the thick band under the foot (the plantar fascia) attaches to the heel bone. It is usually worst with the first steps in the morning or after sitting, and gets worse after standing or walking for a long time."
+          ]
+        },
+        {
+          "heading": "Who gets it",
+          "paragraphs": [
+            "It often follows an increase in standing, walking, or running. Stiff ankles, running, work standing on hard floors, and a higher body weight in people who are not athletes make it more likely."
+          ]
+        },
+        {
+          "heading": "What helps",
+          "paragraphs": [
+            "Stretching the sole of the foot and the calf, and strengthening exercises for the foot and calf muscles. A professional can also offer taping, night splints, and other treatments. Scans are usually not needed unless treatment does not help."
+          ]
+        },
+        {
+          "heading": "What else it can be",
+          "paragraphs": [
+            "A trapped nerve (burning or tingling), thinning of the heel's fat pad, inflammatory joint disease, and a stress fracture of the heel bone can cause similar pain. A professional can tell them apart."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ankle-foot",
+      "condition": null,
+      "title": "Ankle and foot pain",
+      "summary": "What Rehavelis covers about ankle and foot pain, and when to get medical help first. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What this site covers",
+          "paragraphs": [
+            "Rehavelis looks at foot pain from the tissues under the heel, such as pain linked to standing, walking, or running. It does not give a diagnosis and does not replace a professional."
+          ]
+        },
+        {
+          "heading": "Common kinds of ankle and foot pain",
+          "paragraphs": [
+            "Pain under the heel is one of the most common. Others include pain in the Achilles tendon at the back of the ankle and ankle sprains.",
+            "Rehavelis looks only at pain under the heel. For the other kinds, see a professional."
+          ]
+        },
+        {
+          "heading": "When to get medical help first",
+          "paragraphs": [
+            "Do not use this site. Get medical help if your pain started with an injury such as a fall, a twist, or landing badly, or if you have burning, tingling, or numbness in your foot.",
+            "Also get medical help for pain and swelling in several joints or long morning back stiffness, or a history of cancer. This site is not for people under 18."
+          ]
+        }
+      ]
+    }
+  ]
+}
