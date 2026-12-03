@@ -39,6 +39,7 @@ content/
     media/         notes on the placeholder drawings (files in apps/web/public/media/placeholders/)
     pages.md       public educational pages and where each part comes from
   neck/            same layout, filled step by step (D-91)
+  lower-back/      same layout, filled step by step (D-91)
 ```
 
 One file per knowledge item. The file name is the item's key, for example `tests/<key>.md`.
