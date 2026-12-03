@@ -130,7 +130,7 @@ First survey for the neck, the second region in D-91. Same reuse rules and prior
 
 | Source | Covers | License | Status |
 |---|---|---|---|
-| `kashfi-2019-neck-exercise-protocol`: Kashfi P, Karimi N, Peolsson A, Rahnama L. *Deep neck muscle-specific training versus general exercises in chronic non-specific neck pain: protocol for an RCT.* BMC Musculoskelet Disord 2019;20:540. doi:10.1186/s12891-019-2880-x. PMC6857347 | Named specific and general neck exercises in tables, with dose (sets, repetitions, days per week, weekly progression) | **CC BY 4.0** | Candidate. Full text freely readable (PMC) |
+| `kashfi-2019-neck-exercise-protocol`: Kashfi P, Karimi N, Peolsson A, Rahnama L. *Deep neck muscle-specific training versus general exercises in chronic non-specific neck pain: protocol for an RCT.* BMC Musculoskelet Disord 2019;20:540. doi:10.1186/s12891-019-2880-x. PMC6857347 | Named specific and general neck exercises in tables, with dose (sets, repetitions, days per week, weekly progression) | **CC BY 4.0** | **Accepted** for neck exercises. Full text read 2026-12-03 (PMC): participants, both exercise tables, dose, and progression rule. Protocol only; trial results not read |
 | Swiss office-worker neck exercise protocol, BMC Musculoskelet Disord 2020. doi:10.1186/s12891-020-03388-x | Workplace program with neck exercise | Likely CC BY (BMC); not confirmed | Not read; the publisher page needs a login for automated access |
 
 ### Notes
