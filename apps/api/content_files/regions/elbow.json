@@ -1,0 +1,298 @@
+{
+  "region": {
+    "key": "elbow",
+    "name": "Elbow"
+  },
+  "otherRegions": [],
+  "assessmentVersion": "0.1.0",
+  "knowledgeVersion": "0.1.0",
+  "maxTests": 3,
+  "painLocations": [
+    {
+      "key": "elbow-outer",
+      "label": "Outside of the elbow"
+    },
+    {
+      "key": "elbow-inner",
+      "label": "Inside of the elbow"
+    }
+  ],
+  "media": [],
+  "safetyQuestions": [
+    {
+      "key": "recent-injury",
+      "text": "Did your elbow pain start with an injury, such as a fall, a blow, or a sudden heavy lift?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "hot-swollen-elbow",
+      "text": "Is your elbow hot, red, and quickly getting more swollen, or do you have a fever?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "cannot-move-elbow",
+      "text": "Are you unable to bend or straighten your elbow?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "nerve-symptoms",
+      "text": "Do you have numbness, tingling, or weakness in your hand or fingers, or pain spreading from your neck down the arm?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "age-under-18",
+      "text": "Are you under 18?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "lateral-elbow-tendinopathy",
+      "displayName": "Pain on the outside of the elbow",
+      "clinicalName": "Lateral elbow tendinopathy (tennis elbow)",
+      "description": "Your answers fit pain on the outside of the elbow, often called tennis elbow, where the forearm muscles that lift the wrist attach. It is common, especially with repeated gripping or lifting. Strengthening exercises for these muscles usually help, but it can take months to settle. Changing the activities that set it off helps too. This is not a diagnosis. (Draft, not reviewed by a professional.)",
+      "minTests": 2
+    }
+  ],
+  "tests": [
+    {
+      "key": "elbow-resisted-wrist-lift",
+      "title": "Lifting the wrist against resistance",
+      "instructions": "1. Hold the painful arm straight out in front of you, palm down, and make a loose fist.\n2. Put the other hand on the back of the fist.\n3. Try to lift the back of the hand upward while the other hand stops it from moving, for a few seconds.\n4. Stop if the pain becomes strong.\n\nDid you feel pain on the outside of the elbow?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "elbow-press",
+      "title": "Pressing on the outside of the elbow",
+      "instructions": "1. Bend the painful elbow and rest the forearm on a table.\n2. With two fingers of the other hand, press firmly on the bony point on the outside of the elbow, then just below it.\n3. Stop if the pain becomes strong.\n\nDid you feel pain on the outside of the elbow?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "elbow-wrist-stretch",
+      "title": "Stretching the wrist down",
+      "instructions": "1. Hold the painful arm straight out in front of you, palm down.\n2. With the other hand, gently bend the wrist down and hold for a few seconds.\n3. Stop if the pain becomes strong.\n\nDid you feel pain on the outside of the elbow?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    }
+  ],
+  "rules": [
+    {
+      "key": "elbow-rule-e1",
+      "test": "elbow-press",
+      "observation": "pain",
+      "condition": "lateral-elbow-tendinopathy",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "elbow-rule-e2",
+      "test": "elbow-resisted-wrist-lift",
+      "observation": "pain",
+      "condition": "lateral-elbow-tendinopathy",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "elbow-rule-e3",
+      "test": "elbow-wrist-stretch",
+      "observation": "pain",
+      "condition": "lateral-elbow-tendinopathy",
+      "direction": "supports",
+      "painLocation": null
+    }
+  ],
+  "locationLinks": [
+    {
+      "key": "elbow-outer-lateral-elbow-tendinopathy",
+      "location": "elbow-outer",
+      "condition": "lateral-elbow-tendinopathy"
+    }
+  ],
+  "alternativeLinks": [],
+  "exercises": [
+    {
+      "key": "elbow-isometric-wrist-lift",
+      "conditions": [
+        "lateral-elbow-tendinopathy"
+      ],
+      "title": "Holding the wrist up against resistance",
+      "instructions": "1. Sit with the forearm resting on a table, palm down, hand over the edge.\n2. Put the other hand on the back of the hand.\n3. Push the back of the hand up into the other hand without moving it. Hold, then relax.\n\nUse a strength or weight that does not make the pain worse.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 1,
+      "sets": 3,
+      "repetitions": "15",
+      "frequency": ""
+    },
+    {
+      "key": "elbow-wrist-lowering",
+      "conditions": [
+        "lateral-elbow-tendinopathy"
+      ],
+      "title": "Slow wrist lowering",
+      "instructions": "1. Sit with the forearm resting on a table, palm down, hand over the edge, holding a light object such as a small water bottle.\n2. Use the other hand to lift the hand up.\n3. Slowly lower the hand down on its own, over a few seconds.\n\nUse a strength or weight that does not make the pain worse.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 2,
+      "sets": 3,
+      "repetitions": "15",
+      "frequency": ""
+    }
+  ],
+  "resultTexts": {
+    "elsewhere": {
+      "title": "The pain may come from somewhere else",
+      "text": "Your answers do not clearly match an elbow problem. (Draft, not reviewed by a professional.)"
+    },
+    "inconclusive": {
+      "title": "No clear pattern",
+      "text": "Your answers do not clearly match the elbow problem this assessment covers. A professional can examine your elbow. (Draft, not reviewed by a professional.)"
+    },
+    "multiple": {
+      "title": "More than one possibility",
+      "text": "Your answers fit more than one kind of elbow problem. A professional can tell them apart. (Draft, not reviewed by a professional.)"
+    },
+    "safety_stop": {
+      "title": "Please see a professional first",
+      "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
+    }
+  },
+  "pages": [
+    {
+      "key": "lateral-elbow-tendinopathy",
+      "condition": "lateral-elbow-tendinopathy",
+      "title": "Pain on the outside of the elbow",
+      "summary": "Tennis elbow: pain where the forearm muscles attach on the outside of the elbow, the kind of elbow pain Rehavelis looks at. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "Pain at the bony point on the outside of the elbow, or just below it, where the muscles that lift the wrist attach. Pressing there, lifting the wrist against resistance, or gripping can bring it on, and grip may feel weaker."
+          ]
+        },
+        {
+          "heading": "Who gets it",
+          "paragraphs": [
+            "It is one of the most common causes of elbow pain, most often in the dominant arm between ages 35 and 55, and in people whose work or sport involves a lot of gripping, wrist movement, or lifting."
+          ]
+        },
+        {
+          "heading": "How it usually goes",
+          "paragraphs": [
+            "Some people recover quickly, but for many it lasts months; more than half of people who see a doctor still have symptoms after a year. It can come back, especially if the same activities continue."
+          ]
+        },
+        {
+          "heading": "What helps",
+          "paragraphs": [
+            "Guidelines recommend strengthening exercises for the forearm muscles that lift the wrist, at a load that does not make the pain worse, over 6 to 12 weeks. Changing how you do the activities that set it off can help too."
+          ]
+        },
+        {
+          "heading": "What else it can be",
+          "paragraphs": [
+            "Pain from the neck, trapped nerves near the elbow, and joint problems can feel similar. A professional can tell them apart."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "elbow",
+      "condition": null,
+      "title": "Elbow pain",
+      "summary": "What Rehavelis covers about elbow pain, and when to get medical help first. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What this site covers",
+          "paragraphs": [
+            "Rehavelis looks at elbow pain from the muscles and tendons around the elbow, such as pain linked to work, sport, or repeated gripping. It does not give a diagnosis and does not replace a professional."
+          ]
+        },
+        {
+          "heading": "Common kinds of elbow pain",
+          "paragraphs": [
+            "Pain on the outside of the elbow (tennis elbow) is the most common, followed by pain on the inside of the elbow. Other causes include swelling at the back of the elbow, trapped nerves, and injuries.",
+            "Rehavelis looks only at pain on the outside of the elbow. For the other kinds, see a professional."
+          ]
+        },
+        {
+          "heading": "When to get medical help first",
+          "paragraphs": [
+            "Do not use this site. Get medical help if your elbow pain started with an injury, if your elbow is hot, red, and quickly getting more swollen, if you have a fever, or if you cannot bend or straighten your elbow.",
+            "Also get medical help for numbness, tingling, or weakness in your hand, pain spreading from your neck down the arm, or a history of cancer. This site is not for people under 18."
+          ]
+        }
+      ]
+    }
+  ]
+}

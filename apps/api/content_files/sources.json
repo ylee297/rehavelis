@@ -301,5 +301,25 @@
     "reuse": "attribution",
     "licenseNote": "CC BY 4.0",
     "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "lucado-2022-jospt-lateral-elbow-pain",
+    "citation": "Lucado AM, Day JM, Vincent JI, et al. Lateral Elbow Pain and Muscle Function Impairments: Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health. J Orthop Sports Phys Ther. 2022;52(12):CPG1-CPG111.",
+    "sourceType": "guideline",
+    "year": 2022,
+    "doi": "10.2519/jospt.2022.0302",
+    "reuse": "facts_only",
+    "licenseNote": "© 2022 AHUEPT, AOPT, APTA, and JOSPT; reproduction allowed for educational purposes.",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "swisher-2026-afp-elbow-pain",
+    "citation": "Swisher J, Burbank K, Goldman JT. Elbow Pain in Adults: Evaluation and Differential Diagnosis. Am Fam Physician. 2026;114(5):469-483.",
+    "sourceType": "reference",
+    "year": 2026,
+    "url": "https://www.aafp.org/afp/2026/1100/elbow-pain",
+    "reuse": "facts_only",
+    "licenseNote": "© AAFP; personal use only.",
+    "accessedOn": "2026-12-03"
   }
 ]
