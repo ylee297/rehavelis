@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ANATOMY_CANVAS } from "@/features/body-map/anatomy/male-shapes";
 import { AnatomyArtwork } from "@/features/body-map/figure";
+import { allMapShapes } from "@/features/regions";
 import { publicContent } from "@/shared/api/public-content";
 import { focusRing, primaryButton } from "@/shared/ui/styles";
 
@@ -49,7 +50,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         {/* The figure on its stage, as in the assessment (D-64, D-65). Decorative here. */}
         <div aria-hidden="true" className="rounded-xl bg-stage px-3 pb-4 pt-3 sm:px-5">
           <svg viewBox={`0 20 ${ANATOMY_CANVAS} ${ANATOMY_CANVAS - 40}`} className="w-full">
-            <AnatomyArtwork views={["front", "back"]} />
+            <AnatomyArtwork views={["front", "back"]} only={new Set(allMapShapes())} />
           </svg>
           <div className="grid grid-cols-2 text-center text-sm text-on-stage">
             <span>Front</span>

@@ -26,6 +26,11 @@ function matches(shape: AnatomyShape, match: ShapeMatch[]) {
   );
 }
 
+/** Map shapes of every region the web app can draw, offered or not (landing page artwork). */
+export function allMapShapes(): AnatomyShape[] {
+  return anatomyShapes.filter((shape) => CONFIGS.some((config) => matches(shape, config.map)));
+}
+
 /** Shapes of a region on the whole-body map. */
 export function mapShapes(key: string): AnatomyShape[] {
   const config = regionConfig(key);

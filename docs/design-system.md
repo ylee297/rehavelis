@@ -139,6 +139,7 @@ Icons: one outline icon set drawn as inline SVG (no icon dependency unless appro
 ## 9. Body map and pain areas (D-23, D-63 to D-65, D-69)
 
 - The figure always sits on `--stage`. Front and back views side by side (D-64); on narrow screens they stay side by side at reduced size, never in a carousel.
+- Only body parts with assessment content show muscle detail; the rest of the body is a plain outline on the stage (owner, 2026-12-03). Detail appears for a part as soon as its region has data. Tapping the plain outline shows "This part of the body is not covered yet." The same rule applies to the closer view (only the region's pain areas) and to the decorative figure on the home page (all regions the app can draw).
 - Selectable regions use `--figure-fill-selectable`; other muscles use `--figure-fill`. Hover and focus: `--on-stage` 2 px outline. Selected: `--accent` fill and a 2 px `--on-stage` outline, plus the region name in text below the figure ("Selected: shoulder").
 - Labels name places, never muscles (FR-BM-6).
 

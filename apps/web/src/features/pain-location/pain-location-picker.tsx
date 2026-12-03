@@ -61,7 +61,11 @@ export function PainLocationPicker({ region, locations, onBack, onContinue }: Pr
           aria-label={`${region.label}, ${title.toLowerCase()} view`}
           className="w-full max-w-[300px] select-none"
         >
-          <AnatomyArtwork views={[view]} />
+          {/* Only this region's pain areas show detail; the rest is outline. */}
+          <AnatomyArtwork
+            views={[view]}
+            only={new Set(available.flatMap((entry) => entry.byView[view]))}
+          />
           {available.filter((entry) => entry.byView[view].length > 0).map((entry) => {
             const { area } = entry;
             const isPrimary = firstViewOf(entry) === view;

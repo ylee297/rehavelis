@@ -39,10 +39,18 @@ interface ArtworkProps {
   strokeWidth?: number;
   /** Shapes drawn in the lighter "can be chosen" fill. */
   selectable?: Set<AnatomyShape>;
+  /**
+   * When given, only the body outline and these shapes are drawn. Parts of the
+   * body without assessment content then show as a plain outline, so muscle
+   * detail appears only where the app has data.
+   */
+  only?: Set<AnatomyShape>;
 }
 
-export function AnatomyArtwork({ views, strokeWidth = 1.5, selectable }: ArtworkProps) {
-  const shapes = anatomyShapes.filter((s) => views.includes(s.view));
+export function AnatomyArtwork({ views, strokeWidth = 1.5, selectable, only }: ArtworkProps) {
+  const shapes = anatomyShapes.filter(
+    (s) => views.includes(s.view) && (s.kind === "silhouette" || !only || only.has(s)),
+  );
 
   return (
     <g aria-hidden="true" pointerEvents="none">
