@@ -172,3 +172,33 @@ Checked and not used: an F1000Research protocol (Islam et al., 11:1352, CC BY 4.
    - **Which conditions.** The 2012 JOSPT classification has four groups, like the neck. Low back pain with mobility deficits is the closest match to the neck choice. Many guidelines (NICE, WHO) instead treat "non-specific low back pain" as one group.
    - **Leg pain.** Pain spreading down the leg (sciatica, radiating pain) could be handled like arm symptoms for the neck: a safety question that sends users to a professional.
    - **Exercise source.** A CC BY trial protocol still has to be found.
+
+## Knee (D-91)
+
+First survey for the knee, the fourth region in D-91. Same reuse rules and priority as above. Contains **no clinical content** yet.
+
+- **Status:** Draft, 2026-12-03. Waiting for the project owner's review.
+- **Caution:** Details come from search results, abstracts, and publisher pages. Full texts were not read unless stated.
+
+### Guidelines and reviews
+
+| Source | Covers (from abstract or summary) | License | Status |
+|---|---|---|---|
+| `willy-2019-jospt-patellofemoral-pain`: Willy RW, Hoglund LT, Barton CJ, et al. *Patellofemoral Pain: Clinical Practice Guidelines Linked to the ICF From the Academy of Orthopaedic Physical Therapy of the APTA.* JOSPT 2019;49(9):CPG1-CPG95. doi:10.2519/jospt.2019.0302. PMID 31475628 | Diagnosis, classification, examination, and interventions for patellofemoral pain; favours exercise therapy; no evidence for passive treatments alone | © JOSPT. Facts only | **Candidate, main source for patellofemoral pain.** Full text not reachable by automated download (jospt.org 403, orthopt.org 404); the owner may need to provide a copy, or it can be read in a browser |
+| `bunt-2018-afp-knee-pain`: Bunt CW, Jonas CE, Chang JG. *Knee Pain in Adults and Adolescents: The Initial Evaluation.* Am Fam Physician 2018;98(9):576-585. PMID 30325638 | Initial evaluation of knee pain: urgent causes, differential diagnosis by location (Table 1), Ottawa knee rule (grade A) | © AAFP; personal use only. Facts only | **Accepted** for safety screening and common causes. Read 2026-12-03 (about two thirds verbatim, the rest as a summary): urgent referral after trauma with severe pain, immediate swelling, instability, or inability to bear weight; fever, swelling, and redness with limited movement (possible joint infection); a knee locked in flexion; acute atraumatic pain (infection, gout); in adolescents, pain at rest or at night (possible tumour) and hip problems referring to the knee. Table 1: patellofemoral pain (anterior pain, worse with prolonged sitting and stairs) and knee osteoarthritis (age over 50, stiffness when starting to move, pain with weight bearing, crepitus) |
+| `storari-2025-medicina-red-flag-definitions`: Storari L, Piai J, Zitti M, et al. *Standardized Definition of Red Flags in Musculoskeletal Care: A Comprehensive Review of Clinical Practice Guidelines.* Medicina 2025;61(6):1002. doi:10.3390/medicina61061002. PMC12195327 | How red flags are defined in musculoskeletal guidelines (14 documents); knee entries only from a hip and knee osteoarthritis guideline | **CC BY 4.0** | Candidate, corroborating. Knee entries (warm, swollen, red knee; severe locking) seen only in a summary, not verified |
+| NICE NG226. *Osteoarthritis in over 16s: diagnosis and management.* 2022 | Clinical diagnosis of osteoarthritis without imaging; therapeutic exercise as core treatment; weight loss | © NICE. Facts only | Candidate for knee osteoarthritis. The page refused automated access (403) |
+| Crossley KM, et al. *2016 Patellofemoral pain consensus statement from the 4th International Patellofemoral Pain Research Retreat.* Br J Sports Med 2016 | Consensus on terminology, assessment, and exercise for patellofemoral pain | Not confirmed (likely CC BY-NC). Facts only | Candidate, corroborating. Not read |
+
+### Exercise programs from trials
+
+| Source | Covers | License | Status |
+|---|---|---|---|
+| `hong-2023-bmc-pfp-home-exercise`: Hong QM, Wang HN, Liu XH, Zhou WQ, Zhang X, Luo XB. *Home-based exercise program and health education in patients with patellofemoral pain: a randomized controlled trial.* BMC Musculoskelet Disord 2023;24:896. doi:10.1186/s12891-023-07027-z | Six-week home program for patellofemoral pain, Table 1: hamstring stretch, bridge with deep abdominal contraction, standing balance on a cushion, side-lying hip abduction, clam with a band, calf raises, knee extension exercises, single-leg wall squat (0 to 60 degrees); doses; pain rule (reduce when pain exceeds 20 of 100 mm). Ages 18 to 40, anterior knee pain over 4 weeks without injury; results: less pain and better function than education alone | **CC BY 4.0** | **Accepted** for knee exercises. Full text read 2026-12-03 (PDF from the publisher) |
+
+### Notes
+
+1. No knee-specific review of red flags was found, unlike for the neck (Feller 2024) and lower back (Verhagen 2016). The safety questions would rest on a clinical review (Bunt 2018) and general musculoskeletal red flags.
+2. Decisions needed from the owner before the next step:
+   - **Which condition.** Patellofemoral pain (pain at the front of the knee with stairs, squatting, and sitting; younger and active people) fits D-88 best and has a CC BY home exercise program. Knee osteoarthritis is very common in people over about 50 and has exercise as core treatment, but it is recognised mainly from age and history rather than movement tests.
+   - **Main guideline access.** The JOSPT patellofemoral pain guideline could not be downloaded automatically.
