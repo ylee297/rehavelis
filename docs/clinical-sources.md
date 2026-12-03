@@ -214,3 +214,15 @@ Survey for the elbow, the fifth region in D-91. Same reuse rules as above. Statu
 | `swisher-2026-afp-elbow-pain`: Swisher J, Burbank K, Goldman JT. *Elbow Pain in Adults: Evaluation and Differential Diagnosis.* Am Fam Physician 2026;114(5):469-483 | Red flags for elbow pain; lateral elbow tendinopathy as the most common specific diagnosis; SORT recommendations | © AAFP; personal use only. Facts only | **Accepted** for red flags. Abstract, introduction, and SORT table read 2026-12-03; the body is paywalled. Red flags: fever or systemic illness, rapidly progressive swelling or redness, pain out of proportion to examination, inability to move the elbow, neurovascular compromise, progressive neurologic deficits, high-energy trauma |
 
 No CC BY trial protocol with a home exercise program was found. The exercises are taken from the guideline's exercise section (facts only, our own descriptions).
+
+## Hip (D-91)
+
+Survey for the hip, the sixth region in D-91. Same reuse rules as above. Status: draft, 2026-12-03. Choices made by Claude Code's recommendation, accepted in advance by the owner.
+
+| Source | Covers | License | Status |
+|---|---|---|---|
+| `mellor-2016-bmc-leap-protocol`: Mellor R, Grimaldi A, Wajswelner H, et al. *Exercise and load modification versus corticosteroid injection versus 'wait and see' for persistent gluteus medius/minimus tendinopathy (the LEAP trial): a protocol for a randomised clinical trial.* BMC Musculoskelet Disord 2016;17:196. doi:10.1186/s12891-016-1043-6 | Gluteal tendinopathy: background (prevalence, women 40 to 60, sleep disturbance, compression as a cause), selection criteria and clinical tests (palpation, single leg stance, FADER, FABER, adduction), home exercise program with doses (Table 3), pain rules | **CC BY 4.0** | **Accepted, main source.** Full text read 2026-12-03 (publisher PDF) |
+| `grimaldi-2017-bjsm-gluteal-tendinopathy-tests`: Grimaldi A, Mellor R, Nicolson P, et al. *Utility of clinical tests to diagnose MRI-confirmed gluteal tendinopathy in patients presenting with lateral hip pain.* Br J Sports Med 2017;51(6):519-524. PMID 27633027 | Accuracy of clinical tests against MRI in 65 people: pain within 30 s of single leg stance (specificity 100%, positive likelihood ratio about 12); no pain on palpation (sensitivity 80%) helps rule it out | © BMJ. Facts only | **Accepted** for tests, from the abstract only (read via search results 2026-12-03) |
+| `wilson-2014-afp-hip-pain`: Wilson JJ, Furukawa M. *Evaluation of the Patient with Hip Pain.* Am Fam Physician 2014;89(1):27-34 | Red flags: fever, malaise, night sweats, weight loss, night pain, intravenous drug use, history of cancer, immunosuppression (tumour, infection); severe pain and inability to walk after a fall (fracture); spinal pain referred to the lateral hip and buttock | © AAFP. Facts only | **Accepted** for red flags, from search result excerpts only (2026-12-03); the full text was not read |
+
+Not found: a guideline for greater trochanteric pain syndrome. The JOSPT hip guidelines (hip osteoarthritis 2017; nonarthritic hip joint pain 2014) cover groin and joint pain, which is not assessed here.
