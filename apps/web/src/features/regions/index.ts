@@ -1,4 +1,5 @@
-import { maleShapes, type AnatomyShape, type AnatomyView } from "@/features/body-map/anatomy/male-shapes";
+import { anatomyShapes, type AnatomyShape, type AnatomyView } from "@/features/body-map/anatomy/shapes";
+import { neck } from "./neck";
 import { shoulder } from "./shoulder";
 import type { RegionConfig, ShapeMatch } from "./types";
 
@@ -6,7 +7,7 @@ export type { RegionConfig } from "./types";
 
 // Regions the web app can draw (D-87, D-91). A region appears only when the
 // backend offers it and it is listed here.
-const CONFIGS: RegionConfig[] = [shoulder];
+const CONFIGS: RegionConfig[] = [neck, shoulder];
 
 export function regionConfig(key: string): RegionConfig | undefined {
   return CONFIGS.find((config) => config.key === key);
@@ -22,15 +23,17 @@ function matches(shape: AnatomyShape, match: ShapeMatch[]) {
 /** Shapes of a region on the whole-body map. */
 export function mapShapes(key: string): AnatomyShape[] {
   const config = regionConfig(key);
-  return config ? maleShapes.filter((shape) => matches(shape, config.map)) : [];
+  return config ? anatomyShapes.filter((shape) => matches(shape, config.map)) : [];
 }
 
 /** Shapes of one pain area in one view of the region's closer view. */
 export function painAreaShapes(config: RegionConfig, areaKey: string, view: AnatomyView) {
   const area = config.painAreas.find((a) => a.key === areaKey);
   if (!area) return [];
-  return maleShapes.filter(
+  return anatomyShapes.filter(
     (shape) =>
-      shape.view === view && shape.side === config.closerView.side[view] && matches(shape, area.match),
+      shape.view === view &&
+      (config.closerView.side[view] === "both" || shape.side === config.closerView.side[view]) &&
+      matches(shape, area.match),
   );
 }

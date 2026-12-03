@@ -5,7 +5,7 @@
 // layer drawn by the body map and the pain location picker.
 // Users select body regions, never individual muscles (FR-BM-6).
 
-import { maleShapes, type AnatomyShape, type AnatomyView } from "./anatomy/male-shapes";
+import { anatomyShapes, type AnatomyShape, type AnatomyView } from "./anatomy/shapes";
 
 export type FigureView = AnatomyView;
 
@@ -42,7 +42,7 @@ interface ArtworkProps {
 }
 
 export function AnatomyArtwork({ views, strokeWidth = 1.5, selectable }: ArtworkProps) {
-  const shapes = maleShapes.filter((s) => views.includes(s.view));
+  const shapes = anatomyShapes.filter((s) => views.includes(s.view));
 
   return (
     <g aria-hidden="true" pointerEvents="none">

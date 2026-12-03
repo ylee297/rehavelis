@@ -27,10 +27,13 @@ export interface RegionConfig {
   key: string;
   /** Shapes that form the region on the whole-body map, both sides and views. */
   map: ShapeMatch[];
-  /** The closer view: a crop of the artwork per view and which body side it shows. */
+  /**
+   * The closer view: a crop of the artwork per view and which body side it
+   * shows. "both" shows both sides and the shapes on the midline (the neck).
+   */
   closerView: {
     crops: Record<AnatomyView, Crop>;
-    side: Record<AnatomyView, "left" | "right">;
+    side: Record<AnatomyView, "left" | "right" | "both">;
   };
   /**
    * Shapes for each pain location in the closer view. PENDING CLINICAL REVIEW:
