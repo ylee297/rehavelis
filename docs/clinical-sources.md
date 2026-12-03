@@ -203,3 +203,14 @@ First survey for the knee, the fourth region in D-91. Same reuse rules and prior
 2. Decisions needed from the owner before the next step:
    - **Which condition.** Patellofemoral pain (pain at the front of the knee with stairs, squatting, and sitting; younger and active people) fits D-88 best and has a CC BY home exercise program. Knee osteoarthritis is very common in people over about 50 and has exercise as core treatment, but it is recognised mainly from age and history rather than movement tests.
    - **Main guideline access.** The JOSPT patellofemoral pain guideline could not be downloaded automatically.
+
+## Elbow (D-91)
+
+Survey for the elbow, the fifth region in D-91. Same reuse rules as above. Status: draft, 2026-12-03. Choices made by Claude Code's recommendation, accepted in advance by the owner ("proceed as recommended until all regions are done", 2026-12-03).
+
+| Source | Covers | License | Status |
+|---|---|---|---|
+| `lucado-2022-jospt-lateral-elbow-pain`: Lucado AM, Day JM, Vincent JI, et al. *Lateral Elbow Pain and Muscle Function Impairments: Clinical Practice Guidelines.* JOSPT 2022;52(12):CPG1-CPG111. doi:10.2519/jospt.2022.0302 | Lateral elbow tendinopathy: incidence, course, diagnosis (pain at the lateral epicondyle with palpation, resisted wrist or middle finger extension, and stretch; Tables 5 to 7), differential diagnosis, interventions with grades, exercise dosing | © 2022 AHUEPT, AOPT, APTA, and JOSPT; reproduction allowed for educational purposes. Facts only | **Accepted, main source.** Text extracted from the orthopt.org PDF 2026-12-03; summary of recommendations, prevalence, clinical course, diagnosis, differential diagnosis, and the therapeutic exercise section read |
+| `swisher-2026-afp-elbow-pain`: Swisher J, Burbank K, Goldman JT. *Elbow Pain in Adults: Evaluation and Differential Diagnosis.* Am Fam Physician 2026;114(5):469-483 | Red flags for elbow pain; lateral elbow tendinopathy as the most common specific diagnosis; SORT recommendations | © AAFP; personal use only. Facts only | **Accepted** for red flags. Abstract, introduction, and SORT table read 2026-12-03; the body is paywalled. Red flags: fever or systemic illness, rapidly progressive swelling or redness, pain out of proportion to examination, inability to move the elbow, neurovascular compromise, progressive neurologic deficits, high-energy trauma |
+
+No CC BY trial protocol with a home exercise program was found. The exercises are taken from the guideline's exercise section (facts only, our own descriptions).
