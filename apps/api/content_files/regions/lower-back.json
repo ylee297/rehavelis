@@ -1,0 +1,340 @@
+{
+  "region": {
+    "key": "lower-back",
+    "name": "Lower back"
+  },
+  "otherRegions": [],
+  "assessmentVersion": "0.1.0",
+  "knowledgeVersion": "0.1.0",
+  "maxTests": 3,
+  "painLocations": [
+    {
+      "key": "lower-back-middle",
+      "label": "Low back, middle"
+    },
+    {
+      "key": "lower-back-side",
+      "label": "Low back, one side"
+    },
+    {
+      "key": "lower-back-buttock",
+      "label": "Buttock"
+    }
+  ],
+  "media": [],
+  "safetyQuestions": [
+    {
+      "key": "recent-injury",
+      "text": "Did your back pain start with an injury, such as a fall, a blow, or a car accident?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "cauda-equina-signs",
+      "text": "Do you have numbness around your bottom or genitals, new problems controlling your bladder or bowel, or weakness or numbness in both legs?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "leg-symptoms",
+      "text": "Does pain, tingling, or numbness spread from your back down your leg, below the knee?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "infection-signs",
+      "text": "Do you have a fever, or have you had an infection recently, for example of the skin or urine?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "steroid-use",
+      "text": "Have you taken steroid tablets for a long time, or do you take medicines that weaken your immune system?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "multiple-joints",
+      "text": "Do you have pain and swelling in several joints, or back stiffness that lasts more than an hour in the morning?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "weight-loss",
+      "text": "Have you lost weight recently without trying?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "age-under-18",
+      "text": "Are you under 18?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "low-back-pain-mobility-deficits",
+      "displayName": "Low back pain with limited movement",
+      "clinicalName": "Low back pain with mobility deficits",
+      "description": "Your answers fit low back pain that limits how far you can move your back. This kind of back pain is common, and its exact source is usually not known. It often gets better with movement and exercise, and staying active helps. Back pain can come back, so keep exercising once it feels better. If it does not improve within about a month, see a health professional. This is not a diagnosis. (Draft, not reviewed by a professional.)",
+      "minTests": 2
+    }
+  ],
+  "tests": [
+    {
+      "key": "back-bend-forward-range",
+      "title": "Bending forward",
+      "instructions": "1. Stand with your feet hip-width apart and your knees straight but not locked.\n2. Slowly bend forward, sliding your hands down the front of your legs, as far as you comfortably can.\n3. Slowly come back up.\n4. Stop if the pain becomes strong, or if pain, tingling, or numbness spreads down your leg.\n\nHow did the movement feel? Count only your usual back pain, not a light stretch.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "back-side-bend-range",
+      "title": "Bending to the side",
+      "instructions": "1. Stand with your feet hip-width apart and your arms by your sides.\n2. Slowly bend to the right, sliding your right hand down the side of your leg, as far as you comfortably can. Come back to the middle.\n3. Do the same to the left.\n4. Stop if the pain becomes strong, or if pain, tingling, or numbness spreads down your leg.\n\nHow did the movement feel? Count only your usual back pain, not a light stretch.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "back-bend-backward-range",
+      "title": "Bending backward",
+      "instructions": "1. Stand with your feet hip-width apart and your hands on your lower back or hips.\n2. Slowly lean backward, as far as you comfortably can. Look forward, not up.\n3. Slowly come back to standing upright.\n4. Stop if the pain becomes strong, or if pain, tingling, or numbness spreads down your leg.\n\nHow did the movement feel? Count only your usual back pain, not a light stretch.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    }
+  ],
+  "rules": [
+    {
+      "key": "lower-back-rule-l1",
+      "test": "back-bend-forward-range",
+      "observation": "cannot_move_fully",
+      "condition": "low-back-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "lower-back-rule-l2",
+      "test": "back-bend-forward-range",
+      "observation": "pain",
+      "condition": "low-back-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "lower-back-rule-l3",
+      "test": "back-bend-backward-range",
+      "observation": "cannot_move_fully",
+      "condition": "low-back-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "lower-back-rule-l4",
+      "test": "back-bend-backward-range",
+      "observation": "pain",
+      "condition": "low-back-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "lower-back-rule-l5",
+      "test": "back-side-bend-range",
+      "observation": "cannot_move_fully",
+      "condition": "low-back-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "lower-back-rule-l6",
+      "test": "back-side-bend-range",
+      "observation": "pain",
+      "condition": "low-back-pain-mobility-deficits",
+      "direction": "supports",
+      "painLocation": null
+    }
+  ],
+  "locationLinks": [
+    {
+      "key": "lower-back-middle-low-back-pain-mobility-deficits",
+      "location": "lower-back-middle",
+      "condition": "low-back-pain-mobility-deficits"
+    },
+    {
+      "key": "lower-back-side-low-back-pain-mobility-deficits",
+      "location": "lower-back-side",
+      "condition": "low-back-pain-mobility-deficits"
+    },
+    {
+      "key": "lower-back-buttock-low-back-pain-mobility-deficits",
+      "location": "lower-back-buttock",
+      "condition": "low-back-pain-mobility-deficits"
+    }
+  ],
+  "alternativeLinks": [],
+  "exercises": [
+    {
+      "key": "back-knees-to-chest",
+      "conditions": [
+        "low-back-pain-mobility-deficits"
+      ],
+      "title": "Knees-to-chest stretch",
+      "instructions": "1. Lie on your back with your knees bent and feet flat.\n2. Bring one knee, then the other, toward your chest and hold them with your hands.\n3. Gently pull your knees closer until you feel a stretch in your low back. Hold.\n4. Let your feet down one at a time.\n\nMove only within a comfortable range. Stop an exercise that makes your usual back pain clearly worse.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 1,
+      "sets": 3,
+      "repetitions": "",
+      "frequency": "Twice a week",
+      "holdSeconds": 30
+    },
+    {
+      "key": "back-deep-abdominal-activation",
+      "conditions": [
+        "low-back-pain-mobility-deficits"
+      ],
+      "title": "Deep abdominal tightening lying down",
+      "instructions": "1. Lie on your back with your knees bent and feet flat.\n2. Breathe normally. Gently draw your lower belly in, below the belly button, without moving your back or holding your breath.\n3. Hold for a few seconds, then relax.\n\nMove only within a comfortable range. Stop an exercise that makes your usual back pain clearly worse.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 2,
+      "sets": 2,
+      "repetitions": "10",
+      "frequency": "Twice a week"
+    },
+    {
+      "key": "back-bridge",
+      "conditions": [
+        "low-back-pain-mobility-deficits"
+      ],
+      "title": "Bridge",
+      "instructions": "1. Lie on your back with your knees bent, feet flat and hip-width apart, arms by your sides.\n2. Lift your hips until your body makes a straight line from shoulders to knees.\n3. Lower your hips slowly.\n\nMove only within a comfortable range. Stop an exercise that makes your usual back pain clearly worse.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 3,
+      "sets": 3,
+      "repetitions": "10",
+      "frequency": "3 days a week"
+    }
+  ],
+  "resultTexts": {
+    "elsewhere": {
+      "title": "The pain may come from somewhere else",
+      "text": "Your answers do not clearly match a low back problem. (Draft, not reviewed by a professional.)"
+    },
+    "inconclusive": {
+      "title": "No clear pattern",
+      "text": "Your answers do not clearly match the low back problem this assessment covers. A professional can examine your back. (Draft, not reviewed by a professional.)"
+    },
+    "multiple": {
+      "title": "More than one possibility",
+      "text": "Your answers fit more than one kind of low back problem. A professional can tell them apart. (Draft, not reviewed by a professional.)"
+    },
+    "safety_stop": {
+      "title": "Please see a professional first",
+      "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
+    }
+  },
+  "pages": []
+}

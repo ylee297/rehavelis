@@ -93,7 +93,7 @@ def test_published_page_cannot_be_edited(seeded):
 
 def test_sources_list_every_source(seeded):
     sources = Client().get("/api/v1/public/sources").json()
-    assert len(sources) == EvidenceSource.objects.count() == 20
+    assert len(sources) == EvidenceSource.objects.count() == 25
     gismervik = next(s for s in sources if s["key"] == "gismervik-2017-shoulder-tests")
     assert gismervik["licenseNote"] == "CC BY 4.0"
     assert gismervik["reuse"] == "attribution"

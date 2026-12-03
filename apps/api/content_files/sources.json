@@ -207,5 +207,58 @@
     "reuse": "attribution",
     "licenseNote": "CC BY 4.0",
     "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "verhagen-2016-esj-lbp-red-flags",
+    "citation": "Verhagen AP, Downie A, Popal N, Maher C, Koes BW. Red flags presented in current low back pain guidelines: a review. Eur Spine J. 2016;25:2788-2802.",
+    "sourceType": "systematic_review",
+    "year": 2016,
+    "doi": "10.1007/s00586-016-4684-0",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "delitto-2012-jospt-low-back-pain",
+    "citation": "Delitto A, George SZ, Van Dillen L, et al. Low Back Pain: Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability, and Health from the Orthopaedic Section of the American Physical Therapy Association. J Orthop Sports Phys Ther. 2012;42(4):A1-A57.",
+    "sourceType": "guideline",
+    "year": 2012,
+    "pmid": "22466247",
+    "pmcid": "PMC4893951",
+    "reuse": "facts_only",
+    "licenseNote": "© JOSPT. Read in the PMC author manuscript.",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "george-2021-jospt-low-back-pain",
+    "citation": "George SZ, Fritz JM, Silfies SP, et al. Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021. J Orthop Sports Phys Ther. 2021;51(11):CPG1-CPG60.",
+    "sourceType": "guideline",
+    "year": 2021,
+    "doi": "10.2519/jospt.2021.0304",
+    "reuse": "facts_only",
+    "licenseNote": "© 2021 AOPT, APTA, and JOSPT; reproduction allowed for educational purposes.",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "magalhaes-2013-bmc-lbp-exercise-protocol",
+    "citation": "Magalhães MO, França FJR, Burke TN, et al. Efficacy of graded activity versus supervised exercises in patients with chronic non-specific low back pain: protocol of a randomised controlled trial. BMC Musculoskelet Disord. 2013;14:36.",
+    "sourceType": "study",
+    "year": 2013,
+    "doi": "10.1186/1471-2474-14-36",
+    "pmcid": "PMC3626692",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 2.0",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "feng-2025-jpr-lbp-exercise-protocol",
+    "citation": "Feng Y, Jia C, Liu H, et al. Effect of Telemedicine-Supported Structured Exercise Program in Patients with Chronic Low Back Pain: Study Protocol for a Randomized Controlled Trial. J Pain Res. 2025;18:2809-2822.",
+    "sourceType": "study",
+    "year": 2025,
+    "doi": "10.2147/JPR.S518072",
+    "pmcid": "PMC12153955",
+    "reuse": "facts_only",
+    "licenseNote": "CC BY-NC 4.0",
+    "accessedOn": "2026-12-03"
   }
 ]
