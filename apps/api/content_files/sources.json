@@ -321,5 +321,35 @@
     "reuse": "facts_only",
     "licenseNote": "© AAFP; personal use only.",
     "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "mellor-2016-bmc-leap-protocol",
+    "citation": "Mellor R, Grimaldi A, Wajswelner H, et al. Exercise and load modification versus corticosteroid injection versus 'wait and see' for persistent gluteus medius/minimus tendinopathy (the LEAP trial): a protocol for a randomised clinical trial. BMC Musculoskelet Disord. 2016;17:196.",
+    "sourceType": "study",
+    "year": 2016,
+    "doi": "10.1186/s12891-016-1043-6",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "grimaldi-2017-bjsm-gluteal-tendinopathy-tests",
+    "citation": "Grimaldi A, Mellor R, Nicolson P, et al. Utility of clinical tests to diagnose MRI-confirmed gluteal tendinopathy in patients presenting with lateral hip pain. Br J Sports Med. 2017;51(6):519-524.",
+    "sourceType": "study",
+    "year": 2017,
+    "pmid": "27633027",
+    "reuse": "facts_only",
+    "licenseNote": "© BMJ. Abstract only.",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "wilson-2014-afp-hip-pain",
+    "citation": "Wilson JJ, Furukawa M. Evaluation of the Patient with Hip Pain. Am Fam Physician. 2014;89(1):27-34.",
+    "sourceType": "reference",
+    "year": 2014,
+    "url": "https://www.aafp.org/pubs/afp/issues/2014/0101/p27.html",
+    "reuse": "facts_only",
+    "licenseNote": "© AAFP; personal use only.",
+    "accessedOn": "2026-12-03"
   }
 ]

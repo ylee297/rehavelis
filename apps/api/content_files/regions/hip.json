@@ -1,0 +1,301 @@
+{
+  "region": {
+    "key": "hip",
+    "name": "Hip"
+  },
+  "otherRegions": [],
+  "assessmentVersion": "0.1.0",
+  "knowledgeVersion": "0.1.0",
+  "maxTests": 3,
+  "painLocations": [
+    {
+      "key": "hip-outer",
+      "label": "Outside of the hip"
+    },
+    {
+      "key": "hip-groin",
+      "label": "Groin"
+    }
+  ],
+  "media": [],
+  "safetyQuestions": [
+    {
+      "key": "recent-injury",
+      "text": "Did your hip pain start with an injury, such as a fall or a blow?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "sudden-pain-fever",
+      "text": "Did the pain come on suddenly without an injury and make it hard to put weight on the leg, or do you have a fever?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "back-leg-symptoms",
+      "text": "Does your pain spread from your back, or spread down the leg below the knee with tingling or numbness?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "age-under-18",
+      "text": "Are you under 18?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "greater-trochanteric-pain",
+      "displayName": "Pain on the outside of the hip",
+      "clinicalName": "Greater trochanteric pain syndrome (gluteal tendinopathy)",
+      "description": "Your answers fit pain on the outside of the hip, which usually comes from the tendons of the buttock muscles where they attach to the bony point of the hip. It is common, especially in women over 40. Strengthening the hip muscles and avoiding positions that press on the tendons, such as crossing your legs or lying on that side, usually help. This is not a diagnosis. (Draft, not reviewed by a professional.)",
+      "minTests": 2
+    }
+  ],
+  "tests": [
+    {
+      "key": "hip-press",
+      "title": "Pressing on the outside of the hip",
+      "instructions": "1. Lie on your back or stand.\n2. Find the bony point on the outside of the hip, about a hand's width below the top of the pelvis, and press firmly on it and around it with your fingers.\n3. Stop if the pain becomes strong.\n\nDid you feel your usual pain on the outside of the hip?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "hip-single-leg-stand",
+      "title": "Standing on one leg for 30 seconds",
+      "instructions": "1. Stand next to a wall or counter, touching it lightly with one finger for balance.\n2. Lift the other foot off the floor and stand on the painful leg for up to 30 seconds.\n3. Stop if the pain becomes strong.\n\nDid you feel your usual pain on the outside of the hip?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "hip-push-out",
+      "title": "Pushing the knee outward",
+      "instructions": "1. Stand side-on to a wall with the painful leg next to it, knee touching the wall.\n2. Push the outside of the knee into the wall, without moving, for 5 to 10 seconds.\n3. Stop if the pain becomes strong.\n\nDid you feel your usual pain on the outside of the hip?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    }
+  ],
+  "rules": [
+    {
+      "key": "hip-rule-h1",
+      "test": "hip-single-leg-stand",
+      "observation": "pain",
+      "condition": "greater-trochanteric-pain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "hip-rule-h2",
+      "test": "hip-press",
+      "observation": "pain",
+      "condition": "greater-trochanteric-pain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "hip-rule-h3",
+      "test": "hip-press",
+      "observation": "no_pain",
+      "condition": "greater-trochanteric-pain",
+      "direction": "weakens",
+      "painLocation": null
+    },
+    {
+      "key": "hip-rule-h4",
+      "test": "hip-push-out",
+      "observation": "pain",
+      "condition": "greater-trochanteric-pain",
+      "direction": "supports",
+      "painLocation": null
+    }
+  ],
+  "locationLinks": [
+    {
+      "key": "hip-outer-greater-trochanteric-pain",
+      "location": "hip-outer",
+      "condition": "greater-trochanteric-pain"
+    }
+  ],
+  "alternativeLinks": [],
+  "exercises": [
+    {
+      "key": "hip-static-abduction",
+      "conditions": [
+        "greater-trochanteric-pain"
+      ],
+      "title": "Pushing the legs outward without moving",
+      "instructions": "1. Lie on your back with your legs straight and a belt or band around both thighs above the knees.\n2. Gently push both knees outward against the belt, without moving, and hold.\n3. Relax.\n\nExercises should not increase the pain on the outside of the hip. If an exercise hurts more than about 5 out of 10, or the pain is worse that night or the next morning, do less.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 1,
+      "sets": 2,
+      "repetitions": "10",
+      "frequency": "Twice a day",
+      "holdSeconds": 10
+    },
+    {
+      "key": "hip-bridge",
+      "conditions": [
+        "greater-trochanteric-pain"
+      ],
+      "title": "Bridge",
+      "instructions": "1. Lie on your back with your knees bent, feet flat and hip-width apart.\n2. Lift your hips until your body makes a straight line from shoulders to knees, without letting the knees fall in or out.\n3. Lower slowly.\n\nExercises should not increase the pain on the outside of the hip. If an exercise hurts more than about 5 out of 10, or the pain is worse that night or the next morning, do less.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 2,
+      "sets": 1,
+      "repetitions": "10",
+      "frequency": "Every day"
+    },
+    {
+      "key": "hip-squat",
+      "conditions": [
+        "greater-trochanteric-pain"
+      ],
+      "title": "Double-leg squat",
+      "instructions": "1. Stand with your feet hip-width apart, weight even on both legs.\n2. Slowly bend your hips and knees as if sitting back onto a chair, keeping the knees in line with the feet and the pelvis level.\n3. Slowly stand up.\n\nExercises should not increase the pain on the outside of the hip. If an exercise hurts more than about 5 out of 10, or the pain is worse that night or the next morning, do less.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 3,
+      "sets": 1,
+      "repetitions": "10",
+      "frequency": "Every day"
+    }
+  ],
+  "resultTexts": {
+    "elsewhere": {
+      "title": "The pain may come from somewhere else",
+      "text": "Your answers do not clearly match a hip problem. (Draft, not reviewed by a professional.)"
+    },
+    "inconclusive": {
+      "title": "No clear pattern",
+      "text": "Your answers do not clearly match the hip problem this assessment covers. A professional can examine your hip. (Draft, not reviewed by a professional.)"
+    },
+    "multiple": {
+      "title": "More than one possibility",
+      "text": "Your answers fit more than one kind of hip problem. A professional can tell them apart. (Draft, not reviewed by a professional.)"
+    },
+    "safety_stop": {
+      "title": "Please see a professional first",
+      "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
+    }
+  },
+  "pages": [
+    {
+      "key": "greater-trochanteric-pain",
+      "condition": "greater-trochanteric-pain",
+      "title": "Pain on the outside of the hip",
+      "summary": "Pain at the bony point on the outside of the hip, usually from the buttock muscle tendons, the kind of hip pain Rehavelis looks at. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "Pain at or around the bony point on the outside of the hip, which is tender to press. It used to be called trochanteric bursitis, but the main problem is usually in the tendons of the buttock muscles that attach there."
+          ]
+        },
+        {
+          "heading": "Who gets it",
+          "paragraphs": [
+            "Pain on the outside of the hip is common, affecting 10% to 25% of people in some studies, and is more frequent in women aged 40 to 60. It usually starts gradually."
+          ]
+        },
+        {
+          "heading": "How it affects people",
+          "paragraphs": [
+            "Lying on the painful side often disturbs sleep, and walking and stairs can hurt, so people tend to do less."
+          ]
+        },
+        {
+          "heading": "What helps",
+          "paragraphs": [
+            "Strengthening the hip muscles that move the leg outward, done gradually, together with avoiding positions that squeeze the tendons against the bone, such as crossing your legs, standing with your hip pushed out to one side, or lying on the painful side."
+          ]
+        },
+        {
+          "heading": "What else it can be",
+          "paragraphs": [
+            "Pain from the lower back can be felt on the outside of the hip and in the buttock, and pain in the groin usually comes from the hip joint itself. A professional can tell them apart."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hip",
+      "condition": null,
+      "title": "Hip pain",
+      "summary": "What Rehavelis covers about hip pain, and when to get medical help first. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What this site covers",
+          "paragraphs": [
+            "Rehavelis looks at hip pain from the muscles and tendons around the hip. It does not give a diagnosis and does not replace a professional."
+          ]
+        },
+        {
+          "heading": "Common kinds of hip pain",
+          "paragraphs": [
+            "Where the pain is gives a clue: pain on the outside of the hip usually comes from the tendons there, pain in the groin from the hip joint, and pain at the back of the hip often from the lower back.",
+            "Rehavelis looks only at pain on the outside of the hip. For the other kinds, see a professional."
+          ]
+        },
+        {
+          "heading": "When to get medical help first",
+          "paragraphs": [
+            "Do not use this site. Get medical help if your hip pain started with an injury such as a fall, if pain came on suddenly without an injury and makes it hard to put weight on the leg, or if you have a fever.",
+            "Also get medical help if pain spreads from your back or down the leg below the knee with tingling or numbness, or if you have a history of cancer. This site is not for people under 18."
+          ]
+        }
+      ]
+    }
+  ]
+}
