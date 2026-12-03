@@ -15,7 +15,7 @@ What the app uses is written from these notes into `apps/api/content_files/` (D-
 
 The notes are **not** what the application uses. The assessment engine reads only reviewed, published content from PostgreSQL. A note never changes the product by itself.
 
-For the professional review, the notes of each region are summarised in one document: [shoulder/review-package.md](shoulder/review-package.md) and [neck/review-package.md](neck/review-package.md). Keep them in step with the notes.
+For the professional review, the notes of each region are summarised in one document: [shoulder/review-package.md](shoulder/review-package.md), [neck/review-package.md](neck/review-package.md), and [lower-back/review-package.md](lower-back/review-package.md). Keep them in step with the notes.
 
 ## Rules
 
