@@ -1,0 +1,273 @@
+{
+  "region": {
+    "key": "wrist-hand",
+    "name": "Wrist and hand"
+  },
+  "otherRegions": [],
+  "assessmentVersion": "0.1.0",
+  "knowledgeVersion": "0.1.0",
+  "maxTests": 3,
+  "painLocations": [
+    {
+      "key": "wrist-thumb-side",
+      "label": "Thumb side of the wrist"
+    },
+    {
+      "key": "wrist-hand-other",
+      "label": "Other part of the wrist or hand"
+    }
+  ],
+  "media": [],
+  "safetyQuestions": [
+    {
+      "key": "recent-injury",
+      "text": "Did your pain start with an injury, such as a fall onto your hand?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "nerve-symptoms",
+      "text": "Do you have numbness or tingling in your hand or fingers?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "inflammatory-signs",
+      "text": "Is your wrist hot and swollen, do you have a fever, or do you have pain and swelling in several joints?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "age-under-18",
+      "text": "Are you under 18?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "de-quervain",
+      "displayName": "Pain on the thumb side of the wrist",
+      "clinicalName": "De Quervain tenosynovitis",
+      "description": "Your answers fit pain on the thumb side of the wrist, often called de Quervain tenosynovitis, where the thumb tendons pass over the wrist. It is common, especially in women and in new parents, and with repeated thumb use. Resting the thumb from the movements that hurt, a thumb splint, and gentle exercises can help; a professional can offer an injection if it does not settle. This is not a diagnosis. (Draft, not reviewed by a professional.)",
+      "minTests": 2
+    }
+  ],
+  "tests": [
+    {
+      "key": "wrist-thumb-lift",
+      "title": "Lifting the thumb with the wrist bent",
+      "instructions": "1. Bend the painful wrist forward (palm toward the forearm).\n2. Put the index finger of the other hand against the outside of the thumb.\n3. Try to move the thumb away from the hand against the finger, for a few seconds.\n4. Stop if the pain becomes strong.\n\nDid you feel pain on the thumb side of the wrist?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "wrist-fist-bend",
+      "title": "Fist over the thumb, wrist bent down",
+      "instructions": "1. Hold the painful hand out, thumb up.\n2. Fold the thumb into the palm and close the fingers over it.\n3. Gently bend the wrist down toward the little finger side.\n4. Stop if the pain becomes strong.\n\nDid you feel pain on the thumb side of the wrist?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "wrist-press",
+      "title": "Pressing on the thumb side of the wrist",
+      "instructions": "1. Rest the painful forearm on a table, thumb up.\n2. With the other hand, press on the bony bump on the thumb side of the wrist, just above the base of the thumb.\n3. Stop if the pain becomes strong.\n\nDid you feel pain on the thumb side of the wrist?\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    }
+  ],
+  "rules": [
+    {
+      "key": "wrist-rule-w1",
+      "test": "wrist-fist-bend",
+      "observation": "pain",
+      "condition": "de-quervain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "wrist-rule-w2",
+      "test": "wrist-thumb-lift",
+      "observation": "pain",
+      "condition": "de-quervain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "wrist-rule-w3",
+      "test": "wrist-press",
+      "observation": "pain",
+      "condition": "de-quervain",
+      "direction": "supports",
+      "painLocation": null
+    }
+  ],
+  "locationLinks": [
+    {
+      "key": "wrist-thumb-side-de-quervain",
+      "location": "wrist-thumb-side",
+      "condition": "de-quervain"
+    }
+  ],
+  "alternativeLinks": [],
+  "exercises": [
+    {
+      "key": "wrist-thumb-isometric",
+      "conditions": [
+        "de-quervain"
+      ],
+      "title": "Pressing the thumb outward without moving",
+      "instructions": "1. Rest the painful forearm on a table, thumb up.\n2. Put the fingers of the other hand against the outside of the thumb.\n3. Gently press the thumb outward into the fingers, without moving it, and hold for a few seconds. Relax.\n\nStay within a comfortable range.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 1,
+      "sets": null,
+      "repetitions": "",
+      "frequency": ""
+    },
+    {
+      "key": "wrist-thumb-glide",
+      "conditions": [
+        "de-quervain"
+      ],
+      "title": "Gentle thumb movements",
+      "instructions": "1. Rest the painful forearm on a table, thumb up.\n2. Slowly move the thumb away from the hand and back, then across the palm and back.\n\nStay within a comfortable range.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 2,
+      "sets": null,
+      "repetitions": "",
+      "frequency": ""
+    }
+  ],
+  "resultTexts": {
+    "elsewhere": {
+      "title": "The pain may come from somewhere else",
+      "text": "Your answers do not clearly match a wrist or hand problem. (Draft, not reviewed by a professional.)"
+    },
+    "inconclusive": {
+      "title": "No clear pattern",
+      "text": "Your answers do not clearly match the wrist problem this assessment covers. A professional can examine your wrist and hand. (Draft, not reviewed by a professional.)"
+    },
+    "multiple": {
+      "title": "More than one possibility",
+      "text": "Your answers fit more than one kind of wrist problem. A professional can tell them apart. (Draft, not reviewed by a professional.)"
+    },
+    "safety_stop": {
+      "title": "Please see a professional first",
+      "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
+    }
+  },
+  "pages": [
+    {
+      "key": "de-quervain",
+      "condition": "de-quervain",
+      "title": "Pain on the thumb side of the wrist",
+      "summary": "De Quervain tenosynovitis: pain where the thumb tendons pass over the wrist, the kind of wrist pain Rehavelis looks at. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "Pain at the base of the thumb and the thumb side of the wrist, where the tendons that move the thumb pass over the wrist bone. Moving the thumb hurts and the area is tender."
+          ]
+        },
+        {
+          "heading": "Who gets it",
+          "paragraphs": [
+            "It is about three times more common in women, most often between 30 and 50, and is more common during pregnancy and after giving birth, for example from lifting a baby. Repeated thumb and wrist use, such as typing, gardening, or using tools, plays a part. It often starts without a clear cause."
+          ]
+        },
+        {
+          "heading": "What helps",
+          "paragraphs": [
+            "A thumb splint, anti-inflammatory medicine, and hand therapy with gentle exercises can help. If it does not settle, a professional can offer a steroid injection, which often works; surgery is for the few in whom nothing else has helped."
+          ]
+        },
+        {
+          "heading": "What else it can be",
+          "paragraphs": [
+            "Arthritis at the base of the thumb, a broken wrist bone after a fall, a ganglion cyst, and nerve problems such as carpal tunnel syndrome can cause pain nearby. A professional can tell them apart."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wrist-hand",
+      "condition": null,
+      "title": "Wrist and hand pain",
+      "summary": "What Rehavelis covers about wrist and hand pain, and when to get medical help first. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What this site covers",
+          "paragraphs": [
+            "Rehavelis looks at wrist pain from the tendons around the wrist, such as pain linked to repeated hand use. It does not give a diagnosis and does not replace a professional."
+          ]
+        },
+        {
+          "heading": "Common kinds of wrist and hand pain",
+          "paragraphs": [
+            "Wrist pain can follow an injury, such as a fall onto the hand, or come on gradually from tendons, nerves (for example carpal tunnel syndrome), or joints.",
+            "Rehavelis looks only at pain on the thumb side of the wrist from the thumb tendons. For the other kinds, see a professional."
+          ]
+        },
+        {
+          "heading": "When to get medical help first",
+          "paragraphs": [
+            "Do not use this site. Get medical help if your pain started with an injury such as a fall onto your hand, or if you have numbness or tingling in your hand or fingers.",
+            "Also get medical help for a hot, swollen wrist, a fever, pain and swelling in several joints, or a history of cancer. This site is not for people under 18."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -381,5 +381,26 @@
     "reuse": "attribution",
     "licenseNote": "CC BY 4.0",
     "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "shehab-2013-afp-wrist-pain",
+    "citation": "Shehab RS, Mirabelli MH. Evaluation and Diagnosis of Wrist Pain: A Case-Based Approach. Am Fam Physician. 2013;87(8):568-573.",
+    "sourceType": "reference",
+    "year": 2013,
+    "url": "https://www.aafp.org/pubs/afp/issues/2013/0415/p568.html",
+    "reuse": "facts_only",
+    "licenseNote": "© AAFP; personal use only.",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "fakoya-2023-cureus-de-quervain",
+    "citation": "Fakoya AO, Tarzian M, Sabater EL, Burgos DM, Maldonado Marty GI. De Quervain's Disease: A Discourse on Etiology, Diagnosis, and Treatment. Cureus. 2023;15(4):e38079.",
+    "sourceType": "reference",
+    "year": 2023,
+    "doi": "10.7759/cureus.38079",
+    "pmcid": "PMC10208847",
+    "reuse": "attribution",
+    "licenseNote": "CC BY",
+    "accessedOn": "2026-12-03"
   }
 ]

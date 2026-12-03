@@ -7,12 +7,13 @@ import { lowerBack } from "./lower-back";
 import { neck } from "./neck";
 import { shoulder } from "./shoulder";
 import type { RegionConfig, ShapeMatch } from "./types";
+import { wristHand } from "./wrist-hand";
 
 export type { RegionConfig } from "./types";
 
 // Regions the web app can draw (D-87, D-91). A region appears only when the
 // backend offers it and it is listed here.
-const CONFIGS: RegionConfig[] = [neck, shoulder, elbow, lowerBack, hip, knee, ankleFoot];
+const CONFIGS: RegionConfig[] = [neck, shoulder, elbow, wristHand, lowerBack, hip, knee, ankleFoot];
 
 export function regionConfig(key: string): RegionConfig | undefined {
   return CONFIGS.find((config) => config.key === key);
