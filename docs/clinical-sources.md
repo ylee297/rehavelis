@@ -137,3 +137,33 @@ First survey for the neck, the second region in D-91. Same reuse rules and prior
 
 1. The safety review above reports that guidelines disagree on neck red flags and that most red flags rest on expert opinion. The neck safety questions will need the reviewer's attention (T-06).
 2. Of the four JOSPT categories, only neck pain with mobility deficits clearly fits D-88 (muscle and tendon problems from exercise, posture, and work). Whiplash is already stopped by the injury question; radiating arm pain and headache need an owner decision.
+
+## Lower back (D-91)
+
+First survey for the lower back, the third region in D-91. Same reuse rules and priority as above. Contains **no clinical content** yet.
+
+- **Status:** Draft, 2026-12-03. Waiting for the project owner's review.
+- **Caution:** Details come from search results, abstracts, and publisher pages. Full texts were not read unless stated.
+
+### Guidelines and reviews
+
+| Source | Covers (from abstract or summary) | License | Status |
+|---|---|---|---|
+| `george-2021-jospt-low-back-pain`: George SZ, Fritz JM, Silfies SP, et al. *Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021.* JOSPT 2021;51(11):CPG1-CPG60. doi:10.2519/jospt.2021.0304 | Physical therapy interventions for acute and chronic low back pain, including exercise; grades A to C | © JOSPT and AOPT; reuse terms not yet checked. Facts only | **Candidate, main source.** Full-text PDF freely available from orthopt.org (downloaded 2026-12-03, not yet read) |
+| `delitto-2012-jospt-low-back-pain`: Delitto A, George SZ, Van Dillen L, et al. *Low Back Pain.* JOSPT 2012;42(4):A1-A57. PMID 22466247, PMC4893951 | Earlier version; classification into low back pain with mobility deficits, with movement coordination impairments, with related (referred) leg pain, and with radiating pain; examination | © JOSPT. Facts only | Candidate for the classification and examination, which the 2021 revision (interventions only) may not repeat. Free on PMC |
+| `verhagen-2016-esj-lbp-red-flags`: Verhagen AP, Downie A, Popal N, Maher C, Koes BW. *Red flags presented in current low back pain guidelines: a review.* Eur Spine J 2016;25:2788-2802. doi:10.1007/s00586-016-4684-0 | 16 guidelines, 46 red flags for cancer, fracture, cauda equina syndrome, and infection; little agreement and little accuracy evidence | **CC BY 4.0** | **Accepted** for safety screening. Full text read 2026-12-03, including Tables 1 to 3 (red flags per guideline). Named by most guidelines: history of cancer (all), unexplained weight loss (all but three), major trauma, steroid or immunosuppressant use, fever (12), intravenous drug use (11), saddle numbness and bladder problems (9 each, cauda equina) |
+| `finucane-2020-jospt-spinal-red-flags`: Finucane LM, Downie A, Mercer C, et al. *International Framework for Red Flags for Potential Serious Spinal Pathologies.* JOSPT 2020;50(7):350-372. doi:10.2519/jospt.2020.9971 | IFOMPT framework: cauda equina syndrome, fracture, malignancy, infection; red flags as a reasoning tool, not a checklist | © JOSPT. Facts only | Candidate, corroborating. A repository copy was blocked for automated download |
+| WHO. *Guideline for non-surgical management of chronic primary low back pain in adults in primary and community care settings.* 2023. ISBN 9789240081789 | Chronic primary low back pain: recommended and not recommended treatments, including exercise programmes | CC BY-NC-SA 3.0 IGO. Facts only (share-alike) | Candidate, corroborating |
+| NICE NG59. *Low back pain and sciatica in over 16s: assessment and management.* 2016, updated 2020 | Assessment and management; exercise matched to the person; group exercise | © NICE; reuse terms not checked. Facts only | Optional, corroborating |
+
+### Exercise programs from trials
+
+No source yet. The search found trial protocols for home exercise in chronic low back pain, but none was confirmed to describe its exercises and doses under CC BY. Candidates to check: an F1000Research multicentre protocol with an exercise booklet (f1000research.com/articles/11-1352), and a Trials protocol for home rehabilitation (PMC10680338). A BMJ Open protocol (Farragher et al.) is CC BY-NC, so facts only.
+
+### Notes
+
+1. As for the neck, red flags differ between guidelines and rest mostly on consensus (Verhagen 2016). The lower back adds cauda equina signs (saddle numbness, new bladder or bowel problems, weakness or numbness in both legs), which D-91 names as part of safety screening.
+2. Decisions needed from the owner before the next step:
+   - **Which conditions.** The 2012 JOSPT classification has four groups, like the neck. Low back pain with mobility deficits is the closest match to the neck choice. Many guidelines (NICE, WHO) instead treat "non-specific low back pain" as one group.
+   - **Leg pain.** Pain spreading down the leg (sciatica, radiating pain) could be handled like arm symptoms for the neck: a safety question that sends users to a professional.
+   - **Exercise source.** A CC BY trial protocol still has to be found.
