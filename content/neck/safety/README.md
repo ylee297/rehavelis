@@ -11,7 +11,7 @@ Main sources: `blanpied-2017-jospt-neck-pain` (read in the official Chinese tran
 | [recent-injury](recent-injury.md) | Pain started with an injury | yes (new wording) | Yes |
 | [infection-signs](infection-signs.md) | Fever or recent infection | yes (new wording) | Yes |
 | [spinal-cord-signs](spinal-cord-signs.md) | Clumsy hands, unsteady walking, bladder or bowel problems | new | Yes |
-| [stroke-like-symptoms](stroke-like-symptoms.md) | Sudden severe headache, trouble seeing or speaking, confusion, one-sided weakness | new | Yes, with the emergency text (D-94) |
+| [stroke-like-symptoms](stroke-like-symptoms.md) | Sudden severe headache, trouble seeing or speaking, confusion, one-sided weakness | new | Yes |
 | [arm-symptoms](arm-symptoms.md) | Pain, tingling, or numbness down the arm | new | Yes (to a professional, owner 2026-12-02) |
 | [multiple-joints](multiple-joints.md) | Several painful or swollen joints | yes | Yes |
 | [age-under-18](age-under-18.md) | Child or adolescent | yes | Yes |
@@ -30,6 +30,6 @@ Not proposed, with the reason:
 ## Questions for the reviewer (all items)
 
 1. **Self-report.** The sources describe red flags for a clinician's examination. Can a user answer each question reliably?
-2. **Urgency.** `stroke-like-symptoms` stops with a separate emergency text (D-94); the others use the usual stop text. Is any other item urgent enough for the emergency text (for example bladder or bowel problems)?
+2. **Urgency.** All items use the one safety stop text (D-56, D-94), including `stroke-like-symptoms`, which sources treat as needing urgent care. Is the general "get urgent care if severe" sentence enough?
 3. **"Not sure" answers.** Same question as for the shoulder.
 4. **Order.** The draft order follows urgency: injury, stroke-like symptoms, spinal cord signs, arm symptoms, infection, several joints, weight loss, age.

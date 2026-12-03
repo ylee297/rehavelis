@@ -639,7 +639,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   | Two or more supported | All shown as possibilities, with professional guidance | Not shown (D-54) |
   | None supported, and an alternative source link applies | Possible pain from elsewhere, with the related region recommended | Not shown |
   | None supported | Inconclusive | Not shown |
-  | Stopped for a safety concern | Professional care guidance; urgent-care guidance for items marked as emergencies (D-94) | Not shown |
+  | Stopped for a safety concern | Professional care guidance | Not shown |
   | Stopped by the user | No result | Not shown |
 
   If one condition is supported and an alternative source link also applies, the condition result and its rehabilitation come first, then the related region is recommended (D-44).
@@ -1128,14 +1128,13 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Unchanged:** D-23, D-63 to D-65, D-69. T-23 (detailed screens) stays open; screens are redesigned one at a time with the owner.
 - **Reason:** A consistent, accessible look built on the owner's brand colors.
 
-### D-94: Emergency safety stops and the neck safety questions
+### D-94: Neck safety questions; no separate emergency stop text
 
-- **Status:** Confirmed. Date: 2026-12-02. Owner accepted the recommendations.
+- **Status:** Confirmed. Date: 2026-12-02. Owner's decision.
 - **Decision:**
-  - A safety question can be marked as an emergency. Its stop shows a separate text (result text `emergency`, for example "get urgent care") instead of the usual safety stop text. The API shape is unchanged: still `safety_stop` with `message` and `guidance` (D-70).
-  - Stored as an optional value on the existing safety rule (`params.urgency = "emergency"`, D-57) and as `stopUrgency` in the region content file. The `emergency` result text is required only when such a question exists.
-  - Neck (draft, [content/neck/safety/](../content/neck/safety/README.md)): the question on stroke-like symptoms is the first emergency item. Weight loss without trying is asked as a safety question; the cancer notice of D-88 stays as well.
-- **Reason:** Signs of a torn neck artery or a brain problem need emergency care, not a doctor's appointment; one stop text could not say both (D-56).
+  - Neck (draft, [content/neck/safety/](../content/neck/safety/README.md)): weight loss without trying is asked as a safety question; the cancer notice of D-88 stays as well.
+  - **No separate emergency stop text in the MVP.** Every safety stop uses the one safety stop text (D-56), which already says to get urgent care when symptoms are severe or getting worse quickly. A separate emergency text was built the same day and removed again (owner: the app is for light use and does not go that deep).
+- **Reason:** Keep the app simple (D-88).
 
 ---
 
