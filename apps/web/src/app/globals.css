@@ -2,12 +2,14 @@
 
 /* Design tokens (docs/design-system.md, D-93). Components use these, never raw hex. */
 :root {
-  --surface: #ffffff;
-  --surface-subtle: #f3f6f5;
-  --ink: #17201f;
-  --ink-muted: #5a6b69;
+  /* Brand colors (BRAND.md): Mist page, white raised surfaces, Ink text, Soft Blush highlight. */
+  --surface: #f6f8f7;
+  --surface-raised: #ffffff;
+  --surface-subtle: #ecf1ef;
+  --ink: #10201f;
+  --ink-muted: #536462;
   --line: #d5dedc;
-  --line-strong: #7a8f8c;
+  --line-strong: #728784;
   --primary: #0f4c4a;
   --on-primary: #ffffff;
   --primary-hover: #0a3533;
@@ -18,7 +20,8 @@
   --figure-fill-selectable: #8e8b87;
   /* Coral marks only the user's selection and current step. Never white text on it. */
   --accent: #f2785c;
-  --on-accent: #17201f;
+  --on-accent: #10201f;
+  --accent-subtle: #fbede7;
   --accent-text: #b8432a;
   --danger: #b42318;
   --danger-subtle: #fdecea;
@@ -27,6 +30,7 @@
 
 @theme inline {
   --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-surface-subtle: var(--surface-subtle);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
@@ -42,10 +46,12 @@
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-accent-text: var(--accent-text);
+  --color-accent-subtle: var(--accent-subtle);
   --color-danger: var(--danger);
   --color-danger-subtle: var(--danger-subtle);
   --color-success: var(--success);
-  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
 
   /* Type scale (ratio 1.25, base 16 px). */
   --text-display: 2.4375rem;
@@ -65,7 +71,7 @@ html {
 body {
   background: var(--surface);
   color: var(--ink);
-  font-family: var(--font-atkinson), system-ui, sans-serif;
+  font-family: var(--font-manrope), system-ui, sans-serif;
   line-height: 1.625;
 }
 
@@ -73,6 +79,16 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+}
+
+/* Brand: Fraunces 600 for the wordmark and large titles (h1, h2). In the base layer so utilities can override. */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,28 +1,33 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import { SiteFooter, SkipLink } from "@/features/public-pages/site-nav";
 import { isLocale, locales } from "@/shared/i18n/locales";
 import "../globals.css";
 
-// One family for headings and text (D-93): built for legibility.
-const atkinson = Atkinson_Hyperlegible_Next({
-  variable: "--font-atkinson",
+// Brand fonts (BRAND.md, D-93): Fraunces for the wordmark and large titles, Manrope for text.
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  // next/font has no metrics for this family, so it cannot build an adjusted fallback.
-  adjustFontFallback: false,
-  fallback: ["system-ui", "sans-serif"],
+  weight: ["600"],
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  weight: ["500", "700", "800"],
 });
 
 export const metadata: Metadata = {
   title: "Rehavelis",
   description:
     "Visual-first self-assessment for muscle and tendon pain. Not a medical diagnosis.",
+  icons: { icon: "/brand/favicon.svg" },
 };
 
 // Browser UI color matches the page surface (docs/design-system.md).
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f6f8f7",
   colorScheme: "light",
 };
 
@@ -41,7 +46,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${atkinson.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SkipLink />

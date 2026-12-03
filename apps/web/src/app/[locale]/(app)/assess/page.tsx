@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default async function AssessPage({ params }: PageProps<"/[locale]/assess">) {
   const { locale } = await params;
   return (
-    <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10">
+    <main id="main" className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-4 py-10 sm:px-6 lg:py-12">
       <AssessmentFlow locale={locale} />
 
       <p className="text-sm text-ink-muted">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandSymbol } from "@/shared/ui/brand-symbol";
 import { focusRing, quietLink } from "@/shared/ui/styles";
 
 // Skip link: the first focusable element on every page (WCAG 2.4.1, D-93).
@@ -13,14 +14,16 @@ export function SkipLink() {
   );
 }
 
-// The wordmark, used in both headers.
+// The horizontal logo, used in both headers: symbol plus the Fraunces wordmark (BRAND.md).
+// The wordmark is HTML text so it uses the loaded font and is read as the link name.
 export function Wordmark({ locale }: { locale: string }) {
   return (
     <Link
       href={`/${locale}/`}
       translate="no"
-      className={`rounded-sm text-h3 font-bold tracking-tight text-primary ${focusRing}`}
+      className={`flex items-center gap-2 rounded-sm font-display text-[1.625rem] font-semibold leading-none tracking-[-0.01em] text-primary ${focusRing}`}
     >
+      <BrandSymbol className="size-9" />
       Rehavelis
     </Link>
   );

@@ -7,7 +7,7 @@ import type { FieldError } from "@/shared/api/auth-client";
 // the backend (allauth) and are shown under the field they belong to.
 
 const inputClass =
-  "w-full rounded-md border border-line bg-surface px-3 py-2 text-ink " +
+  "min-h-11 w-full rounded-md border-[1.5px] border-line-strong bg-surface-raised px-3 py-2 text-ink " +
   "hover:border-line-strong focus-visible:border-primary focus-visible:outline-2 " +
   "focus-visible:outline-offset-2 focus-visible:outline-primary aria-[invalid=true]:border-danger";
 
@@ -24,7 +24,7 @@ function FieldMessages({ id, messages, hint }: { id: string; messages: string[];
     return hint ? <p id={id} className="text-sm text-ink-muted">{hint}</p> : null;
   }
   return (
-    <div id={id} className="flex flex-col gap-1 text-sm">
+    <div id={id} className="flex flex-col gap-1 text-sm font-medium text-danger">
       {messages.map((m) => (
         <p key={m}>{m}</p>
       ))}
@@ -46,7 +46,7 @@ export function EmailField({
   const id = useId();
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id}>Email</label>
+      <label htmlFor={id} className="font-bold">Email</label>
       <input
         id={id}
         type="email"
@@ -87,7 +87,7 @@ export function PasswordField({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id}>{label}</label>
+        <label htmlFor={id} className="font-bold">{label}</label>
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
@@ -141,7 +141,7 @@ export function AccountScreen({
   return (
     <section className="flex w-full max-w-sm flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-[28px] font-semibold leading-tight">{title}</h1>
+        <h1 className="text-h1 text-primary">{title}</h1>
         {intro && <div className="text-ink-muted">{intro}</div>}
       </header>
       {children}

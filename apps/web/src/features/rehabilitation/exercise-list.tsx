@@ -6,19 +6,22 @@ import type { ExerciseItem } from "@/shared/api/assessment-contract";
 export function ExerciseList({ exercises }: { exercises: ExerciseItem[] }) {
   if (exercises.length === 0) return null;
   return (
-    <section aria-labelledby="exercises-title" className="flex flex-col gap-5 border-t border-line pt-5">
+    <section aria-labelledby="exercises-title" className="flex flex-col gap-6 border-t border-line pt-8">
       <header className="flex flex-col gap-1">
-        <h3 id="exercises-title" className="text-lg font-semibold">
+        <h3 id="exercises-title" className="font-display text-h2 font-semibold text-primary">
           Exercises for this result
         </h3>
         <p className="text-sm text-ink-muted">
           Suggested from your result. Follow each exercise as it is described.
         </p>
       </header>
-      <ol className="flex flex-col gap-8">
+      <ol className="flex flex-col gap-6">
         {exercises.map((exercise) => (
-          <li key={exercise.key} className="flex flex-col gap-3">
-            <h4 className="font-medium">{exercise.title}</h4>
+          <li
+            key={exercise.key}
+            className="flex flex-col gap-4 rounded-xl border border-line bg-surface-raised p-5"
+          >
+            <h4 className="text-h3 font-bold">{exercise.title}</h4>
             <ExerciseMedia exercise={exercise} />
             <Dose exercise={exercise} />
             <p className="whitespace-pre-line">{exercise.instructions}</p>
@@ -39,11 +42,11 @@ function Dose({ exercise }: { exercise: ExerciseItem }) {
   ].filter((row): row is [string, string] => Boolean(row[1]));
   if (rows.length === 0) return null;
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+    <dl className="flex flex-wrap gap-2">
       {rows.map(([label, value]) => (
-        <div key={label} className="contents">
-          <dt className="text-ink-muted">{label}</dt>
-          <dd>{value}</dd>
+        <div key={label} className="flex min-w-32 flex-1 flex-col gap-0.5 rounded-md bg-surface-subtle px-3 py-2">
+          <dt className="text-sm text-ink-muted">{label}</dt>
+          <dd className="font-bold tabular-nums">{value}</dd>
         </div>
       ))}
     </dl>
@@ -71,7 +74,7 @@ function ExerciseMedia({ exercise }: { exercise: ExerciseItem }) {
         src={exercise.imageUrl}
         alt={`${exercise.title}: start and end position`}
         loading="lazy"
-        className="w-full rounded-md border border-line bg-surface"
+        className="w-full rounded-md border border-line bg-surface-raised"
       />
     );
   }

@@ -20,7 +20,7 @@ const steps = [
   },
 ];
 
-// Home page (public, SSG, D-41). Layout and rules: docs/design-system.md § 9.
+// Home page (public, SSG, D-41). Layout and rules: docs/design-system.md § 10.
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   // One overview page per region, from the database at build time (D-90).
@@ -30,7 +30,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <main id="main" className="flex w-full flex-1 flex-col">
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-20">
         <div className="flex flex-col gap-6">
-          <h1 className="text-h1 font-bold text-primary sm:text-display">
+          <h1 className="text-h1 font-semibold text-primary sm:text-display">
             Check your muscle and tendon pain, step by step.
           </h1>
           <p className="max-w-[52ch] text-lg leading-relaxed text-ink-muted">
@@ -60,7 +60,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <section aria-labelledby="how-title" className="border-y border-line bg-surface-subtle">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 lg:py-16">
-          <h2 id="how-title" className="text-h2 font-bold text-primary">
+          <h2 id="how-title" className="text-h2 font-semibold text-primary">
             How it works
           </h2>
           <ol className="grid gap-8 sm:grid-cols-3 sm:gap-6">
@@ -83,7 +83,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[3fr_2fr] lg:gap-16 lg:py-16">
         {overviews.length > 0 && (
           <section aria-labelledby="learn-title" className="flex flex-col gap-4">
-            <h2 id="learn-title" className="text-h2 font-bold text-primary">
+            <h2 id="learn-title" className="text-h2 font-semibold text-primary">
               Learn about common pain
             </h2>
             <ul className="flex flex-col divide-y divide-line border-y border-line">
@@ -108,7 +108,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           aria-labelledby="diagnosis-title"
           className="flex flex-col gap-3 self-start border-l-4 border-primary pl-5"
         >
-          <h2 id="diagnosis-title" className="text-h3 font-bold text-primary">
+          <h2 id="diagnosis-title" className="text-h3 font-semibold text-primary">
             Not a diagnosis
           </h2>
           <p className="text-ink-muted">

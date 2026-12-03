@@ -20,6 +20,7 @@ import {
 import { clearPendingResult } from "@/shared/storage/pending-result";
 import { primaryButton, quietLink } from "@/shared/ui/styles";
 import { ResultSave } from "@/features/saved-results/result-save";
+import { StageProgress } from "./stage-progress";
 import { ErrorPanel, QuestionStep, ResultStep, SafetyStopStep, TestStep } from "./steps";
 
 // Assessment flow (D-70, D-71).
@@ -232,13 +233,26 @@ export function AssessmentFlow({ locale }: { locale: string }) {
     );
   }
 
+  // Which stage label to show (display only).
+  const stage =
+    phase.kind !== "engine"
+      ? 0
+      : phase.step.type === "question"
+        ? 1
+        : phase.step.type === "test"
+          ? 2
+          : 3;
+
   const showsNotice = phase.kind !== "region" && !(phase.kind === "engine" && (phase.step.type === "result" || phase.step.type === "safety_stop"));
 
   return (
     <div className="flex w-full flex-col gap-8">
-      <header className="flex max-w-xl flex-col gap-2">
-        <h1 className="text-[28px] font-semibold leading-tight">{heading.title}</h1>
-        <p className="text-ink-muted">{intro}</p>
+      <header className="flex max-w-xl flex-col gap-6">
+        <StageProgress current={stage} />
+        <div className="flex flex-col gap-2">
+          <h1 className="text-h1 text-primary">{heading.title}</h1>
+          <p className="text-ink-muted">{intro}</p>
+        </div>
       </header>
 
       {failure ? (
@@ -297,7 +311,7 @@ export function AssessmentFlow({ locale }: { locale: string }) {
       )}
 
       {busy && (
-        <p role="status" className="text-sm text-ink-muted">
+        <p role="status" aria-live="polite" className="text-sm text-ink-muted">
           Loading…
         </p>
       )}

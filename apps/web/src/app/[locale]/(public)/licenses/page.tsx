@@ -26,7 +26,7 @@ function SourceList({ sources, showDeed }: { sources: PublicSource[]; showDeed: 
             {source.licenseNote && (
               <span className="block text-sm text-ink-muted">
                 {deed ? (
-                  <a href={deed} className="underline underline-offset-4" rel="noopener noreferrer">
+                  <a href={deed} className="text-primary underline underline-offset-4 hover:text-primary-hover" rel="noopener noreferrer">
                     {source.licenseNote}
                   </a>
                 ) : (
@@ -53,7 +53,7 @@ export default async function Page() {
     >
       {reused.length > 0 && (
         <section className="flex flex-col gap-4">
-          <h2 className="text-xl font-semibold">Adapted under an open license</h2>
+          <h2 className="text-h2 text-primary">Adapted under an open license</h2>
           <p className="leading-relaxed">
             Parts of the content, such as exercise descriptions, are adapted from these
             open-access sources under the license named. The text was shortened and reworded.
@@ -64,7 +64,7 @@ export default async function Page() {
       )}
       {factsOnly.length > 0 && (
         <section className="flex flex-col gap-4">
-          <h2 className="text-xl font-semibold">Used for facts only</h2>
+          <h2 className="text-h2 text-primary">Used for facts only</h2>
           <p className="leading-relaxed">
             From these sources, Rehavelis uses facts only, written in its own words. No text,
             tables, figures, or images are copied. Copyright stays with the authors and
@@ -74,7 +74,7 @@ export default async function Page() {
         </section>
       )}
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">Drawings and videos</h2>
+        <h2 className="text-h2 text-primary">Drawings and videos</h2>
         <p className="leading-relaxed">
           All drawings and videos of movement tests and exercises are made by Rehavelis.
         </p>

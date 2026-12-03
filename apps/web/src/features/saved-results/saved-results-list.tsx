@@ -51,7 +51,7 @@ export function SavedResultsList({ locale }: { locale: string }) {
 
   return (
     <section aria-labelledby="saved-results" className="flex flex-col gap-3">
-      <h2 id="saved-results" className="text-xl font-semibold">
+      <h2 id="saved-results" className="text-h2 text-primary">
         Saved results
       </h2>
 

@@ -17,7 +17,7 @@ export function SourceLink({ source }: { source: PublicSource }) {
     return null;
   }
   return (
-    <a href={href} className="break-all underline underline-offset-4" rel="noopener noreferrer">
+    <a href={href} className="break-all text-primary underline underline-offset-4 hover:text-primary-hover" rel="noopener noreferrer">
       {label}
     </a>
   );

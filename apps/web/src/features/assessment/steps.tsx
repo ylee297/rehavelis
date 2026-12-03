@@ -32,10 +32,10 @@ function OptionList({
       {options.map((option) => (
         <label
           key={option.key}
-          className={`flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary ${
+          className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-4 py-3 font-medium transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary ${
             value === option.key
-              ? "border-primary bg-primary/5"
-              : "border-line hover:border-line-strong"
+              ? "border-2 border-primary bg-accent-subtle"
+              : "border-[1.5px] border-line-strong bg-surface-raised hover:border-primary"
           }`}
         >
           <input
@@ -44,7 +44,7 @@ function OptionList({
             value={option.key}
             checked={value === option.key}
             onChange={() => onChange(option.key)}
-            className="accent-primary"
+            className="size-5 accent-primary"
           />
           {option.label}
         </label>
@@ -63,7 +63,7 @@ export function QuestionStep({ step, busy, onAnswer, onPrevious }: AnswerProps &
   const [value, setValue] = useState<string | null>(null);
   return (
     <section className="flex max-w-xl flex-col gap-5">
-      <p className="text-lg">{step.text}</p>
+      <p className="text-h3 font-bold">{step.text}</p>
       <OptionList name={step.key} options={step.options} value={value} onChange={setValue} />
       <div className="flex items-center gap-5">
         <button type="button" className={primaryButton} disabled={!value || busy} onClick={() => value && onAnswer(value)}>
@@ -81,7 +81,7 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
   const [value, setValue] = useState<string | null>(null);
   return (
     <section className="flex max-w-xl flex-col gap-5">
-      <h2 className="text-xl font-semibold">{step.title}</h2>
+      <h2 className="text-h2 text-primary">{step.title}</h2>
       {step.videoUrl ? (
         <div className="aspect-video w-full">
           <video src={step.videoUrl} controls playsInline className="h-full w-full rounded-md" />
@@ -92,10 +92,10 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
         <img
           src={step.imageUrl}
           alt={`${step.title}: start and end position`}
-          className="w-full rounded-md border border-line bg-surface"
+          className="w-full rounded-md border border-line bg-surface-raised"
         />
       ) : (
-        <div className="flex aspect-video w-full items-center justify-center rounded-md border border-line text-sm text-ink-muted">
+        <div className="flex aspect-video w-full items-center justify-center rounded-md border border-line bg-surface-raised text-sm text-ink-muted">
           Demonstration video comes later.
         </div>
       )}
@@ -118,7 +118,7 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
         </>
       ) : (
         <>
-          <p className="text-sm text-ink-muted">What did you feel?</p>
+          <p className="font-bold">What did you feel?</p>
           <OptionList name={step.key} options={step.options} value={value} onChange={setValue} />
           <div className="flex items-center gap-5">
             <button type="button" className={primaryButton} disabled={!value || busy} onClick={() => value && onAnswer(value)}>
@@ -146,11 +146,11 @@ export function ResultStep({
 }) {
   return (
     <section className="flex max-w-xl flex-col gap-5">
-      <h2 className="text-xl font-semibold">{step.title}</h2>
+      <h2 className="text-h2 text-primary">{step.title}</h2>
       <p className="whitespace-pre-line">{step.summary}</p>
       {step.limitations.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="font-medium">Limits of this result</h3>
+          <h3 className="text-h3 font-bold">Limits of this result</h3>
           <ul className="list-disc pl-5 text-ink-muted">
             {step.limitations.map((l) => (
               <li key={l}>{l}</li>
@@ -159,7 +159,7 @@ export function ResultStep({
         </div>
       )}
       <ExerciseList exercises={step.exercises} />
-      <p className="text-sm text-ink-muted">
+      <p className="border-l-4 border-primary bg-surface-subtle px-5 py-4">
         This is not a medical diagnosis. A professional opinion may still be needed.
       </p>
       {children}
@@ -172,8 +172,8 @@ export function ResultStep({
 
 export function SafetyStopStep({ step, onRestart }: { step: Step<"safety_stop">; onRestart: () => void }) {
   return (
-    <section className="flex max-w-xl flex-col gap-4 rounded-md border border-line bg-surface-subtle p-5">
-      <h2 className="text-xl font-semibold">Please stop here</h2>
+    <section className="flex max-w-xl flex-col gap-4 rounded-xl border border-line bg-surface-raised p-6">
+      <h2 className="text-h2 text-primary">Please stop here</h2>
       <p>{step.message}</p>
       <p>{step.guidance}</p>
       <button type="button" className={quietLink + " self-start"} onClick={onRestart}>
@@ -206,8 +206,13 @@ export function ErrorPanel({
   const restart = apiError?.requiresRestart ?? false;
   const text = apiError ? ERROR_TEXT[apiError.code] : "The assessment service is not available.";
   return (
-    <section role="alert" className="flex max-w-xl flex-col gap-4">
-      <p>{text}</p>
+    <section role="alert" className="flex max-w-xl flex-col gap-4 rounded-xl border border-danger/40 bg-danger-subtle p-5">
+      <p className="flex items-start gap-3 text-ink">
+        <svg viewBox="0 0 20 20" aria-hidden="true" className="mt-0.5 size-5 shrink-0 fill-danger">
+          <path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm-.9 4.5h1.8v5.5H9.1V6Zm0 7h1.8v1.8H9.1V13Z" />
+        </svg>
+        {text}
+      </p>
       <button type="button" className={primaryButton + " self-start"} onClick={restart ? onRestart : onRetry}>
         {restart ? "Start again" : "Try again"}
       </button>

@@ -39,7 +39,7 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex flex-col gap-3 border-t border-line pt-6">
-      <h2 id={`${id}-title`} className="text-xl font-semibold">
+      <h2 id={`${id}-title`} className="text-h2 text-primary">
         Delete account
       </h2>
       <p className="text-ink-muted">
@@ -65,7 +65,7 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="w-full rounded-md border border-line bg-surface px-3 py-2 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="w-full rounded-md border border-line bg-surface-raised px-3 py-2 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           />
           {error && <p role="alert">{error}</p>}
           <div className="flex items-center gap-5">

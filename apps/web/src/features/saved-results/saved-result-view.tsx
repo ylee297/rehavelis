@@ -72,7 +72,7 @@ export function SavedResultView({ locale }: { locale: string }) {
   if (state.kind === "error") {
     return (
       <section className="flex max-w-xl flex-col gap-4">
-        <h1 className="text-[28px] font-semibold leading-tight">
+        <h1 className="text-h1 text-primary">
           {state.code === "not_authenticated" ? "Log in to see this result" : "Result not found"}
         </h1>
         {state.code === "not_authenticated" ? (
@@ -96,7 +96,7 @@ export function SavedResultView({ locale }: { locale: string }) {
     <section className="flex max-w-xl flex-col gap-5">
       <header className="flex flex-col gap-2">
         <p className="text-sm text-ink-muted">{resultLabel(result)}</p>
-        <h1 className="text-[28px] font-semibold leading-tight">{result.title}</h1>
+        <h1 className="text-h1 text-primary">{result.title}</h1>
       </header>
 
       {result.versionDisabled && (

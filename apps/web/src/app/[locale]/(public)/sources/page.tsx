@@ -31,7 +31,7 @@ export default async function Page({ params }: PageProps<"/[locale]/sources">) {
         if (group.length === 0) return null;
         return (
           <section key={type} className="flex flex-col gap-4">
-            <h2 className="text-xl font-semibold">{heading}</h2>
+            <h2 className="text-h2 text-primary">{heading}</h2>
             <ul className="flex flex-col gap-4">
               {group.map((source) => (
                 <li key={source.key} className="leading-relaxed">
@@ -45,7 +45,7 @@ export default async function Page({ params }: PageProps<"/[locale]/sources">) {
       })}
       <p className="text-sm text-ink-muted">
         How each source may be used is listed on the{" "}
-        <Link href={`/${locale}/licenses/`} className="underline underline-offset-4">
+        <Link href={`/${locale}/licenses/`} className="text-primary underline underline-offset-4 hover:text-primary-hover">
           licenses page
         </Link>
         .

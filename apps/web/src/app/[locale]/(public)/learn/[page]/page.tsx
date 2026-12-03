@@ -35,11 +35,11 @@ export default async function Page({ params }: PageProps<"/[locale]/learn/[page]
 
       {page.condition === null && conditions.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold">Read more</h2>
+          <h2 className="text-h2 text-primary">Read more</h2>
           <ul className="flex flex-col gap-3">
             {conditions.map((p) => (
               <li key={p.key}>
-                <Link href={`/${locale}/learn/${p.key}/`} className="underline underline-offset-4">
+                <Link href={`/${locale}/learn/${p.key}/`} className="text-primary underline underline-offset-4 hover:text-primary-hover">
                   {p.title}
                 </Link>
                 <p className="text-sm text-ink-muted">{p.summary}</p>
