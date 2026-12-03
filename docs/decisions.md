@@ -639,7 +639,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   | Two or more supported | All shown as possibilities, with professional guidance | Not shown (D-54) |
   | None supported, and an alternative source link applies | Possible pain from elsewhere, with the related region recommended | Not shown |
   | None supported | Inconclusive | Not shown |
-  | Stopped for a safety concern | Professional care guidance | Not shown |
+  | Stopped for a safety concern | Professional care guidance; urgent-care guidance for items marked as emergencies (D-94) | Not shown |
   | Stopped by the user | No result | Not shown |
 
   If one condition is supported and an alternative source link also applies, the condition result and its rehabilitation come first, then the related region is recommended (D-44).
@@ -1121,11 +1121,21 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - The web app follows [design-system.md](design-system.md) and [ux-guidelines.md](ux-guidelines.md).
   - Brand colors (owner): deep teal `#0F4C4A` as the primary color and coral `#F2785C` as the accent. Coral marks only the user's selection and current step; white text on coral is not used.
   - Pages are light; the body map keeps the dark style of D-65 on a dark teal stage.
-  - Font: Atkinson Hyperlegible Next (replaces Geist), loaded with `next/font/google`.
+  - Font: Atkinson Hyperlegible Next (replaces Geist), loaded with `next/font/google`. *Amended the same day:* the owner's brand guide is followed instead: Fraunces 600 for the wordmark and large titles, Manrope for text; Mist `#F6F8F7` page background, Ink `#10201F` text, Soft Blush `#FBEDE7` light highlight (owner, recommendations accepted).
+  - Logo: the owner's "Spine Sprout" files in `apps/web/public/brand/` (symbol, horizontal logo, favicon, app icon), used unchanged.
   - Accessibility target: **WCAG 2.2 level AA** (resolves T-39).
   - Design skills have fixed roles (CLAUDE.md): ui-ux-pro-max for strategy, frontend-design for implementation, web-design-guidelines for review.
 - **Unchanged:** D-23, D-63 to D-65, D-69. T-23 (detailed screens) stays open; screens are redesigned one at a time with the owner.
 - **Reason:** A consistent, accessible look built on the owner's brand colors.
+
+### D-94: Emergency safety stops and the neck safety questions
+
+- **Status:** Confirmed. Date: 2026-12-02. Owner accepted the recommendations.
+- **Decision:**
+  - A safety question can be marked as an emergency. Its stop shows a separate text (result text `emergency`, for example "get urgent care") instead of the usual safety stop text. The API shape is unchanged: still `safety_stop` with `message` and `guidance` (D-70).
+  - Stored as an optional value on the existing safety rule (`params.urgency = "emergency"`, D-57) and as `stopUrgency` in the region content file. The `emergency` result text is required only when such a question exists.
+  - Neck (draft, [content/neck/safety/](../content/neck/safety/README.md)): the question on stroke-like symptoms is the first emergency item. Weight loss without trying is asked as a safety question; the cancer notice of D-88 stays as well.
+- **Reason:** Signs of a torn neck artery or a brain problem need emergency care, not a doctor's appointment; one stop text could not say both (D-56).
 
 ---
 
