@@ -238,3 +238,14 @@ Survey for the ankle and foot, the seventh region in D-91. Status: draft, 2026-1
 | `franettovich-2020-jfar-feet-protocol`: Franettovich Smith MM, Collins NJ, Mellor R, et al. *Foot exercise plus education versus wait and see for the treatment of plantar heel pain (FEET trial): a protocol for a feasibility study.* J Foot Ankle Res 2020;13:20. doi:10.1186/s13047-020-00384-1 | Inclusion criteria for plantar heel pain; a 12-week foot muscle program (Table 1 not extracted) | **CC BY 4.0** | Accepted for inclusion criteria only; its exercise table could not be read from the PDF text |
 
 No review of foot red flags was found; the safety questions use the guideline's differential diagnosis and the trials' exclusions.
+
+## Wrist and hand (D-91)
+
+Survey for the wrist and hand, the last region in D-91. Status: draft, 2026-12-03. Choices made by Claude Code's recommendation, accepted in advance by the owner.
+
+| Source | Covers | License | Status |
+|---|---|---|---|
+| `shehab-2013-afp-wrist-pain`: Shehab RS, Mirabelli MH. *Evaluation and Diagnosis of Wrist Pain: A Case-Based Approach.* Am Fam Physician 2013;87(8):568-573 | Acute and chronic causes of wrist pain (Tables 1 and 2); scaphoid fracture (no reliable clinical test to rule it out); nerve symptoms; systemic causes; de Quervain tenosynovitis (women 30 to 50, new mothers, Finkelstein test with good sensitivity and specificity, grade C) | © AAFP; personal use only. Facts only | **Accepted.** Read 2026-12-03 on the AAFP site; it does not describe de Quervain treatment |
+| `fakoya-2023-cureus-de-quervain`: Fakoya AO, Tarzian M, Sabater EL, Burgos DM, Maldonado Marty GI. *De Quervain's Disease: A Discourse on Etiology, Diagnosis, and Treatment.* Cureus 2023;15(4):e38079. doi:10.7759/cureus.38079. PMC10208847 | Narrative review: epidemiology (three times more common in women, pregnancy and after birth, repetitive thumb and wrist use), Finkelstein, Eichhoff, and WHAT tests with accuracy, conservative treatment (splint, injection, hand therapy with tendon gliding exercises starting with isometrics) | **CC BY** | **Accepted.** About 57% read verbatim 2026-12-03 (PMC); no exercise doses given |
+
+No guideline for de Quervain tenosynovitis and no trial protocol with dosed home exercises were found. The exercises are therefore offered without a sourced dose.

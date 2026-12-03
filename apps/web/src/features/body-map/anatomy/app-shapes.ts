@@ -1,10 +1,10 @@
 import type { AnatomyShape } from "./male-shapes";
 
-// Shapes drawn for Rehavelis, not from Open-Muscle-Map. The back of the neck
-// and the heel have no shapes in that artwork, so simplified areas are added for
-// the neck and heel pain locations (D-91). They are areas of the skin surface, not muscles,
+// Shapes drawn for Rehavelis, not from Open-Muscle-Map. The back of the neck,
+// the heel, and the hand have no shapes in that artwork, so simplified areas are
+// added for those pain locations (D-91). They are areas of the skin surface, not muscles,
 // and follow the drawing's style: rounded, with a small gap to their neighbours.
-// Coordinates are canvas coordinates (ANATOMY_CANVAS), back view.
+// Coordinates are canvas coordinates (ANATOMY_CANVAS).
 
 const CANVAS = "translate(0 0) scale(1)";
 
@@ -58,5 +58,45 @@ export const appShapes: AnatomyShape[] = [
     transform: CANVAS,
     pathTransform: null,
     d: "M1010.0 1122.0 C1012.8 1124.2 1014.3 1128.0 1015.0 1132.0 C1015.7 1136.0 1015.5 1142.2 1014.0 1146.0 C1012.5 1149.8 1008.6 1153.2 1006.0 1155.0 C1003.4 1156.8 1001.0 1157.0 998.5 1157.0 C996.0 1157.0 993.6 1156.8 991.0 1155.0 C988.4 1153.2 984.5 1149.8 983.0 1146.0 C981.5 1142.2 981.3 1136.0 982.0 1132.0 C982.7 1128.0 984.2 1124.2 987.0 1122.0 C989.8 1119.8 994.7 1119.0 998.5 1119.0 C1002.3 1119.0 1007.2 1119.8 1010.0 1122.0 Z",
+  },
+  {
+    view: "front",
+    kind: "muscle_group",
+    muscleId: "wrist_hand",
+    side: "right",
+    subregion: "thumb_side",
+    transform: CANVAS,
+    pathTransform: null,
+    d: "M81.0 593.0 C83.3 592.8 85.7 593.3 87.0 595.0 C88.3 596.7 89.2 600.2 89.0 603.0 C88.8 605.8 87.8 609.8 86.0 612.0 C84.2 614.2 80.7 616.0 78.0 616.0 C75.3 616.0 71.8 614.0 70.0 612.0 C68.2 610.0 66.5 606.7 67.0 604.0 C67.5 601.3 70.7 597.8 73.0 596.0 C75.3 594.2 78.7 593.2 81.0 593.0 Z",
+  },
+  {
+    view: "front",
+    kind: "muscle_group",
+    muscleId: "wrist_hand",
+    side: "right",
+    subregion: "palm",
+    transform: CANVAS,
+    pathTransform: null,
+    d: "M104.0 597.0 C107.3 596.7 114.2 596.5 117.0 599.0 C119.8 601.5 120.7 606.5 121.0 612.0 C121.3 617.5 120.8 626.5 119.0 632.0 C117.2 637.5 113.5 642.8 110.0 645.0 C106.5 647.2 100.8 647.2 98.0 645.0 C95.2 642.8 93.7 637.7 93.0 632.0 C92.3 626.3 93.3 616.2 94.0 611.0 C94.7 605.8 95.3 603.3 97.0 601.0 C98.7 598.7 100.7 597.3 104.0 597.0 Z",
+  },
+  {
+    view: "front",
+    kind: "muscle_group",
+    muscleId: "wrist_hand",
+    side: "left",
+    subregion: "thumb_side",
+    transform: CANVAS,
+    pathTransform: null,
+    d: "M560.0 596.0 C562.3 597.8 565.5 601.3 566.0 604.0 C566.5 606.7 564.8 610.0 563.0 612.0 C561.2 614.0 557.7 616.0 555.0 616.0 C552.3 616.0 548.8 614.2 547.0 612.0 C545.2 609.8 544.2 605.8 544.0 603.0 C543.8 600.2 544.7 596.7 546.0 595.0 C547.3 593.3 549.7 592.8 552.0 593.0 C554.3 593.2 557.7 594.2 560.0 596.0 Z",
+  },
+  {
+    view: "front",
+    kind: "muscle_group",
+    muscleId: "wrist_hand",
+    side: "left",
+    subregion: "palm",
+    transform: CANVAS,
+    pathTransform: null,
+    d: "M536.0 601.0 C537.7 603.3 538.3 605.8 539.0 611.0 C539.7 616.2 540.7 626.3 540.0 632.0 C539.3 637.7 537.8 642.8 535.0 645.0 C532.2 647.2 526.5 647.2 523.0 645.0 C519.5 642.8 515.8 637.5 514.0 632.0 C512.2 626.5 511.7 617.5 512.0 612.0 C512.3 606.5 513.2 601.5 516.0 599.0 C518.8 596.5 525.7 596.7 529.0 597.0 C532.3 597.3 534.3 598.7 536.0 601.0 Z",
   },
 ];

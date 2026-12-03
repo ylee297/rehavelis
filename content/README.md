@@ -44,6 +44,7 @@ content/
   elbow/           same layout, filled step by step (D-91)
   hip/             same layout, filled step by step (D-91)
   ankle-foot/      same layout, filled step by step (D-91)
+  wrist-hand/      same layout, filled step by step (D-91)
 ```
 
 One file per knowledge item. The file name is the item's key, for example `tests/<key>.md`.
