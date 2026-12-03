@@ -2,12 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { accountsEnabled } from "@/shared/config/features";
 import { quietLink } from "@/shared/ui/styles";
 import { loginHref } from "./return-path";
 import { useSession } from "./session";
 
 // The one account entry point in the app header (owner's choice).
 export function AccountLink({ locale }: { locale: string }) {
+  if (!accountsEnabled) return null;
+  return <AccountLinkInner locale={locale} />;
+}
+
+function AccountLinkInner({ locale }: { locale: string }) {
   const session = useSession();
   const pathname = usePathname();
 

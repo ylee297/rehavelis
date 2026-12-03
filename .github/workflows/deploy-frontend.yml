@@ -1,0 +1,51 @@
+# Build the Static Export and publish it to the staging site (D-02, D-19, D-95).
+# Manual only; run after the backend and content are deployed, because the
+# build reads the public pages from the API (D-90).
+# Repository variables: AWS_REGION, AWS_ROLE_ARN, SITE_URL, S3_BUCKET, CLOUDFRONT_DISTRIBUTION_ID.
+# Secret: STAGING_AUTHORIZATION ("Basic ..." for the staging password).
+
+name: Deploy frontend (staging)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency: deploy-frontend-staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: staging
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.13.1"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - run: npm ci
+
+      - name: Build the Static Export
+        env:
+          CONTENT_API_URL: ${{ vars.SITE_URL }}
+          CONTENT_API_AUTHORIZATION: ${{ secrets.STAGING_AUTHORIZATION }}
+          NEXT_PUBLIC_ACCOUNTS_ENABLED: "0"
+        run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Upload to S3 and refresh CloudFront
+        run: |
+          aws s3 sync out/ "s3://${{ vars.S3_BUCKET }}" --delete
+          aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/*" >/dev/null

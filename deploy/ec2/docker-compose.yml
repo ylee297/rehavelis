@@ -1,0 +1,27 @@
+# Backend on EC2 (D-17, D-18, D-60, D-95): the Django image and Nginx.
+# The database is Amazon RDS, so there is no PostgreSQL container here.
+# Secrets come from /opt/rehavelis/api.env and nginx.env, written by deploy.sh
+# from AWS Secrets Manager; the files are never committed.
+
+services:
+  api:
+    image: ${API_IMAGE}
+    env_file: /opt/rehavelis/api.env
+    volumes:
+      - static:/app/staticfiles
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.29-alpine
+    depends_on:
+      - api
+    env_file: /opt/rehavelis/nginx.env
+    ports:
+      - "80:80"
+    volumes:
+      - ./default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - static:/srv/static:ro
+    restart: unless-stopped
+
+volumes:
+  static:

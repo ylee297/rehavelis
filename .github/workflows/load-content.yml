@@ -1,0 +1,44 @@
+# Load draft content into the non-public staging database (D-91, D-95).
+# Manual only. The backend must run with DJANGO_CONTENT_LOADING_ALLOWED=1.
+# Loading is all or nothing and safe to repeat (unchanged items are reused).
+
+name: Load content (staging)
+
+on:
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: Region keys separated by spaces
+        default: shoulder neck lower-back knee elbow hip ankle-foot wrist-hand
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  load:
+    runs-on: ubuntu-24.04
+    environment: staging
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Run load_content on EC2
+        env:
+          INSTANCE: ${{ vars.EC2_INSTANCE_ID }}
+          REGIONS: ${{ inputs.regions }}
+        run: |
+          case "$REGIONS" in *[!a-z\ -]*) echo "Region keys may contain only a-z, '-' and spaces."; exit 1;; esac
+          params=$(jq -n --arg r "$REGIONS" '{commands: ["cd /opt/rehavelis", "API_IMAGE=unused docker compose exec -T api python manage.py load_content \($r)"]}')
+          id=$(aws ssm send-command --instance-ids "$INSTANCE" --document-name AWS-RunShellScript \
+            --comment "Load content" --parameters "$params" --query Command.CommandId --output text)
+          for _ in $(seq 60); do
+            status=$(aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" --query Status --output text 2>/dev/null || echo Pending)
+            case "$status" in Pending|InProgress|Delayed) sleep 10;; *) break;; esac
+          done
+          aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" \
+            --query '[Status, StandardOutputContent, StandardErrorContent]' --output text
+          test "$status" = "Success"

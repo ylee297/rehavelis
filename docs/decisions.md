@@ -1144,6 +1144,24 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **No separate emergency stop text in the MVP.** Every safety stop uses the one safety stop text (D-56), which already says to get urgent care when symptoms are severe or getting worse quickly. A separate emergency text was built the same day and removed again (owner: the app is for light use and does not go that deep).
 - **Reason:** Keep the app simple (D-88).
 
+### D-95: Non-public staging deployment
+
+- **Status:** Confirmed (resolves the staging part of T-15). Date: 2026-12-03. Proposed by Claude Code and accepted by the owner as recommended, with the region and the origin setup chosen by the owner.
+- **Decision:**
+  - **One environment for now: non-public staging.** The draft content is not reviewed (D-89) and the legal review (T-02, T-14) is not done, so the site is not public. A production environment is set up after professional review and the legal review.
+  - **AWS region:** us-west-1 (owner's choice). Main users are in western Canada (owner, 2026-12-03); a Canadian region was offered and declined. The legal review (T-02) checks what this means for storing data in the United States. ACM certificates for CloudFront are issued in us-east-1 when a domain exists.
+  - **No domain yet:** staging uses CloudFront's default `*.cloudfront.net` address with CloudFront's certificate. The one-domain layout of D-78 is unchanged. A domain, Route 53, and ACM are set up before the public launch.
+  - **Access control:** a CloudFront Function asks for a user name and password on every path (`deploy/cloudfront/basic-auth.js`; the credential is entered in the console, never committed). Search engines are kept out with `X-Robots-Tag: noindex`.
+  - **Backend origin (staging only):** EC2 is in a public subnet; its security group allows port 80 only from CloudFront's origin-facing managed prefix list. CloudFront adds a secret `X-Origin-Verify` header and Nginx refuses requests without it. CloudFront reaches EC2 over HTTP inside AWS. This replaces D-78's VPC origin for staging only, to avoid the cost of a NAT gateway or VPC endpoints; production uses the VPC origin of D-78.
+  - **Sizes:** smallest practical sizes (EC2 t4g.small, Graviton/arm64, Amazon Linux 2023; RDS PostgreSQL 18 on db.t4g.micro, single-AZ, encrypted, not public, automated backups 7 days).
+  - **Backend image:** `apps/api/Dockerfile`, served by **gunicorn** (new dependency, approved by the owner 2026-12-03) behind Nginx; migrations and `collectstatic` run at container start. `deploy/ec2/` holds the Compose file and the deploy script; `deploy/nginx/` the Nginx template.
+  - **Secrets:** one JSON secret in AWS Secrets Manager (`rehavelis/staging/api`); the deploy script writes it to environment files on EC2. The EC2 instance role may read only that secret and pull only from the ECR repository.
+  - **Deployment:** three manual GitHub Actions workflows (`.github/workflows/`): deploy backend (build arm64 image, push to Amazon ECR, deploy through AWS Systems Manager), load content, deploy frontend (Static Export to S3, CloudFront invalidation). AWS access uses GitHub OIDC; no AWS keys are stored in GitHub. Infrastructure is created by hand in the console following `docs/deployment.md`; infrastructure as code stays open (T-42).
+  - **Two per-environment switches:** `DJANGO_CONTENT_LOADING_ALLOWED=1` lets `load_content` run outside development (staging only, D-89). `DJANGO_ACCOUNTS_ENABLED=0` with `NEXT_PUBLIC_ACCOUNTS_ENABLED=0` turns off optional login (D-50): the backend removes the login API and saved results, and the frontend hides the account link and result saving. Staging runs with login off until an email service exists (T-53).
+  - **Build-time content:** the frontend build reads the public pages through the password-protected site; `CONTENT_API_AUTHORIZATION` carries the password from a GitHub secret and never reaches the browser.
+- **Reason:** A low-cost environment to check the whole app on AWS without publishing unreviewed health content or collecting personal data.
+- **Still open:** production environment and domain (T-15), email (T-53), legal review (T-02, T-14), infrastructure as code (T-42), monitoring and alarms (CloudWatch, D-60).
+
 ---
 
 ## Working Assumptions
@@ -1315,7 +1333,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | T-53 | Email sending service for account verification and password reset (D-73), for example Amazon SES |
 | T-14 | Security, privacy, and compliance architecture and requirements |
 | T-02 | Privacy and compliance approach and applicable legal requirements for a global audience |
-| T-15 | Environment configuration (including staging) and deployment workflows |
+| T-15 | Environment configuration and deployment workflows. Staging is decided (D-95); open: the production environment, the domain, and moving the origin to a CloudFront VPC origin (D-78) |
 | T-42 | Infrastructure as code (Terraform may be considered later; not required for the MVP) |
 
 ### Post-launch Review

@@ -1,4 +1,4 @@
-"""Load region content from content_files/ (D-91). Development only for now (D-89)."""
+"""Load region content from content_files/ (D-91). Development, or staging when allowed (D-95)."""
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
@@ -13,9 +13,13 @@ class Command(BaseCommand):
         parser.add_argument("regions", nargs="+", help="Region keys, for example shoulder")
 
     def handle(self, *args, regions, **options):
-        if not settings.DEBUG:
-            # Content is not reviewed yet; it is loaded only in development (D-89, T-15).
-            raise CommandError("Content is loaded in development only (DEBUG must be on).")
+        if not settings.CONTENT_LOADING_ALLOWED:
+            # Content is not reviewed yet (D-89). It is loaded in development, or in
+            # the non-public staging environment when allowed explicitly (D-95).
+            raise CommandError(
+                "Content loading is not allowed here. It runs in development, or where "
+                "DJANGO_CONTENT_LOADING_ALLOWED=1 is set (D-95)."
+            )
         for region in regions:
             try:
                 report = load_region(region)

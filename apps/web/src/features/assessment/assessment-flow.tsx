@@ -20,6 +20,7 @@ import {
 import { clearPendingResult } from "@/shared/storage/pending-result";
 import { primaryButton, quietLink } from "@/shared/ui/styles";
 import { ResultSave } from "@/features/saved-results/result-save";
+import { accountsEnabled } from "@/shared/config/features";
 import { StageProgress } from "./stage-progress";
 import { ErrorPanel, QuestionStep, ResultStep, SafetyStopStep, TestStep } from "./steps";
 
@@ -349,15 +350,17 @@ function EngineStep({
     case "result":
       return (
         <ResultStep step={step} onRestart={onRestart}>
-          <ResultSave
-            locale={locale}
-            input={{
-              region: phase.region.key,
-              version: phase.current.version,
-              painLocation: phase.painLocation.key,
-              responses: phase.responses,
-            }}
-          />
+          {accountsEnabled && (
+            <ResultSave
+              locale={locale}
+              input={{
+                region: phase.region.key,
+                version: phase.current.version,
+                painLocation: phase.painLocation.key,
+                responses: phase.responses,
+              }}
+            />
+          )}
         </ResultStep>
       );
     case "safety_stop":

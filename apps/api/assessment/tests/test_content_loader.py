@@ -78,7 +78,16 @@ def test_unknown_references_are_listed_and_nothing_is_loaded(files):
     assert not EvidenceSource.objects.exists()
 
 
-def test_refuses_outside_development(settings):
+def test_refuses_where_loading_is_not_allowed(settings):
     settings.DEBUG = False
-    with pytest.raises(CommandError):
+    settings.CONTENT_LOADING_ALLOWED = False
+    with pytest.raises(CommandError, match="not allowed"):
         call_command("load_content", "shoulder", stdout=None)
+
+
+def test_staging_can_allow_loading_without_debug(files, settings):
+    # The non-public staging environment sets DJANGO_CONTENT_LOADING_ALLOWED=1 (D-95).
+    settings.DEBUG = False
+    settings.CONTENT_LOADING_ALLOWED = True
+    call_command("load_content", "shoulder", stdout=None)
+    assert AssessmentVersion.objects.exists()

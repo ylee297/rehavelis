@@ -141,6 +141,7 @@ def test_any_red_flag_stops():
 
 def test_refuses_outside_development(settings):
     settings.DEBUG = False
+    settings.CONTENT_LOADING_ALLOWED = False
     from django.core.management.base import CommandError
 
     with pytest.raises(CommandError):

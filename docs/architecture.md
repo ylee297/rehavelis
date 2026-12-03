@@ -629,6 +629,7 @@ The frontend and the API share one domain (D-78). CloudFront routes by path:
 - EC2 has no public IP and accepts traffic only from CloudFront. Nginx sets `X-Forwarded-Proto` from `CloudFront-Forwarded-Proto` and serves Django's static files at `/api/static/`.
 - The browser sees one origin, so production needs no CORS, and Django's session cookies and CSRF work as they are (D-73).
 - The domain name, certificates, and DNS records are set up at deployment (T-15).
+- **Staging (D-95):** the only environment so far is non-public staging on CloudFront's default address, behind a password, with login off. Its EC2 is in a public subnet that only CloudFront can reach (checked by a secret origin header); production returns to the VPC origin above. Step-by-step setup: [deployment.md](deployment.md).
 
 **Frontend**
 

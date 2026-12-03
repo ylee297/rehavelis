@@ -3,7 +3,9 @@
 //
 // Set CONTENT_API_URL to the API the build reads from. In development it falls
 // back to NEXT_PUBLIC_API_BASE_URL. A build without an API fails on purpose,
-// so the site is never published with missing pages.
+// so the site is never published with missing pages. The non-public staging
+// site sits behind a password (D-95); CONTENT_API_AUTHORIZATION carries it for
+// the build, from a CI secret, and never reaches the browser.
 
 export interface RegionRef {
   key: string;
@@ -59,7 +61,8 @@ async function get<T>(path: string): Promise<T> {
   const url = apiUrl(path);
   // Default caching: fetched once per build and never kept between builds, so a
   // rebuild always shows the current content (no `force-cache`).
-  const response = await fetch(url);
+  const authorization = process.env.CONTENT_API_AUTHORIZATION;
+  const response = await fetch(url, authorization ? { headers: { authorization } } : undefined);
   if (!response.ok) {
     throw new Error(`Public content request failed: ${response.status} ${url}`);
   }

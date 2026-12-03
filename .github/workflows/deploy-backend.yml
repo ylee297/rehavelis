@@ -1,0 +1,66 @@
+# Deploy the backend to the non-public staging environment (D-95).
+# Manual only. AWS access uses GitHub OIDC (no stored AWS keys).
+# Repository variables: AWS_REGION, AWS_ROLE_ARN, ECR_REPOSITORY, EC2_INSTANCE_ID.
+
+name: Deploy backend (staging)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency: deploy-backend-staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04-arm
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push the image (arm64, for Graviton EC2)
+        id: image
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+        run: |
+          docker build -t "$IMAGE" apps/api
+          docker push "$IMAGE"
+          echo "uri=$IMAGE" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy on EC2 through Systems Manager
+        env:
+          IMAGE: ${{ steps.image.outputs.uri }}
+          INSTANCE: ${{ vars.EC2_INSTANCE_ID }}
+          REGION: ${{ vars.AWS_REGION }}
+        run: |
+          compose=$(base64 -w0 deploy/ec2/docker-compose.yml)
+          nginx=$(base64 -w0 deploy/nginx/default.conf.template)
+          script=$(base64 -w0 deploy/ec2/deploy.sh)
+          params=$(jq -n --arg c "$compose" --arg n "$nginx" --arg s "$script" --arg i "$IMAGE" --arg r "$REGION" '{commands: [
+            "set -e",
+            "mkdir -p /opt/rehavelis",
+            "echo \($c) | base64 -d > /opt/rehavelis/docker-compose.yml",
+            "echo \($n) | base64 -d > /opt/rehavelis/default.conf.template",
+            "echo \($s) | base64 -d > /opt/rehavelis/deploy.sh",
+            "chmod 700 /opt/rehavelis/deploy.sh",
+            "AWS_REGION=\($r) /opt/rehavelis/deploy.sh \($i)"
+          ]}')
+          id=$(aws ssm send-command --instance-ids "$INSTANCE" --document-name AWS-RunShellScript \
+            --comment "Deploy backend ${GITHUB_SHA::7}" --parameters "$params" \
+            --query Command.CommandId --output text)
+          for _ in $(seq 60); do
+            status=$(aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" --query Status --output text 2>/dev/null || echo Pending)
+            case "$status" in Pending|InProgress|Delayed) sleep 10;; *) break;; esac
+          done
+          aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" --query StandardErrorContent --output text | tail -20
+          test "$status" = "Success"

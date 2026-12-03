@@ -184,6 +184,16 @@ SOCIALACCOUNT_STORE_TOKENS = False
 # Staff accounts (Django Admin) never sign in through Google (D-81).
 SOCIALACCOUNT_ADAPTER = "accounts.adapters.SocialAccountAdapter"
 
+# Optional login (D-50) can be switched off per environment (D-95). Off removes the
+# login API and saved results from the backend, so it is enforced here, not only
+# hidden in the frontend. The non-public staging environment runs with it off
+# until an email service exists (T-53).
+ACCOUNTS_ENABLED = os.environ.get("DJANGO_ACCOUNTS_ENABLED", "1") != "0"
+
+# Draft content can be loaded with `load_content` in development, and in a
+# deployed environment only when this is set explicitly (D-95, D-89).
+CONTENT_LOADING_ALLOWED = DEBUG or os.environ.get("DJANGO_CONTENT_LOADING_ALLOWED") == "1"
+
 # The email service is still open (T-53). In development, emails are printed
 # to the console instead of being sent.
 if DEBUG:

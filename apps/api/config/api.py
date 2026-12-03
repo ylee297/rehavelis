@@ -2,6 +2,7 @@
 
 import logging
 
+from django.conf import settings
 from ninja import NinjaAPI
 from ninja.errors import AuthenticationError, HttpError, ValidationError
 
@@ -20,7 +21,9 @@ api = NinjaAPI(title="Rehavelis API", version="0.1.0")
 
 api.add_router("/", core_router)
 api.add_router("/", assessment_router)
-api.add_router("/", accounts_router)
+if settings.ACCOUNTS_ENABLED:
+    # Saved results need login, which can be switched off per environment (D-95).
+    api.add_router("/", accounts_router)
 api.add_router("/", content_router)
 
 

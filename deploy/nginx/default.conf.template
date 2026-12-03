@@ -1,0 +1,35 @@
+# Nginx in front of Django on EC2 (D-60, D-78, D-95). Rendered by the official
+# nginx image from /etc/nginx/templates, with ORIGIN_VERIFY from nginx.env.
+#
+# Staging (D-95): EC2 is in a public subnet, open on port 80 only to CloudFront's
+# origin-facing IP ranges. CloudFront adds a secret X-Origin-Verify header to
+# every origin request; requests without it (for example through someone
+# else's CloudFront distribution) are refused. Production moves to a CloudFront
+# VPC origin as D-78 describes.
+
+server {
+    listen 80;
+    server_name _;
+    client_max_body_size 1m;
+
+    if ($http_x_origin_verify != "${ORIGIN_VERIFY}") {
+        return 403;
+    }
+
+    # Django Admin's static files, collected at container start (D-78).
+    location /api/static/ {
+        alias /srv/static/;
+        expires 7d;
+    }
+
+    location / {
+        proxy_pass http://api:8000;
+        proxy_set_header Host $host;
+        # Django trusts X-Forwarded-Proto (D-78). It is always overwritten with
+        # CloudFront's value, never taken from the client.
+        proxy_set_header X-Forwarded-Proto $http_cloudfront_forwarded_proto;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Origin-Verify "";
+        # Assessment answers travel in request bodies; Nginx does not log bodies.
+    }
+}
