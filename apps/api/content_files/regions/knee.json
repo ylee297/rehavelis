@@ -1,0 +1,326 @@
+{
+  "region": {
+    "key": "knee",
+    "name": "Knee"
+  },
+  "otherRegions": [],
+  "assessmentVersion": "0.1.0",
+  "knowledgeVersion": "0.1.0",
+  "maxTests": 3,
+  "painLocations": [
+    {
+      "key": "knee-front",
+      "label": "Front of the knee, around the kneecap"
+    },
+    {
+      "key": "knee-below-kneecap",
+      "label": "Just below the kneecap"
+    },
+    {
+      "key": "knee-back",
+      "label": "Back of the knee"
+    }
+  ],
+  "media": [],
+  "safetyQuestions": [
+    {
+      "key": "recent-injury",
+      "text": "Did your knee pain start with an injury, such as a fall, a blow, or a twist?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "hot-swollen-knee",
+      "text": "Is your knee hot, red, and swollen, or do you have a fever?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "locked-knee",
+      "text": "Does your knee get stuck so that you cannot straighten it?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "multiple-joints",
+      "text": "Do you also have pain and swelling in several other joints?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    },
+    {
+      "key": "age-under-18",
+      "text": "Are you under 18?",
+      "options": [
+        {
+          "key": "yes",
+          "label": "Yes"
+        },
+        {
+          "key": "no",
+          "label": "No"
+        },
+        {
+          "key": "not_sure",
+          "label": "Not sure"
+        }
+      ],
+      "stopOn": "yes"
+    }
+  ],
+  "conditions": [
+    {
+      "key": "patellofemoral-pain",
+      "displayName": "Pain at the front of the knee",
+      "clinicalName": "Patellofemoral pain",
+      "description": "Your answers fit pain at the front of the knee around the kneecap, which often comes on with squatting, stairs, or sitting for a long time. This is common, especially in active people. Exercises for the hip and thigh muscles are the main treatment and usually help. It can come back, so keep exercising once it feels better. This is not a diagnosis. (Draft, not reviewed by a professional.)",
+      "minTests": 2
+    }
+  ],
+  "tests": [
+    {
+      "key": "knee-squat",
+      "title": "Squat",
+      "instructions": "1. Stand with your feet hip-width apart, holding on to a chair or a counter for balance if you need to.\n2. Slowly bend your knees and lower yourself as far as you comfortably can, as if sitting down on a low chair.\n3. Slowly stand up again.\n4. Stop if the pain becomes strong, or if your knee gives way.\n\nHow did it feel? Count only pain at the front of the knee, around the kneecap.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "knee-step-down",
+      "title": "Step down",
+      "instructions": "1. Stand on the bottom step of a staircase, facing down, holding the handrail.\n2. Slowly lower your other foot to the floor, bending the painful knee, and touch the floor lightly with your heel.\n3. Step back up. Repeat a few times.\n4. Stop if the pain becomes strong, or if your knee gives way.\n\nHow did it feel? Count only pain at the front of the knee, around the kneecap.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    },
+    {
+      "key": "knee-kneel",
+      "title": "Kneeling",
+      "instructions": "1. Kneel down on a soft surface, such as a folded towel or a cushion, holding on to a chair for support.\n2. Stay for a few seconds, then stand up again, holding on.\n3. Stop if the pain becomes strong, or if your knee gives way.\n\nHow did it feel? Count only pain at the front of the knee, around the kneecap.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "hardToDoAlone": false
+    }
+  ],
+  "rules": [
+    {
+      "key": "knee-rule-k1",
+      "test": "knee-squat",
+      "observation": "pain",
+      "condition": "patellofemoral-pain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "knee-rule-k2",
+      "test": "knee-squat",
+      "observation": "no_pain",
+      "condition": "patellofemoral-pain",
+      "direction": "weakens",
+      "painLocation": null
+    },
+    {
+      "key": "knee-rule-k3",
+      "test": "knee-step-down",
+      "observation": "pain",
+      "condition": "patellofemoral-pain",
+      "direction": "supports",
+      "painLocation": null
+    },
+    {
+      "key": "knee-rule-k4",
+      "test": "knee-kneel",
+      "observation": "pain",
+      "condition": "patellofemoral-pain",
+      "direction": "supports",
+      "painLocation": null
+    }
+  ],
+  "locationLinks": [
+    {
+      "key": "knee-front-patellofemoral-pain",
+      "location": "knee-front",
+      "condition": "patellofemoral-pain"
+    }
+  ],
+  "alternativeLinks": [],
+  "exercises": [
+    {
+      "key": "knee-bridge",
+      "conditions": [
+        "patellofemoral-pain"
+      ],
+      "title": "Bridge with deep abdominal tightening",
+      "instructions": "1. Lie on your back with your knees bent and feet flat.\n2. Gently draw your lower belly in.\n3. Lift your hips until your body makes a straight line from shoulders to knees, and hold.\n4. Lower slowly.\n\nSome pain during the exercise is fine. If it goes above about 2 out of 10, do fewer repetitions or a shorter time.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 1,
+      "sets": 3,
+      "repetitions": "",
+      "frequency": "3 days a week",
+      "holdSeconds": 60
+    },
+    {
+      "key": "knee-side-lying-hip-abduction",
+      "conditions": [
+        "patellofemoral-pain"
+      ],
+      "title": "Side-lying leg lift",
+      "instructions": "1. Lie on your side with the painful leg on top, the bottom knee bent for balance.\n2. Keeping the top leg straight and in line with your body, lift it up about a foot, then lower it slowly.\n\nSome pain during the exercise is fine. If it goes above about 2 out of 10, do fewer repetitions or a shorter time.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 2,
+      "sets": 3,
+      "repetitions": "15",
+      "frequency": "3 days a week"
+    },
+    {
+      "key": "knee-wall-squat",
+      "conditions": [
+        "patellofemoral-pain"
+      ],
+      "title": "Single-leg squat against a wall",
+      "instructions": "1. Stand with your back against a wall, feet about a foot in front of it.\n2. Lift the other foot slightly off the floor, or keep it lightly touching for balance.\n3. Slide down the wall by bending the painful knee a little, no further than a shallow squat, then slide back up. Keep going for the time given.\n\nSome pain during the exercise is fine. If it goes above about 2 out of 10, do fewer repetitions or a shorter time.\n\n(Draft, not reviewed by a professional.)",
+      "media": null,
+      "sequence": 3,
+      "sets": 3,
+      "repetitions": "60 seconds",
+      "frequency": "3 days a week"
+    }
+  ],
+  "resultTexts": {
+    "elsewhere": {
+      "title": "The pain may come from somewhere else",
+      "text": "Your answers do not clearly match a knee problem. (Draft, not reviewed by a professional.)"
+    },
+    "inconclusive": {
+      "title": "No clear pattern",
+      "text": "Your answers do not clearly match the knee problem this assessment covers. A professional can examine your knee. (Draft, not reviewed by a professional.)"
+    },
+    "multiple": {
+      "title": "More than one possibility",
+      "text": "Your answers fit more than one kind of knee problem. A professional can tell them apart. (Draft, not reviewed by a professional.)"
+    },
+    "safety_stop": {
+      "title": "Please see a professional first",
+      "text": "One of your answers needs a professional's attention before any movement test. Please contact a doctor. If your symptoms are severe or getting worse quickly, get urgent care. (Draft, not reviewed by a professional.)"
+    }
+  },
+  "pages": [
+    {
+      "key": "patellofemoral-pain",
+      "condition": "patellofemoral-pain",
+      "title": "Pain at the front of the knee",
+      "summary": "Pain around the kneecap that comes on with squatting, stairs, or sitting, the kind of knee pain Rehavelis looks at. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What it is",
+          "paragraphs": [
+            "Poorly defined pain at the front of the knee, behind or around the kneecap. It comes on when the bent knee takes weight: squatting, going up or down stairs, or sitting for a long time. It starts without an injury.",
+            "If squatting does not bring on the pain, this kind of knee pain is unlikely."
+          ]
+        },
+        {
+          "heading": "Who gets it",
+          "paragraphs": [
+            "It is common, especially in adolescents and active people, and in active women more than active men. Weak or tight hip and thigh muscles are often found with it."
+          ]
+        },
+        {
+          "heading": "How it usually goes",
+          "paragraphs": [
+            "It can last for years and often comes back. Exercise helps both now and later."
+          ]
+        },
+        {
+          "heading": "What helps",
+          "paragraphs": [
+            "The main treatment is exercise for the muscles at the back of the hip and the front of the thigh. It reduces pain and improves function for at least five years. Exercises with or without body weight work similarly well, and doing more repetitions works best.",
+            "Taping or shoe inserts can add short-term relief. Passive treatments alone, such as electrical stimulation, do not help."
+          ]
+        },
+        {
+          "heading": "What else it can be",
+          "paragraphs": [
+            "A kneecap that slips out of place, pain only just below the kneecap, and growth-plate pain in children and adolescents are other causes of pain at the front of the knee. A professional can tell them apart."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "knee",
+      "condition": null,
+      "title": "Knee pain",
+      "summary": "What Rehavelis covers about knee pain, and when to get medical help first. (Draft, not reviewed by a professional.)",
+      "sections": [
+        {
+          "heading": "What this site covers",
+          "paragraphs": [
+            "Rehavelis looks at knee pain from the muscles and joints around the knee, such as pain linked to exercise, posture, or work. It does not give a diagnosis and does not replace a professional."
+          ]
+        },
+        {
+          "heading": "Common kinds of knee pain",
+          "paragraphs": [
+            "Common causes include pain at the front of the knee around the kneecap, wear of the knee joint (osteoarthritis) in older people, tendon pain, and injuries to ligaments or the meniscus.",
+            "Rehavelis looks only at pain at the front of the knee. For the other kinds, see a professional."
+          ]
+        },
+        {
+          "heading": "When to get medical help first",
+          "paragraphs": [
+            "Do not use this site. Get medical help if your knee pain started with an injury such as a fall, a blow, or a twist, especially with swelling straight away, the knee giving way, or not being able to put weight on the leg.",
+            "Also get medical help for a hot, red, swollen knee or a fever, a knee that gets stuck and will not straighten, pain and swelling in several joints, or a history of cancer. This site is not for people under 18."
+          ]
+        }
+      ]
+    }
+  ]
+}

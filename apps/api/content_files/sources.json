@@ -260,5 +260,46 @@
     "reuse": "facts_only",
     "licenseNote": "CC BY-NC 4.0",
     "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "bunt-2018-afp-knee-pain",
+    "citation": "Bunt CW, Jonas CE, Chang JG. Knee Pain in Adults and Adolescents: The Initial Evaluation. Am Fam Physician. 2018;98(9):576-585.",
+    "sourceType": "reference",
+    "year": 2018,
+    "pmid": "30325638",
+    "reuse": "facts_only",
+    "licenseNote": "© AAFP; personal use only.",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "storari-2025-medicina-red-flag-definitions",
+    "citation": "Storari L, Piai J, Zitti M, et al. Standardized Definition of Red Flags in Musculoskeletal Care: A Comprehensive Review of Clinical Practice Guidelines. Medicina. 2025;61(6):1002.",
+    "sourceType": "systematic_review",
+    "year": 2025,
+    "doi": "10.3390/medicina61061002",
+    "pmcid": "PMC12195327",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-03"
+  },
+  {
+    "key": "marra-2020-afp-pfp-guideline-summary",
+    "citation": "Marra J. Patellofemoral Pain: Guidelines from the American Physical Therapy Association. Am Fam Physician. 2020;102(7):442-443.",
+    "sourceType": "guideline",
+    "year": 2020,
+    "reuse": "facts_only",
+    "licenseNote": "© AAFP; personal use only. Summary of Willy RW et al., JOSPT 2019;49(9):CPG1-CPG95.",
+    "accessedOn": "2026-12-03",
+    "url": "https://www.aafp.org/pubs/afp/issues/2020/1001/p442.html"
+  },
+  {
+    "key": "hong-2023-bmc-pfp-home-exercise",
+    "citation": "Hong QM, Wang HN, Liu XH, Zhou WQ, Zhang X, Luo XB. Home-based exercise program and Health education in patients with patellofemoral pain: a randomized controlled trial. BMC Musculoskelet Disord. 2023;24:896.",
+    "sourceType": "study",
+    "year": 2023,
+    "doi": "10.1186/s12891-023-07027-z",
+    "reuse": "attribution",
+    "licenseNote": "CC BY 4.0",
+    "accessedOn": "2026-12-03"
   }
 ]
