@@ -82,3 +82,31 @@ def test_refuses_outside_development(settings):
     settings.DEBUG = False
     with pytest.raises(CommandError):
         call_command("load_content", "shoulder", stdout=None)
+
+
+def test_an_emergency_question_shows_the_urgent_text(files):
+    """A safety question marked "emergency" ends with its own stop text (D-94)."""
+
+    def change(data):
+        data["safetyQuestions"][0]["stopUrgency"] = "emergency"
+        data["resultTexts"]["emergency"] = {"title": "Get urgent care", "text": "Call now."}
+
+    edit_region(files, change)
+    call_command("load_content", "shoulder", stdout=None)
+    key = json.loads((files / "regions" / "shoulder.json").read_text())["safetyQuestions"][0]["key"]
+    step = (
+        Client()
+        .post(
+            "/api/v1/assessments/shoulder/versions/0.5.0/next",
+            {"painLocation": "shoulder-front", "responses": [{"itemKey": key, "answer": "yes"}]},
+            "application/json",
+        )
+        .json()
+    )
+    assert step == {"type": "safety_stop", "message": "Get urgent care", "guidance": "Call now."}
+
+
+def test_an_emergency_question_needs_the_urgent_text(files):
+    edit_region(files, lambda d: d["safetyQuestions"][0].update(stopUrgency="emergency"))
+    with pytest.raises(CommandError, match="emergency"):
+        call_command("load_content", "shoulder", stdout=None)

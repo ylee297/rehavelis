@@ -197,7 +197,11 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
             raise ContentError(f"condition {key}: version is not pinned")
 
     result_texts = {t.outcome: (t.title, t.text) for t in version.result_texts.all()}
-    missing = {o.value for o in version.result_texts.model.Outcome} - result_texts.keys()
+    # The emergency text is needed only when a safety rule asks for it (D-94).
+    required = {o.value for o in version.result_texts.model.Outcome} - {"emergency"}
+    if any((r.params or {}).get("urgency") for r in version.safety_rules.all()):
+        required.add("emergency")
+    missing = required - result_texts.keys()
     if missing:
         raise ContentError(f"missing result texts: {sorted(missing)}")
 
@@ -263,7 +267,10 @@ def _safety_rule(
         raise ContentError(f"safety rule {rule.pk}: invalid rule")
     if answer not in {option.key for option in question.options}:
         raise ContentError(f"safety rule {rule.pk}: answer is not an option of the question")
-    return engine.SafetyRule(question=question.key, answer=answer)
+    urgency = (rule.params or {}).get("urgency")
+    if urgency not in (None, "emergency"):
+        raise ContentError(f"safety rule {rule.pk}: unknown urgency")
+    return engine.SafetyRule(question=question.key, answer=answer, urgency=urgency)
 
 
 def completed_result(

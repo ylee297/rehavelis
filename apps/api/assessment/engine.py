@@ -102,6 +102,8 @@ class SafetyRule:
 
     question: str
     answer: str
+    # "emergency": the stop shows the urgent-care text instead of the usual one (D-94).
+    urgency: str | None = None
 
 
 @dataclass(frozen=True)
@@ -216,7 +218,8 @@ def _decide(snapshot: Snapshot, pain_location: str, responses: list[Response]) -
     # 1. Safety concerns stop the assessment at once (D-56).
     for rule in snapshot.safety_rules:
         if answered.get(rule.question) == rule.answer:
-            title, text = snapshot.result_texts["safety_stop"]
+            outcome = "emergency" if rule.urgency == "emergency" else "safety_stop"
+            title, text = snapshot.result_texts[outcome]
             return {"type": "safety_stop", "message": title, "guidance": text}
 
     # 2. Safety screening always comes first and is never skipped.
