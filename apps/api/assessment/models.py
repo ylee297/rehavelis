@@ -140,12 +140,7 @@ class SafetyRule(models.Model):
     )
     rule_type = models.CharField(max_length=32, choices=RuleType.choices)
     question = models.ForeignKey(AssessmentQuestion, on_delete=models.CASCADE, related_name="+")
-    params = models.JSONField(
-        default=dict,
-        help_text=(
-            'For answer_equals: {"answer": "yes"}, optionally with "urgency": "emergency" (D-94).'
-        ),
-    )
+    params = models.JSONField(default=dict, help_text='For answer_equals: {"answer": "yes"}.')
 
     def __str__(self) -> str:
         return f"{self.rule_type} on {self.question}"
@@ -159,7 +154,6 @@ class ResultText(models.Model):
         MULTIPLE = "multiple", "Several possible conditions"
         ELSEWHERE = "elsewhere", "Possible pain from elsewhere"
         SAFETY_STOP = "safety_stop", "Stopped for safety"
-        EMERGENCY = "emergency", "Stopped for safety, urgent care"
 
     assessment_version = models.ForeignKey(
         AssessmentVersion, on_delete=models.CASCADE, related_name="result_texts"

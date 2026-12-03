@@ -179,12 +179,7 @@ def validate(data: Any, region_key: str, observations: set[str]) -> list[str]:
         options = {o.get("key") for o in question.get("options", []) if isinstance(o, dict)}
         if question.get("stopOn") not in options:
             problems.append(f"safety question {question.get('key')}: stopOn must be an option")
-        if question.get("stopUrgency") not in (None, "emergency"):
-            problems.append(f"safety question {question.get('key')}: stopUrgency must be emergency")
-    required = {o.value for o in ResultText.Outcome} - {"emergency"}
-    if any(q.get("stopUrgency") for q in data["safetyQuestions"]):
-        required.add("emergency")
-    missing = required - set(data["resultTexts"])
+    missing = {o.value for o in ResultText.Outcome} - set(data["resultTexts"])
     if missing:
         problems.append(f"resultTexts: missing {sorted(missing)}")
     return problems
@@ -506,8 +501,7 @@ def _create_assessment(definition, number, data, locations, tests, pinned) -> No
             assessment_version=version,
             rule_type=SafetyRule.RuleType.ANSWER_EQUALS,
             question=question,
-            params={"answer": q["stopOn"]}
-            | ({"urgency": q["stopUrgency"]} if q.get("stopUrgency") else {}),
+            params={"answer": q["stopOn"]},
         )
     for t in data["tests"]:
         order += 1
@@ -530,8 +524,7 @@ def _wanted_shape(data, locations, pinned) -> dict:
         "pain_locations": sorted(p.pk for p in locations.values()),
         "pinned": {name: sorted(v.pk for v in values) for name, values in pinned.items()},
         "questions": [
-            (q["key"], q["text"], q["options"], (q["stopOn"], q.get("stopUrgency")))
-            for q in data["safetyQuestions"]
+            (q["key"], q["text"], q["options"], q["stopOn"]) for q in data["safetyQuestions"]
         ],
         "steps": [q["key"] for q in data["safetyQuestions"]] + [t["key"] for t in data["tests"]],
         "result_texts": {k: (v["title"], v["text"]) for k, v in data["resultTexts"].items()},
@@ -539,10 +532,7 @@ def _wanted_shape(data, locations, pinned) -> dict:
 
 
 def _assessment_shape(version: AssessmentVersion) -> dict:
-    stops = {
-        r.question_id: (r.params.get("answer"), r.params.get("urgency"))
-        for r in version.safety_rules.all()
-    }
+    stops = {r.question_id: r.params.get("answer") for r in version.safety_rules.all()}
     return {
         "max_tests": version.max_tests,
         "pain_locations": sorted(version.pain_locations.values_list("pk", flat=True)),

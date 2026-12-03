@@ -61,19 +61,6 @@ def test_safety_answer_stops_assessment():
     assert run(make_snapshot(), [("s1", "yes")])["type"] == "safety_stop"
 
 
-def test_emergency_rule_shows_urgent_text():
-    snapshot = make_snapshot(
-        safety_rules=(engine.SafetyRule("s1", "yes", urgency="emergency"),),
-        result_texts={
-            o: (f"{o} title", f"{o} text")
-            for o in ("inconclusive", "multiple", "elsewhere", "safety_stop", "emergency")
-        },
-    )
-    step = run(snapshot, [("s1", "yes")])
-    assert step["message"] == "emergency title"
-    assert step["guidance"] == "emergency text"
-
-
 def test_several_supported_and_conflicting_evidence():
     step = run(make_snapshot(), [("s1", "no"), ("a", "pain"), ("b", "pain"), ("c", "pain")])
     # x is supported by a and b, y by b and c: both are shown as possibilities.
