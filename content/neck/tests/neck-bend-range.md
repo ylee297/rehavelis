@@ -17,7 +17,7 @@ reviewed_on:
 3. Slowly tip your head back to look up at the ceiling, as far as you comfortably can. Come back to the middle.
 4. Stop if the pain becomes strong, or if you feel dizzy or sick or your vision changes.
 
-Then: how did the movement feel?
+Then: how did the movement feel? Count only your usual neck pain, not a light stretch.
 
 **Possible answers.** "I can't move it fully" (the movement stops short because of pain or stiffness), "Pain" (full movement, but the end hurts), "No pain", "Not sure".
 

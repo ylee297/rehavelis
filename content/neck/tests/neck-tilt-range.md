@@ -17,7 +17,7 @@ reviewed_on:
 3. Do the same to the left.
 4. Stop if the pain becomes strong, or if you feel dizzy or sick or your vision changes.
 
-Then: how did the movement feel?
+Then: how did the movement feel? Count only your usual neck pain, not a light stretch.
 
 **Possible answers.** "I can't move it fully" (one side tilts clearly less than the other), "Pain" (both sides tilt about the same, but the end of the movement hurts), "No pain", "Not sure".
 
