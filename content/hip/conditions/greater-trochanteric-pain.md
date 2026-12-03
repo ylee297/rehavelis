@@ -25,6 +25,7 @@ Draft description for users: "Your answers fit pain on the outside of the hip, w
 |---|---|---|
 | mellor-2016-bmc-leap-protocol | Background | Definition, tendon rather than bursa, women 40 to 60, prevalence, sleep and activity impact, compression theory, stretching concern |
 | mellor-2016-bmc-leap-protocol | Selection criteria | Clinical tests have limited validity; palpation and provocation tests |
+| wilson-2014-afp-hip-pain | Lateral hip pain section; eTable A | Lateral hip pain in 10% to 25%; may not sleep on the affected side; insidious onset from repetitive use; female predominance; associations with knee osteoarthritis, higher body mass index, low back pain |
 | grimaldi-2017-bjsm-gluteal-tendinopathy-tests | Abstract | Single leg stance within 30 s: specificity 100%, positive likelihood ratio about 12; palpation sensitivity 80% |
 
 ## Open questions
