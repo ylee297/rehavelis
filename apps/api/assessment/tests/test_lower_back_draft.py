@@ -10,7 +10,7 @@ from django.test import Client
 
 pytestmark = pytest.mark.django_db
 
-NEXT = "/api/v1/assessments/lower-back/versions/0.1.0/next"
+NEXT = "/api/v1/assessments/lower-back/versions/0.2.0/next"
 SAFETY_KEYS = [
     "recent-injury",
     "cauda-equina-signs",
@@ -30,7 +30,7 @@ def seed(settings):
     call_command("load_content", "lower-back", stdout=None)
 
 
-def run(answers: dict[str, str], location="lower-back-middle"):
+def run(answers: dict[str, str], location="lower-back"):
     """Answer every safety question "no" and each test from `answers`."""
     client, responses, asked, questions = Client(), [], [], []
     while True:
@@ -50,7 +50,7 @@ def run(answers: dict[str, str], location="lower-back-middle"):
 
 def test_draft_version_is_current():
     data = Client().get("/api/v1/assessments/lower-back/current").json()
-    assert data["version"] == "0.1.0"
+    assert data["version"] == "0.2.0"
 
 
 def test_limited_movement_pattern():
@@ -74,7 +74,7 @@ def test_limited_movement_pattern():
     assert end["exercises"][0]["holdSeconds"] == 30
 
 
-@pytest.mark.parametrize("location", ["lower-back-middle", "lower-back-side", "lower-back-buttock"])
+@pytest.mark.parametrize("location", ["lower-back", "lower-back-buttock"])
 def test_one_supporting_test_is_not_enough(location):
     _, _, end = run(
         {
@@ -92,5 +92,5 @@ def test_any_red_flag_stops(key):
     before = SAFETY_KEYS[: SAFETY_KEYS.index(key)]
     responses = [{"itemKey": k, "answer": "no"} for k in before]
     responses.append({"itemKey": key, "answer": "yes"})
-    body = {"painLocation": "lower-back-middle", "responses": responses}
+    body = {"painLocation": "lower-back", "responses": responses}
     assert Client().post(NEXT, body, "application/json").json()["type"] == "safety_stop"

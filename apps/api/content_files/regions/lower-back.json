@@ -4,17 +4,13 @@
     "name": "Lower back"
   },
   "otherRegions": [],
-  "assessmentVersion": "0.1.0",
+  "assessmentVersion": "0.2.0",
   "knowledgeVersion": "0.1.0",
   "maxTests": 3,
   "painLocations": [
     {
-      "key": "lower-back-middle",
-      "label": "Low back, middle"
-    },
-    {
-      "key": "lower-back-side",
-      "label": "Low back, one side"
+      "key": "lower-back",
+      "label": "Low back"
     },
     {
       "key": "lower-back-buttock",
@@ -260,13 +256,8 @@
   ],
   "locationLinks": [
     {
-      "key": "lower-back-middle-low-back-pain-mobility-deficits",
-      "location": "lower-back-middle",
-      "condition": "low-back-pain-mobility-deficits"
-    },
-    {
-      "key": "lower-back-side-low-back-pain-mobility-deficits",
-      "location": "lower-back-side",
+      "key": "lower-back-low-back-pain-mobility-deficits",
+      "location": "lower-back",
       "condition": "low-back-pain-mobility-deficits"
     },
     {

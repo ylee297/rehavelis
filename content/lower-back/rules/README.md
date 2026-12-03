@@ -29,15 +29,16 @@ Source: `delitto-2012-jospt-low-back-pain` (sections and tables).
 
 ## Pain locations
 
-**Proposal**, from the symptoms in the guideline (one-sided low back, buttock, or thigh pain):
+**Proposal**, from the symptoms in the guideline (one-sided low back, buttock, or thigh pain), fitted to the body drawing:
 
-| Key | Label (draft) |
-|---|---|
-| lower-back-middle | Low back, middle |
-| lower-back-side | Low back, one side |
-| lower-back-buttock | Buttock |
+| Key | Label (draft) | Drawing |
+|---|---|---|
+| lower-back | Low back | The two back muscle shapes beside the spine |
+| lower-back-buttock | Buttock | The large buttock muscle shapes |
 
-The condition is linked to **all three** locations, so the location never changes the result (as for the neck). The thigh is left out as a location; leg pain below the knee is a safety question. Whether buttock pain could come from the hip is not stated in the sources read, so no "pain from elsewhere" link is proposed.
+The first draft had "Low back, middle" and "Low back, one side". The drawing has only a very narrow gap between the two back muscle shapes, too small to tap, so the two were joined into one location (2026-12-03). The location never changes the result, so nothing else changes.
+
+The condition is linked to **both** locations, so the location never changes the result (as for the neck). The thigh is left out as a location; leg pain below the knee is a safety question. Whether buttock pain could come from the hip is not stated in the sources read, so no "pain from elsewhere" link is proposed.
 
 ## Test order (assessment version, D-55)
 
@@ -55,4 +56,4 @@ With one condition, the engine asks all three tests. Proposed order: forward ben
 
 1. Should "Pain" count as supporting? The test instructions say to count only the usual back pain, not a light stretch.
 2. Is counting each direction as a separate test acceptable?
-3. Are the three pain locations right? Should the thigh be a location?
+3. Are the two pain locations right? Should the thigh be a location?
