@@ -40,3 +40,6 @@ htmlcov/
 
 # Django collected static files
 staticfiles/
+
+# graphify output (not committed for now; owner, 2026-12-06)
+graphify-out/
