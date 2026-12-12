@@ -10,6 +10,8 @@ const app = new App();
 // organization allows.
 new StagingStack(app, "RehavelisStaging", {
   env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: "us-east-2" },
-  githubRepository: "ylee297/rehavelis",
+  // GitHub sends immutable subjects ("owner@id/repo@id"), so a renamed or
+  // re-created repository with the same name cannot assume the role.
+  githubSubjectPrefix: "repo:ylee297@35938021/rehavelis@1472402232",
   description: "Rehavelis non-public staging (D-95, D-96)",
 });

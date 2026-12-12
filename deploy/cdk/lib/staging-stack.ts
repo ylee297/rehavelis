@@ -23,8 +23,8 @@ import * as ssm from "aws-cdk-lib/aws-ssm";
 import type { Construct } from "constructs";
 
 export interface StagingStackProps extends StackProps {
-  /** "owner/name" of the GitHub repository whose staging environment may deploy. */
-  githubRepository: string;
+  /** OIDC subject prefix of the GitHub repository whose staging environment may deploy. */
+  githubSubjectPrefix: string;
 }
 
 // Generated values contain letters and digits only (excludePunctuation), so they
@@ -257,7 +257,7 @@ export class StagingStack extends Stack {
       assumedBy: new iam.WebIdentityPrincipal(github.oidcProviderArn, {
         StringEquals: {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": `repo:${props.githubRepository}:environment:staging`,
+          "token.actions.githubusercontent.com:sub": `${props.githubSubjectPrefix}:environment:staging`,
         },
       }),
     });
