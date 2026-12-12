@@ -1,20 +1,27 @@
 // CloudFront Function (viewer request) for the non-public staging site (D-95).
-// Attach the same function to every behavior (default, /api/*, /admin/*).
+// The CDK stack (deploy/cdk, D-96) attaches it to every behavior (default,
+// /api/*, /admin/*).
 //
 // 1. Password: asks for a user name and password (HTTP Basic). The credential is
-//    NOT stored in this repository. In the CloudFront console, replace
-//    REPLACE_WITH_BASE64 with base64("user:password") before publishing, and keep
-//    the value in the owner's password manager.
+//    NOT stored in this repository. At deploy time the stack puts "user:password"
+//    from the generated secret rehavelis/staging/site-password in place of the
+//    placeholder below.
 // 2. Static Export paths: the S3 origin does not add index.html for folders, so
 //    "/en/assess/" is rewritten to "/en/assess/index.html" (trailingSlash, D-02).
 //    API and admin paths are left alone.
 
-var EXPECTED = "Basic REPLACE_WITH_BASE64";
+var EXPECTED = "REPLACE_WITH_CREDENTIAL";
+
+function given(header) {
+  if (!header || header.value.indexOf("Basic ") !== 0) {
+    return "";
+  }
+  return Buffer.from(header.value.slice(6), "base64").toString("utf8");
+}
 
 function handler(event) {
   var request = event.request;
-  var header = request.headers.authorization;
-  if (!header || header.value !== EXPECTED) {
+  if (given(request.headers.authorization) !== EXPECTED) {
     return {
       statusCode: 401,
       statusDescription: "Unauthorized",

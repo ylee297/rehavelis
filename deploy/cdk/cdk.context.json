@@ -1,0 +1,41 @@
+{
+  "vpc-provider:account=074331071644:filter.isDefault=true:region=us-east-2:returnAsymmetricSubnets=true": {
+    "vpcId": "vpc-0028456f5fbbbb9dc",
+    "vpcCidrBlock": "172.31.0.0/16",
+    "ownerAccountId": "074331071644",
+    "availabilityZones": [],
+    "subnetGroups": [
+      {
+        "name": "Public",
+        "type": "Public",
+        "subnets": [
+          {
+            "subnetId": "subnet-0ef2a8138e39ba645",
+            "cidr": "172.31.0.0/20",
+            "availabilityZone": "us-east-2a",
+            "routeTableId": "rtb-034abffcded507d66"
+          },
+          {
+            "subnetId": "subnet-04505b6fd2967bfac",
+            "cidr": "172.31.16.0/20",
+            "availabilityZone": "us-east-2b",
+            "routeTableId": "rtb-034abffcded507d66"
+          },
+          {
+            "subnetId": "subnet-08df7f32f43c41f56",
+            "cidr": "172.31.32.0/20",
+            "availabilityZone": "us-east-2c",
+            "routeTableId": "rtb-034abffcded507d66"
+          }
+        ]
+      }
+    ]
+  },
+  "cc-api-provider:account=074331071644:expectedMatchCount=exactly-one:propertiesToReturn.0=PrefixListId:propertyMatch.PrefixListName=com.amazonaws.global.cloudfront.origin-facing:region=us-east-2:typeName=AWS$:$:EC2$:$:PrefixList": [
+    {
+      "PrefixListId": "pl-b6a144df",
+      "Identifier": "pl-b6a144df"
+    }
+  ],
+  "ssm:account=074331071644:parameterName=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-arm64:region=us-east-2": "ami-0bd28eb2bc3fc1d32"
+}

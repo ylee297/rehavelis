@@ -695,7 +695,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - P-17 TypeScript types generated from OpenAPI. The specific generator tool is a new dependency and is approved when it is introduced.
 - **Confirmed as direction; installed and configured at deployment time:**
   - P-10 Amazon S3 (media storage), P-11 Nginx (reverse proxy), P-12 Amazon Route 53 (DNS), P-13 GitHub Actions (CI/CD), P-14 Amazon CloudWatch (monitoring), P-15 AWS Secrets Manager (secrets)
-- **Still proposed:** P-19 Terraform (T-42) and P-24 SVG illustrations (T-22).
+- **Still proposed:** P-19 Terraform (T-42) and P-24 SVG illustrations (T-22). (Update 2026-12-11: P-19 is superseded by D-96, the AWS CDK; P-24 was confirmed by D-63.)
 - **Other tools:** Linters, formatters, and test tools are approved one by one when they are needed. (The Cognito libraries are no longer needed, D-73.)
 - **Reason:** The first group is needed to start coding and to draft the schema. The second group is needed only for deployment, and all fit the AWS setup (D-05).
 
@@ -1146,21 +1146,33 @@ Where no reason or trade-off was given in the original discussion, the entry say
 
 ### D-95: Non-public staging deployment
 
-- **Status:** Confirmed (resolves the staging part of T-15). Date: 2026-12-03. Proposed by Claude Code and accepted by the owner as recommended, with the region and the origin setup chosen by the owner.
+- **Status:** Confirmed (resolves the staging part of T-15). Date: 2026-12-03; region, secrets, and setup amended 2026-12-11 (see below). Proposed by Claude Code and accepted by the owner as recommended, with the region and the origin setup chosen by the owner.
 - **Decision:**
   - **One environment for now: non-public staging.** The draft content is not reviewed (D-89) and the legal review (T-02, T-14) is not done, so the site is not public. A production environment is set up after professional review and the legal review.
-  - **AWS region:** us-west-1 (owner's choice). Main users are in western Canada (owner, 2026-12-03); a Canadian region was offered and declined. The legal review (T-02) checks what this means for storing data in the United States. ACM certificates for CloudFront are issued in us-east-1 when a domain exists.
+  - **AWS region:** **us-east-2** (amended 2026-12-11). The owner first chose us-west-1, but the AWS account belongs to an AWS Organization whose service control policy allows only us-east-2; the owner accepted the change. Main users are in western Canada (owner, 2026-12-03); a Canadian region was offered and declined. The legal review (T-02) checks what this means for storing data in the United States, and the production region is decided with it. ACM certificates for CloudFront are issued in us-east-1 when a domain exists.
   - **No domain yet:** staging uses CloudFront's default `*.cloudfront.net` address with CloudFront's certificate. The one-domain layout of D-78 is unchanged. A domain, Route 53, and ACM are set up before the public launch.
   - **Access control:** a CloudFront Function asks for a user name and password on every path (`deploy/cloudfront/basic-auth.js`; the credential is entered in the console, never committed). Search engines are kept out with `X-Robots-Tag: noindex`.
   - **Backend origin (staging only):** EC2 is in a public subnet; its security group allows port 80 only from CloudFront's origin-facing managed prefix list. CloudFront adds a secret `X-Origin-Verify` header and Nginx refuses requests without it. CloudFront reaches EC2 over HTTP inside AWS. This replaces D-78's VPC origin for staging only, to avoid the cost of a NAT gateway or VPC endpoints; production uses the VPC origin of D-78.
-  - **Sizes:** smallest practical sizes (EC2 t4g.small, Graviton/arm64, Amazon Linux 2023; RDS PostgreSQL 18 on db.t4g.micro, single-AZ, encrypted, not public, automated backups 7 days).
+  - **Sizes:** smallest practical sizes (EC2 t4g.small, Graviton/arm64, Amazon Linux 2023; RDS PostgreSQL 18 on db.t4g.micro, single-AZ, encrypted, not public, automated backups 1 day: the AWS account is on the free plan, which refuses a longer retention; amended 2026-12-12).
   - **Backend image:** `apps/api/Dockerfile`, served by **gunicorn** (new dependency, approved by the owner 2026-12-03) behind Nginx; migrations and `collectstatic` run at container start. `deploy/ec2/` holds the Compose file and the deploy script; `deploy/nginx/` the Nginx template.
-  - **Secrets:** one JSON secret in AWS Secrets Manager (`rehavelis/staging/api`); the deploy script writes it to environment files on EC2. The EC2 instance role may read only that secret and pull only from the ECR repository.
-  - **Deployment:** three manual GitHub Actions workflows (`.github/workflows/`): deploy backend (build arm64 image, push to Amazon ECR, deploy through AWS Systems Manager), load content, deploy frontend (Static Export to S3, CloudFront invalidation). AWS access uses GitHub OIDC; no AWS keys are stored in GitHub. Infrastructure is created by hand in the console following `docs/deployment.md`; infrastructure as code stays open (T-42).
+  - **Secrets** (amended 2026-12-11, D-96): AWS Secrets Manager generates every secret, so no person or tool sees or types them: `rehavelis/staging/db` (RDS master credentials), `rehavelis/staging/django-key`, `rehavelis/staging/origin-verify`, and `rehavelis/staging/site-password` (the staging password; user name `rehavelis`). Non-secret Django settings are one Parameter Store value (`/rehavelis/staging/api-config`). The deploy script writes them to environment files on EC2. The EC2 instance role may read only these values and pull only from the ECR repository.
+  - **Deployment:** three manual GitHub Actions workflows (`.github/workflows/`): deploy backend (build arm64 image, push to Amazon ECR, deploy through AWS Systems Manager), load content, deploy frontend (Static Export to S3, CloudFront invalidation). AWS access uses GitHub OIDC; no AWS keys are stored in GitHub. Infrastructure is one CloudFormation stack defined with the AWS CDK (D-96), set up following `docs/deployment.md`.
   - **Two per-environment switches:** `DJANGO_CONTENT_LOADING_ALLOWED=1` lets `load_content` run outside development (staging only, D-89). `DJANGO_ACCOUNTS_ENABLED=0` with `NEXT_PUBLIC_ACCOUNTS_ENABLED=0` turns off optional login (D-50): the backend removes the login API and saved results, and the frontend hides the account link and result saving. Staging runs with login off until an email service exists (T-53).
   - **Build-time content:** the frontend build reads the public pages through the password-protected site; `CONTENT_API_AUTHORIZATION` carries the password from a GitHub secret and never reaches the browser.
 - **Reason:** A low-cost environment to check the whole app on AWS without publishing unreviewed health content or collecting personal data.
-- **Still open:** production environment and domain (T-15), email (T-53), legal review (T-02, T-14), infrastructure as code (T-42), monitoring and alarms (CloudWatch, D-60).
+- **Still open:** production environment and domain (T-15), email (T-53), legal review (T-02, T-14), monitoring and alarms (CloudWatch, D-60).
+
+### D-96: Infrastructure as code with the AWS CDK
+
+- **Status:** Confirmed (resolves former T-42; supersedes P-19 Terraform). Date: 2026-12-11. The owner chose CloudFormation managed with the AWS CDK; Claude Code proposed TypeScript as the CDK language.
+- **Decision:**
+  - AWS infrastructure is defined in code with the **AWS CDK in TypeScript**, which generates **AWS CloudFormation** templates. CloudFormation creates, updates, and deletes the resources as one stack.
+  - The CDK project is `deploy/cdk/`, a separate npm package (not a workspace; no monorepo tooling). New dependencies, approved by the owner with this decision: `aws-cdk-lib`, `constructs`, `aws-cdk` (CLI), `typescript`, `tsx`, `@types/node`.
+  - Staging (D-95) is the stack `RehavelisStaging` in us-east-2. `cdk.context.json` is committed so lookups (default VPC, AMI) stay fixed and a new Amazon Linux release does not replace the EC2 instance.
+  - No secret value is written in code or in the template: Secrets Manager generates them, and CloudFormation passes them by dynamic reference (database password, CloudFront origin header, CloudFront Function credential).
+  - Changes go through `npx cdk diff` and `npx cdk deploy`. Changes made by hand in the console are not used, so the code stays the source of truth.
+  - The stack is deployed from the owner's machine with the owner's AWS login. GitHub Actions only deploys the application (D-95 workflows), not the infrastructure.
+- **Reason:** The setup is repeatable and reviewable, and the whole environment can be removed again in one step. CloudFormation needs no extra state storage (unlike Terraform). The CDK keeps the template short and checks it before deployment. TypeScript was chosen because the CDK CLI needs Node.js anyway and the project already uses npm.
 
 ---
 
@@ -1199,7 +1211,7 @@ These were discussed and recommended, but each one still needs approval from the
 | P-15 | Secret management | AWS Secrets Manager | Confirmed as direction by D-60; set up at deployment |
 | P-16 | API contract | OpenAPI | Confirmed by D-60 (generated by Django Ninja, D-72) |
 | P-17 | Frontend API types | TypeScript types generated from OpenAPI | Confirmed by D-60 (generator tool approved when introduced) |
-| P-19 | Infrastructure as code | Terraform | May be considered later. Not required for the MVP. |
+| P-19 | Infrastructure as code | Terraform | Superseded by D-96 (AWS CDK with CloudFormation) |
 
 **Moved to Confirmed:** P-05 → D-16, P-06 → D-17, P-07 → D-18, P-08 and P-09 → D-19, P-18 → D-15.
 
@@ -1334,7 +1346,6 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | T-14 | Security, privacy, and compliance architecture and requirements |
 | T-02 | Privacy and compliance approach and applicable legal requirements for a global audience |
 | T-15 | Environment configuration and deployment workflows. Staging is decided (D-95); open: the production environment, the domain, and moving the origin to a CloudFront VPC origin (D-78) |
-| T-42 | Infrastructure as code (Terraform may be considered later; not required for the MVP) |
 
 ### Post-launch Review
 
