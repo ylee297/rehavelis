@@ -43,3 +43,5 @@ staticfiles/
 
 # graphify output (not committed for now; owner, 2026-12-06)
 graphify-out/
+# graphify merge driver for graph.json, written by `graphify hook install`; local only while graphify-out/ is not committed (owner, 2026-12-12)
+/.gitattributes
