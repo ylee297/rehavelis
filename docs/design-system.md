@@ -69,7 +69,7 @@ Pages are light; the body map sits on a dark teal stage (owner, 2026-12-02). D-6
 
 ## 3. Typography
 
-- **Families (brand guide):** Fraunces 600 for the wordmark and large titles (`h1`, `h2`, display); Manrope 500, 700, and 800 for text and interface. Noto Sans KR 400, 500, and 700 is added when Korean text is introduced (T-44). All are loaded with `next/font/google` (no new dependency).
+- **Families (brand guide):** Fraunces 600 for the wordmark and large titles (`h1`, `h2`, display); Manrope 500, 700, and 800 for text and interface. Noto Sans KR 400, 500, and 700 is added when Korean text is introduced (D-97). All are loaded with `next/font/google` (no new dependency).
 - **Numbers:** `font-variant-numeric: tabular-nums` for doses (sets, repetitions, seconds).
 - **Scale** (ratio 1.25, base 16 px, never below 14 px):
 

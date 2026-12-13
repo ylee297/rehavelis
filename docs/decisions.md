@@ -396,7 +396,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Decision:**
   - The default supported language is English.
   - The architecture must allow more languages to be added later without a redesign. This applies to the frontend UI text and to the assessment and educational content stored in the database.
-- **Not decided here:** Which other languages are added and when, the frontend internationalization approach and library (a new dependency needs approval), and how translated content is represented and versioned (T-44).
+- **Not decided here:** Which other languages are added and when, the frontend internationalization approach and library (a new dependency needs approval), and how translated content is represented and versioned (T-44). *Update 2026-12-13: D-97 adds Korean, with dictionaries for the UI and per-language fields for content.*
 - **Reason:** The audience is global (see requirements § 2).
 
 ### D-38: No left/right distinction; both sides highlight together
@@ -705,7 +705,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Frontend (`apps/web`):**
   - Next.js **App Router**, compatible with Static Export (no server features).
   - Code under `src/`, organized **by feature** (`features/body-map`, `features/assessment`, `features/results`, `features/rehab`, `features/account`) with a `shared/` folder for common UI, generated API types, and utilities.
-  - Routes under `src/app/[locale]/` from the start, with English only for now (D-37). Locale in the URL avoids changing URLs when languages are added. This does not decide the i18n library (T-44).
+  - Routes under `src/app/[locale]/` from the start, with English only for now (D-37). Locale in the URL avoids changing URLs when languages are added. This does not decide the i18n library (T-44; decided by D-97: no library, Next.js dictionaries).
   - Two route groups: `(public)` for SSG pages that are indexed (home, shoulder information, condition information, general education, information pages) and `(app)` for CSR pages that are not indexed (assessment, result, non-public rehabilitation information, history, account).
   - Admin pages are not included; the owner will design them (T-48).
 - **Backend (`apps/api`), modular monolith:** (Amended by D-72: the same modules are Django apps; see D-72 for the layout.)
@@ -1174,6 +1174,22 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - The stack is deployed from the owner's machine with the owner's AWS login. GitHub Actions only deploys the application (D-95 workflows), not the infrastructure.
 - **Reason:** The setup is repeatable and reviewable, and the whole environment can be removed again in one step. CloudFormation needs no extra state storage (unlike Terraform). The CDK keeps the template short and checks it before deployment. TypeScript was chosen because the CDK CLI needs Node.js anyway and the project already uses npm.
 
+### D-97: Korean as the second language; dictionaries and per-language fields
+
+- **Status:** Confirmed (resolves most of former T-44; builds on D-37). Date: 2026-12-13. The owner chose Korean and per-language fields; Claude Code proposed the dictionary approach and the owner accepted it.
+- **Decision:**
+  - **Languages:** English (`en`, default) and **Korean (`ko`)**. Korean is added to `src/shared/i18n/locales.ts`, so pages are built under `/en/` and `/ko/`.
+  - **Frontend UI text:** the **dictionary approach from the Next.js guide** (`node_modules/next/dist/docs/01-app/02-guides/internationalization.md`), with **no i18n library**. Each language has one JSON dictionary (`en.json`, `ko.json`) loaded by a `getDictionary(locale)` function at build time. Client components get their text through a small React context. No new dependency.
+  - **Content in the database:** **per-language fields** on the models that hold translatable text (for example `title_en`, `title_ko`). The content files (`content_files/regions/*.json`) carry both languages. Field names and migrations are part of the schema work (T-03) and are approved by the owner.
+  - **Versioning:** translations are part of a content version. Published content is never changed (D-49), so adding Korean to a published assessment or page creates a new version.
+  - **Review:** Korean clinical text needs professional review before public release, like the English text (D-89, T-06).
+- **Reason:**
+  - Two languages need no library. The Next.js approach is official, works with Static Export, and keeps the dependency list short.
+  - next-intl was checked on 2026-12-13: version 4.17.2, MIT, about 10 million weekly downloads, supports Next.js 16 and React 19, and works with Static Export. It was not chosen because it adds many packages, including native binaries (`@swc/core`, `@parcel/watcher`), and its new `@eloqnt/*` packages (first published 2026-11-15, version 0.1.x) are still settling. The dictionaries can move to next-intl later if more languages or translation tools are needed.
+  - Per-language fields are simple to query and to edit in Django Admin, and they suit a small, fixed number of languages.
+- **Trade-offs:** Adding a third language needs a migration on every translatable model. Plurals and ICU formatting are handled by hand (Korean has no plural forms).
+- **Still open (T-44):** how the API receives the language (for example a `lang` query parameter or the `Accept-Language` header), whether a missing Korean text falls back to English, and the Korean versions of email links (D-73).
+
 ---
 
 ## Working Assumptions
@@ -1298,7 +1314,7 @@ This is the single consolidated list of open decisions. Existing IDs are kept so
 
 The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
-**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65. T-21 is resolved by D-84. T-58 is resolved by D-86. T-46 and T-57 are resolved by D-90.
+**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65. T-21 is resolved by D-84. T-58 is resolved by D-86. T-46 and T-57 are resolved by D-90. T-42 is resolved by D-96. Most of T-44 is resolved by D-97.
 
 ### Clinical Knowledge
 
@@ -1334,7 +1350,7 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | ID | Decision |
 |---|---|
 | T-23 | Detailed UI design and individual assessment screens |
-| T-44 | Internationalization approach: frontend i18n library, how translated content is stored and versioned, and which languages are added after English (D-37) |
+| T-44 | Internationalization details left by D-97 (Korean, dictionaries, per-language fields): how the API receives the language, fallback to English when Korean text is missing, and Korean email links |
 
 ### Infrastructure and Other
 
