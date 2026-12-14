@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { resultsApi, ResultsError, type SavedResultSummary } from "@/shared/api/results-client";
 import { primaryButton, quietLink } from "@/shared/ui/styles";
 import { resultHref, resultLabel } from "./format";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
 
 // Saved results on the account page (D-52, D-83). Newest first; results older
 // than one year are already left out by the backend.
@@ -15,6 +16,8 @@ type State =
   | { kind: "loaded"; results: SavedResultSummary[] };
 
 export function SavedResultsList({ locale }: { locale: string }) {
+  const t = useDictionary();
+  const s = t.savedResults;
   const [state, setState] = useState<State>({ kind: "loading" });
   const [confirming, setConfirming] = useState<string | null>(null);
   const [deleteFailed, setDeleteFailed] = useState(false);
@@ -52,20 +55,20 @@ export function SavedResultsList({ locale }: { locale: string }) {
   return (
     <section aria-labelledby="saved-results" className="flex flex-col gap-3">
       <h2 id="saved-results" className="text-h2 text-primary">
-        Saved results
+        {s.listTitle}
       </h2>
 
       {state.kind === "loading" && (
         <p aria-live="polite" className="text-ink-muted">
-          Loading…
+          {t.common.loading}
         </p>
       )}
 
       {state.kind === "failed" && (
         <div className="flex flex-col gap-2">
-          <p role="alert">Your saved results could not be loaded.</p>
+          <p role="alert">{s.listFailed}</p>
           <button type="button" className={quietLink + " self-start"} onClick={() => void load()}>
-            Try again
+            {t.common.tryAgain}
           </button>
         </div>
       )}
@@ -73,10 +76,10 @@ export function SavedResultsList({ locale }: { locale: string }) {
       {state.kind === "loaded" && state.results.length === 0 && (
         <div className="flex flex-col gap-3">
           <p className="text-ink-muted">
-            No saved results yet. Finish an assessment, then save its result.
+            {s.listEmpty}
           </p>
           <Link href={`/${locale}/assess/`} className={primaryButton + " self-start"}>
-            Start an assessment
+            {t.common.startAssessment}
           </Link>
         </div>
       )}
@@ -88,15 +91,15 @@ export function SavedResultsList({ locale }: { locale: string }) {
               <Link href={resultHref(locale, result.id)} className="font-medium underline-offset-4 hover:underline">
                 {result.title}
               </Link>
-              <span className="text-sm text-ink-muted">{resultLabel(result)}</span>
+              <span className="text-sm text-ink-muted">{resultLabel(result, s.label)}</span>
               {confirming === result.id ? (
                 <div className="flex items-center gap-4 pt-1 text-sm">
-                  <span>Delete this result?</span>
+                  <span>{s.deleteQuestion}</span>
                   <button type="button" className={quietLink} onClick={() => void remove(result.id)}>
-                    Delete
+                    {t.common.delete}
                   </button>
                   <button type="button" className={quietLink} onClick={() => setConfirming(null)}>
-                    Keep
+                    {t.common.keep}
                   </button>
                 </div>
               ) : (
@@ -108,12 +111,12 @@ export function SavedResultsList({ locale }: { locale: string }) {
                     setConfirming(result.id);
                   }}
                 >
-                  Delete
+                  {t.common.delete}
                 </button>
               )}
               {confirming === result.id && deleteFailed && (
                 <p role="alert" className="text-sm">
-                  The result could not be deleted. Try again.
+                  {s.deleteFailed}
                 </p>
               )}
             </li>
@@ -122,7 +125,7 @@ export function SavedResultsList({ locale }: { locale: string }) {
       )}
 
       <p className="text-sm text-ink-muted">
-        Saved results are deleted automatically one year after you saved them.
+        {s.autoDelete}
       </p>
     </section>
   );

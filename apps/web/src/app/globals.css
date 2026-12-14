@@ -50,8 +50,8 @@
   --color-danger: var(--danger);
   --color-danger-subtle: var(--danger-subtle);
   --color-success: var(--success);
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-noto-kr), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-noto-kr), Georgia, serif;
 
   /* Type scale (ratio 1.25, base 16 px). */
   --text-display: 2.4375rem;
@@ -71,8 +71,14 @@ html {
 body {
   background: var(--surface);
   color: var(--ink);
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: var(--font-manrope), var(--font-noto-kr), system-ui, sans-serif;
   line-height: 1.625;
+}
+
+/* Korean breaks lines between words, not inside them (D-97). */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -85,7 +91,7 @@ h3 {
 @layer base {
   h1,
   h2 {
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--font-fraunces), var(--font-noto-kr), Georgia, serif;
     font-weight: 600;
     letter-spacing: -0.01em;
   }

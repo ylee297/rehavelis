@@ -5,9 +5,10 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { authApi, type AuthOutcome } from "@/shared/api/auth-client";
 import { primaryButton } from "@/shared/ui/styles";
-import { AccountScreen, FAILED_MESSAGE } from "./form-parts";
+import { AccountScreen } from "./form-parts";
 import { loginHref, takeReturnPath } from "./return-path";
 import { applyOutcome } from "./session";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
 
 // Opened from the verification email. A key is used once, so the request is
 // shared between React's development double effects.
@@ -22,6 +23,8 @@ type View = "verifying" | "logged_in" | "verified" | "broken" | "failed";
 
 export function VerifyEmail({ locale }: { locale: string }) {
   const key = useSearchParams().get("key");
+  const t = useDictionary();
+  const v = t.account.verify;
   const [view, setView] = useState<View>(key ? "verifying" : "broken");
   const [continueTo, setContinueTo] = useState(`/${locale}/account/`);
 
@@ -50,46 +53,43 @@ export function VerifyEmail({ locale }: { locale: string }) {
   switch (view) {
     case "verifying":
       return (
-        <AccountScreen title="Verifying your email">
-          <p aria-live="polite">One moment…</p>
+        <AccountScreen title={v.verifying}>
+          <p aria-live="polite">{t.common.oneMoment}</p>
         </AccountScreen>
       );
     case "logged_in":
       return (
-        <AccountScreen title="Your email is verified">
-          <p>You are logged in.</p>
+        <AccountScreen title={v.verifiedTitle}>
+          <p>{v.loggedIn}</p>
           <Link href={continueTo} className={primaryButton + " self-start"}>
-            Continue
+            {t.common.continue}
           </Link>
         </AccountScreen>
       );
     case "verified":
       return (
-        <AccountScreen title="Your email is verified">
-          <p>Log in to continue.</p>
+        <AccountScreen title={v.verifiedTitle}>
+          <p>{v.logInToContinue}</p>
           <Link href={loginHref(locale)} className={primaryButton + " self-start"}>
-            Log in
+            {t.common.logIn}
           </Link>
         </AccountScreen>
       );
     case "broken":
       return (
-        <AccountScreen title="This link no longer works">
-          <p>
-            The link is incomplete, already used, or expired. Log in with your email and password
-            to get a new link.
-          </p>
+        <AccountScreen title={v.brokenTitle}>
+          <p>{v.brokenText}</p>
           <Link href={loginHref(locale)} className={primaryButton + " self-start"}>
-            Log in
+            {t.common.logIn}
           </Link>
         </AccountScreen>
       );
     case "failed":
       return (
-        <AccountScreen title="Verifying your email">
-          <p role="alert">{FAILED_MESSAGE}</p>
+        <AccountScreen title={v.verifying}>
+          <p role="alert">{t.common.cannotReachServer}</p>
           <button type="button" className={primaryButton + " self-start"} onClick={() => window.location.reload()}>
-            Try again
+            {t.common.tryAgain}
           </button>
         </AccountScreen>
       );

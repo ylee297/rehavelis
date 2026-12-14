@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { getDictionary } from "@/shared/i18n/dictionaries";
+import { appPageMetadata } from "@/shared/i18n/metadata";
 import { Suspense } from "react";
 import { LoginForm } from "@/features/account/login-form";
 
-// Account pages are not indexed by search engines (D-41, D-61).
-export const metadata: Metadata = {
-  title: "Log in | Rehavelis",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/account/login">): Promise<Metadata> {
+  const { locale } = await params;
+  return appPageMetadata(getDictionary(locale).meta.login);
+}
 
 export default async function Page({ params }: PageProps<"/[locale]/account/login">) {
   const { locale } = await params;

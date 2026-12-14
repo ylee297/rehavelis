@@ -1,38 +1,21 @@
 import type { Metadata } from "next";
 import { Article, Sections } from "@/features/public-pages/prose";
+import { getDictionary } from "@/shared/i18n/dictionaries";
+import { pageTitle } from "@/shared/i18n/metadata";
 
-export const metadata: Metadata = {
-  title: "Not a diagnosis | Rehavelis",
-  description: "Rehavelis gives general information, not a medical diagnosis.",
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/disclaimer">): Promise<Metadata> {
+  const { locale } = await params;
+  const meta = getDictionary(locale).meta.disclaimer;
+  return { title: pageTitle(meta.title), description: meta.description };
+}
 
 // Required notice (D-41). Product information, not clinical content.
-export default function Page() {
+export default async function Page({ params }: PageProps<"/[locale]/disclaimer">) {
+  const { locale } = await params;
+  const t = getDictionary(locale).disclaimer;
   return (
-    <Article title="Not a diagnosis" lead="Rehavelis gives general information about muscle and tendon pain. It is not a medical diagnosis and does not replace a professional.">
-      <Sections
-        sections={[
-          {
-            heading: "What a result means",
-            paragraphs: [
-              "A result describes what your answers may fit. It is a possibility, not a diagnosis. Only a professional who examines you can tell what is causing your pain.",
-            ],
-          },
-          {
-            heading: "When to get help",
-            paragraphs: [
-              "If you are worried about your pain, if it started with an injury, or if you feel generally unwell, contact a doctor or a physiotherapist instead of using this site. In an emergency, call your local emergency number.",
-              "Stop any movement or exercise that makes your pain strong.",
-            ],
-          },
-          {
-            heading: "Draft content",
-            paragraphs: [
-              "The content is a draft based on published sources and has not yet been reviewed by a professional.",
-            ],
-          },
-        ]}
-      />
+    <Article title={t.title} lead={t.lead}>
+      <Sections sections={t.sections} />
     </Article>
   );
 }

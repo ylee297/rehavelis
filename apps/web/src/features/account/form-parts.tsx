@@ -2,6 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import type { FieldError } from "@/shared/api/auth-client";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
 
 // Small form building blocks for the account screens. Error messages come from
 // the backend (allauth) and are shown under the field they belong to.
@@ -44,9 +45,10 @@ export function EmailField({
   autoFocus?: boolean;
 }) {
   const id = useId();
+  const t = useDictionary().account;
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="font-bold">Email</label>
+      <label htmlFor={id} className="font-bold">{t.email}</label>
       <input
         id={id}
         type="email"
@@ -66,7 +68,7 @@ export function EmailField({
 }
 
 export function PasswordField({
-  label = "Password",
+  label,
   value,
   onChange,
   errors,
@@ -83,11 +85,12 @@ export function PasswordField({
   trailing?: ReactNode;
 }) {
   const id = useId();
+  const t = useDictionary().account;
   const [visible, setVisible] = useState(false);
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="font-bold">{label}</label>
+        <label htmlFor={id} className="font-bold">{label ?? t.password}</label>
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
@@ -95,7 +98,7 @@ export function PasswordField({
           aria-pressed={visible}
           className="text-sm text-ink-muted underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          {visible ? "Hide" : "Show"}
+          {visible ? t.hide : t.show}
         </button>
       </div>
       <input
@@ -126,8 +129,6 @@ export function FormMessages({ messages }: { messages: string[] }) {
     </div>
   );
 }
-
-export const FAILED_MESSAGE = "Could not reach the server. Check your connection, then try again.";
 
 export function AccountScreen({
   title,

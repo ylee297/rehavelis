@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { authApi } from "@/shared/api/auth-client";
 import { safeReturnPath } from "./return-path";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
 
 // "Continue with Google" (D-80). Shown only when the backend offers Google.
 export function GoogleButton({ locale, next }: { locale: string; next: string | null }) {
+  const t = useDictionary().account.google;
   const [available, setAvailable] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -38,9 +40,9 @@ export function GoogleButton({ locale, next }: { locale: string; next: string | 
         disabled={busy}
         className="self-start rounded-md border border-line px-5 py-2 font-medium hover:border-primary disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        {busy ? "Opening Google…" : "Continue with Google"}
+        {busy ? t.opening : t.continue}
       </button>
-      <p className="text-sm text-ink-muted">Or use your email:</p>
+      <p className="text-sm text-ink-muted">{t.orEmail}</p>
     </div>
   );
 }

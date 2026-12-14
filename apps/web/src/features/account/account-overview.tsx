@@ -6,13 +6,17 @@ import { authApi } from "@/shared/api/auth-client";
 import { primaryButton } from "@/shared/ui/styles";
 import { SavedResultsList } from "@/features/saved-results/saved-results-list";
 import { DeleteAccount } from "./delete-account";
-import { AccountScreen, FAILED_MESSAGE } from "./form-parts";
+import { AccountScreen } from "./form-parts";
 import { loginHref } from "./return-path";
 import { applyOutcome, useSession } from "./session";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
+import { formatNodes } from "@/shared/i18n/format";
 
 // Account page: email, log out, saved results, and account deletion (D-52, D-83).
 export function AccountOverview({ locale }: { locale: string }) {
   const session = useSession();
+  const t = useDictionary();
+  const o = t.account.overview;
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [loggedOut, setLoggedOut] = useState(false);
@@ -33,9 +37,9 @@ export function AccountOverview({ locale }: { locale: string }) {
 
   if (session.status === "loading") {
     return (
-      <AccountScreen title="Your account">
+      <AccountScreen title={o.title}>
         <p aria-live="polite" className="text-ink-muted">
-          Loading…
+          {t.common.loading}
         </p>
       </AccountScreen>
     );
@@ -43,23 +47,19 @@ export function AccountOverview({ locale }: { locale: string }) {
 
   if (deleted) {
     return (
-      <AccountScreen title="Account deleted">
-        <p>Your account and all your saved results were deleted.</p>
-        <p className="text-ink-muted">You can keep using everything without an account.</p>
+      <AccountScreen title={o.deletedTitle}>
+        <p>{o.deletedText}</p>
+        <p className="text-ink-muted">{o.withoutAccount}</p>
       </AccountScreen>
     );
   }
 
   if (session.status === "anonymous") {
     return (
-      <AccountScreen title={loggedOut ? "Logged out" : "Your account"}>
-        <p>
-          {loggedOut
-            ? "You can keep using everything without an account."
-            : "You are not logged in. You can use everything without an account."}
-        </p>
+      <AccountScreen title={loggedOut ? o.loggedOutTitle : o.title}>
+        <p>{loggedOut ? o.withoutAccount : o.notLoggedIn}</p>
         <Link href={loginHref(locale)} className={primaryButton + " self-start"}>
-          Log in
+          {t.common.logIn}
         </Link>
       </AccountScreen>
     );
@@ -67,13 +67,11 @@ export function AccountOverview({ locale }: { locale: string }) {
 
   return (
     <div className="flex max-w-xl flex-col gap-10">
-      <AccountScreen title="Your account">
-        <p>
-          Logged in as <span className="font-medium">{session.email}</span>
-        </p>
-        {failed && <p role="alert">{FAILED_MESSAGE}</p>}
+      <AccountScreen title={o.title}>
+        <p>{formatNodes(o.loggedInAs, { email: <span className="font-medium">{session.email}</span> })}</p>
+        {failed && <p role="alert">{t.common.cannotReachServer}</p>}
         <button type="button" className={primaryButton + " self-start"} onClick={logout} disabled={busy}>
-          {busy ? "Logging out…" : "Log out"}
+          {busy ? o.loggingOut : o.logOut}
         </button>
       </AccountScreen>
       <SavedResultsList locale={locale} />

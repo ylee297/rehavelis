@@ -5,6 +5,7 @@ import type {
   RegionOption,
   NextStep,
 } from "./assessment-contract";
+import { languageHeader } from "./language";
 
 // Client for the assessment progression API (D-70).
 // Errors are normalized to ApiError with a machine-readable code so screens can
@@ -48,7 +49,7 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(url, {
       ...init,
-      headers: { "Content-Type": "application/json", ...init?.headers },
+      headers: { "Content-Type": "application/json", ...languageHeader(), ...init?.headers },
     });
   } catch {
     throw new ApiError("network_error", null);

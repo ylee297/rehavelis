@@ -9,6 +9,8 @@ import {
 } from "@/shared/api/assessment-contract";
 import { primaryButton, quietLink } from "@/shared/ui/styles";
 import { ExerciseList } from "@/features/rehabilitation/exercise-list";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
+import { format } from "@/shared/i18n/format";
 
 // Screens for the steps the backend engine returns (D-70). They display what
 // the backend sends and report the user's answer. They make no decisions.
@@ -26,9 +28,10 @@ function OptionList({
   value: string | null;
   onChange: (key: string) => void;
 }) {
+  const t = useDictionary();
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="sr-only">Answer</legend>
+      <legend className="sr-only">{t.assessment.answer}</legend>
       {options.map((option) => (
         <label
           key={option.key}
@@ -60,6 +63,7 @@ interface AnswerProps {
 }
 
 export function QuestionStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { step: Step<"question"> }) {
+  const t = useDictionary();
   const [value, setValue] = useState<string | null>(null);
   return (
     <section className="flex max-w-xl flex-col gap-5">
@@ -67,10 +71,10 @@ export function QuestionStep({ step, busy, onAnswer, onPrevious }: AnswerProps &
       <OptionList name={step.key} options={step.options} value={value} onChange={setValue} />
       <div className="flex items-center gap-5">
         <button type="button" className={primaryButton} disabled={!value || busy} onClick={() => value && onAnswer(value)}>
-          Continue
+          {t.common.continue}
         </button>
         <button type="button" className={quietLink} onClick={onPrevious} disabled={busy}>
-          Previous
+          {t.common.previous}
         </button>
       </div>
     </section>
@@ -78,6 +82,7 @@ export function QuestionStep({ step, busy, onAnswer, onPrevious }: AnswerProps &
 }
 
 export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { step: Step<"test"> }) {
+  const t = useDictionary();
   const [value, setValue] = useState<string | null>(null);
   return (
     <section className="flex max-w-xl flex-col gap-5">
@@ -91,12 +96,12 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={step.imageUrl}
-          alt={`${step.title}: start and end position`}
+          alt={format(t.assessment.positionsAlt, { title: step.title })}
           className="w-full rounded-md border border-line bg-surface-raised"
         />
       ) : (
         <div className="flex aspect-video w-full items-center justify-center rounded-md border border-line bg-surface-raised text-sm text-ink-muted">
-          Demonstration video comes later.
+          {t.assessment.videoLater}
         </div>
       )}
       <p className="whitespace-pre-line">{step.instructions}</p>
@@ -104,28 +109,27 @@ export function TestStep({ step, busy, onAnswer, onPrevious }: AnswerProps & { s
       {step.hardToDoAlone ? (
         <>
           <p className="rounded-md border border-line bg-surface-subtle px-4 py-3">
-            This test is hard to do on your own. Please ask a health professional to do it with
-            you. You can skip it here.
+            {t.assessment.hardToDoAlone}
           </p>
           <div className="flex items-center gap-5">
             <button type="button" className={primaryButton} disabled={busy} onClick={() => onAnswer(NOT_PERFORMED_ANSWER)}>
-              Skip this test
+              {t.assessment.skipTest}
             </button>
             <button type="button" className={quietLink} onClick={onPrevious} disabled={busy}>
-              Previous
+              {t.common.previous}
             </button>
           </div>
         </>
       ) : (
         <>
-          <p className="font-bold">What did you feel?</p>
+          <p className="font-bold">{t.assessment.whatDidYouFeel}</p>
           <OptionList name={step.key} options={step.options} value={value} onChange={setValue} />
           <div className="flex items-center gap-5">
             <button type="button" className={primaryButton} disabled={!value || busy} onClick={() => value && onAnswer(value)}>
-              Continue
+              {t.common.continue}
             </button>
             <button type="button" className={quietLink} onClick={onPrevious} disabled={busy}>
-              Previous
+              {t.common.previous}
             </button>
           </div>
         </>
@@ -144,13 +148,14 @@ export function ResultStep({
   /** Extra actions under the result, for example saving it (D-83). */
   children?: ReactNode;
 }) {
+  const t = useDictionary();
   return (
     <section className="flex max-w-xl flex-col gap-5">
       <h2 className="text-h2 text-primary">{step.title}</h2>
       <p className="whitespace-pre-line">{step.summary}</p>
       {step.limitations.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-h3 font-bold">Limits of this result</h3>
+          <h3 className="text-h3 font-bold">{t.assessment.limitsTitle}</h3>
           <ul className="list-disc pl-5 text-ink-muted">
             {step.limitations.map((l) => (
               <li key={l}>{l}</li>
@@ -159,39 +164,28 @@ export function ResultStep({
         </div>
       )}
       <ExerciseList exercises={step.exercises} />
-      <p className="border-l-4 border-primary bg-surface-subtle px-5 py-4">
-        This is not a medical diagnosis. A professional opinion may still be needed.
-      </p>
+      <p className="border-l-4 border-primary bg-surface-subtle px-5 py-4">{t.common.notDiagnosis}</p>
       {children}
       <button type="button" className={quietLink + " self-start"} onClick={onRestart}>
-        Start a new assessment
+        {t.common.startNewAssessment}
       </button>
     </section>
   );
 }
 
 export function SafetyStopStep({ step, onRestart }: { step: Step<"safety_stop">; onRestart: () => void }) {
+  const t = useDictionary();
   return (
     <section className="flex max-w-xl flex-col gap-4 rounded-xl border border-line bg-surface-raised p-6">
-      <h2 className="text-h2 text-primary">Please stop here</h2>
+      <h2 className="text-h2 text-primary">{t.assessment.stopTitle}</h2>
       <p>{step.message}</p>
       <p>{step.guidance}</p>
       <button type="button" className={quietLink + " self-start"} onClick={onRestart}>
-        Start a new assessment
+        {t.common.startNewAssessment}
       </button>
     </section>
   );
 }
-
-const ERROR_TEXT: Record<string, string> = {
-  version_disabled:
-    "This assessment was updated for safety reasons. Please start again; your earlier answers were not kept.",
-  assessment_not_found: "This assessment is no longer available. Please start again.",
-  invalid_responses: "Your answers could not be used. Please start the assessment again.",
-  rate_limited: "Too many requests right now. Wait a moment, then try again.",
-  network_error: "Could not reach the server. Check your connection, then try again.",
-  server_error: "Something went wrong on our side. Your answers are kept; try again.",
-};
 
 export function ErrorPanel({
   error,
@@ -202,9 +196,13 @@ export function ErrorPanel({
   onRetry: () => void;
   onRestart: () => void;
 }) {
+  const t = useDictionary();
+  const errors: Record<string, string> = t.assessment.errors;
   const apiError = error instanceof ApiError ? error : null;
   const restart = apiError?.requiresRestart ?? false;
-  const text = apiError ? ERROR_TEXT[apiError.code] : "The assessment service is not available.";
+  const text = apiError
+    ? (errors[apiError.code] ?? errors.server_error)
+    : t.assessment.serviceUnavailable;
   return (
     <section role="alert" className="flex max-w-xl flex-col gap-4 rounded-xl border border-danger/40 bg-danger-subtle p-5">
       <p className="flex items-start gap-3 text-ink">
@@ -214,7 +212,7 @@ export function ErrorPanel({
         {text}
       </p>
       <button type="button" className={primaryButton + " self-start"} onClick={restart ? onRestart : onRetry}>
-        {restart ? "Start again" : "Try again"}
+        {restart ? t.assessment.startAgain : t.common.tryAgain}
       </button>
     </section>
   );

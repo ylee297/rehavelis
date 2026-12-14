@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { resultsApi, ResultsError, type SaveResultInput } from "@/shared/api/results-client";
 import { primaryButton, quietLink } from "@/shared/ui/styles";
 import { loginHref } from "@/features/account/return-path";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
 
 // Saving a finished result for a logged-in user (D-83). The first save asks
 // for consent (D-53); the backend decides whether consent is still needed.
@@ -17,16 +18,6 @@ type State =
   | { kind: "saved" }
   | { kind: "error"; code: string };
 
-const ERROR_TEXT: Record<string, string> = {
-  not_saveable: "Only a finished assessment can be saved.",
-  invalid_responses: "This result can no longer be saved. Start a new assessment to save one.",
-  assessment_not_found: "This result can no longer be saved. Start a new assessment to save one.",
-  version_disabled:
-    "This assessment version was withdrawn for safety reasons, so this result can’t be saved.",
-  forbidden: "The request was refused. Reload the page, then try again.",
-  network_error: "Could not reach the server. Check your connection, then try again.",
-};
-const FALLBACK_ERROR = "Something went wrong on our side. Try again.";
 const RETRYABLE = new Set(["forbidden", "network_error", "server_error"]);
 
 export function SaveResultPanel({
@@ -38,6 +29,9 @@ export function SaveResultPanel({
   locale: string;
   onSaved?: () => void;
 }) {
+  const t = useDictionary();
+  const s = t.savedResults;
+  const errors: Record<string, string> = s.errors;
   const [state, setState] = useState<State>({ kind: "idle" });
 
   async function save(consent: boolean) {
@@ -54,7 +48,7 @@ export function SaveResultPanel({
 
   const accountLink = (
     <Link href={`/${locale}/account/`} className={quietLink + " self-start"}>
-      See your saved results
+      {s.seeSaved}
     </Link>
   );
 
@@ -62,43 +56,37 @@ export function SaveResultPanel({
     case "saved":
       return (
         <Panel>
-          <p role="status">Saved to your account.</p>
+          <p role="status">{s.saved}</p>
           {accountLink}
         </Panel>
       );
     case "declined":
       return (
         <Panel>
-          <p>Not saved. You can still use everything without saving.</p>
+          <p>{s.declined}</p>
           <button type="button" className={quietLink + " self-start"} onClick={() => setState({ kind: "consent" })}>
-            Save after all
+            {s.saveAfterAll}
           </button>
         </Panel>
       );
     case "consent":
       return (
         <Panel>
-          <h3 className="font-medium">Save results to your account?</h3>
+          <h3 className="font-medium">{s.consentTitle}</h3>
           {/* General consent wording until the privacy approach is decided (T-02). */}
-          <p className="text-ink-muted">
-            A saved result describes your pain, so it is health information. We need
-            your consent to keep it.
-          </p>
+          <p className="text-ink-muted">{s.consentText}</p>
           <ul className="list-disc pl-5 text-ink-muted">
-            <li>We keep only the result, not your answers, and use it only to show it to you.</li>
-            <li>We do not share it with anyone or use it for advertising.</li>
-            <li>We keep it for one year, then delete it.</li>
-            <li>
-              You can delete a result, or your whole account with all its results, at any time.
-            </li>
+            {s.consentPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
           </ul>
-          <p className="text-sm text-ink-muted">You are asked once. Later results are saved directly.</p>
+          <p className="text-sm text-ink-muted">{s.consentOnce}</p>
           <div className="flex items-center gap-5">
             <button type="button" className={primaryButton} onClick={() => void save(true)}>
-              Agree and save
+              {s.agree}
             </button>
             <button type="button" className={quietLink} onClick={() => setState({ kind: "declined" })}>
-              Not now
+              {s.notNow}
             </button>
           </div>
         </Panel>
@@ -107,19 +95,19 @@ export function SaveResultPanel({
       if (state.code === "not_authenticated") {
         return (
           <Panel>
-            <p role="alert">You were logged out. Log in again to save this result.</p>
+            <p role="alert">{s.loggedOut}</p>
             <Link href={loginHref(locale, `/${locale}/account/save-result/`)} className={primaryButton + " self-start"}>
-              Log in
+              {t.common.logIn}
             </Link>
           </Panel>
         );
       }
       return (
         <Panel>
-          <p role="alert">{ERROR_TEXT[state.code] ?? FALLBACK_ERROR}</p>
+          <p role="alert">{errors[state.code] ?? errors.fallback}</p>
           {RETRYABLE.has(state.code) && (
             <button type="button" className={primaryButton + " self-start"} onClick={() => void save(false)}>
-              Try again
+              {t.common.tryAgain}
             </button>
           )}
         </Panel>
@@ -133,17 +121,18 @@ export function SaveResultPanel({
             onClick={() => void save(false)}
             disabled={state.kind === "busy"}
           >
-            {state.kind === "busy" ? "Saving…" : "Save this result"}
+            {state.kind === "busy" ? s.saving : s.save}
           </button>
-          <p className="text-sm text-ink-muted">Saved results are kept for one year.</p>
+          <p className="text-sm text-ink-muted">{s.keptOneYear}</p>
         </Panel>
       );
   }
 }
 
 function Panel({ children }: { children: ReactNode }) {
+  const t = useDictionary();
   return (
-    <section aria-label="Save this result" className="flex flex-col gap-3 border-t border-line pt-5">
+    <section aria-label={t.savedResults.saveRegion} className="flex flex-col gap-3 border-t border-line pt-5">
       {children}
     </section>
   );

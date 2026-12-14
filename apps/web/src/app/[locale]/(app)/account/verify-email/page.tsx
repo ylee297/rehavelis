@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { getDictionary } from "@/shared/i18n/dictionaries";
+import { appPageMetadata } from "@/shared/i18n/metadata";
 import { Suspense } from "react";
 import { VerifyEmail } from "@/features/account/verify-email";
 
-// Account pages are not indexed by search engines (D-41, D-61).
-export const metadata: Metadata = {
-  title: "Verify your email | Rehavelis",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/account/verify-email">): Promise<Metadata> {
+  const { locale } = await params;
+  return appPageMetadata(getDictionary(locale).meta.verifyEmail);
+}
 
 export default async function Page({ params }: PageProps<"/[locale]/account/verify-email">) {
   const { locale } = await params;

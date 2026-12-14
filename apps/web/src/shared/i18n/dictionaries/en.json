@@ -1,0 +1,392 @@
+{
+  "common": {
+    "continue": "Continue",
+    "previous": "Previous",
+    "loading": "Loading…",
+    "oneMoment": "One moment…",
+    "tryAgain": "Try again",
+    "logIn": "Log in",
+    "backToLogin": "Back to log in",
+    "front": "Front",
+    "back": "Back",
+    "notDiagnosis": "This is not a medical diagnosis. A professional opinion may still be needed.",
+    "startAssessment": "Start an assessment",
+    "startNewAssessment": "Start a new assessment",
+    "cannotReachServer": "Could not reach the server. Check your connection, then try again.",
+    "delete": "Delete",
+    "keep": "Keep",
+    "cancel": "Cancel"
+  },
+  "meta": {
+    "description": "Visual-first self-assessment for muscle and tendon pain. Not a medical diagnosis.",
+    "about": {
+      "title": "About",
+      "description": "What Rehavelis is and how the self-assessment works."
+    },
+    "disclaimer": {
+      "title": "Not a diagnosis",
+      "description": "Rehavelis gives general information, not a medical diagnosis."
+    },
+    "sources": {
+      "title": "Sources",
+      "description": "The published guidelines and studies the Rehavelis content is based on."
+    },
+    "licenses": {
+      "title": "Licenses",
+      "description": "How Rehavelis uses the published sources its content is based on."
+    },
+    "assess": "Assessment",
+    "account": "Your account",
+    "login": "Log in",
+    "signup": "Create an account",
+    "google": "Signing in",
+    "resetPassword": "Reset your password",
+    "resetPasswordKey": "Choose a new password",
+    "result": "Saved result",
+    "saveResult": "Save your result",
+    "verifyEmail": "Verify your email"
+  },
+  "nav": {
+    "skipToContent": "Skip to content",
+    "siteInformation": "Site information",
+    "about": "About",
+    "disclaimer": "Not a diagnosis",
+    "sources": "Sources",
+    "licenses": "Licenses",
+    "language": "Language",
+    "footerNote": "Rehavelis does not give medical diagnoses and does not replace care from a professional."
+  },
+  "home": {
+    "title": "Check your muscle and tendon pain, step by step.",
+    "lead": "Choose where it hurts, answer a few safety questions, and try simple movements. Rehavelis shows what your answers may fit and exercises you can do on your own. It is not a medical diagnosis.",
+    "freeNote": "Free, and no account needed.",
+    "howItWorks": "How it works",
+    "steps": [
+      {
+        "title": "Show where it hurts",
+        "text": "Pick the area on a body figure. You do not need to know the names of muscles."
+      },
+      {
+        "title": "Answer and move",
+        "text": "A few safety questions come first. Then you try simple movements and say how they feel."
+      },
+      {
+        "title": "See what it may fit",
+        "text": "You get a result in plain words and, when it fits, one to three exercises to do on your own."
+      }
+    ],
+    "learnTitle": "Learn about common pain",
+    "diagnosisTitle": "Not a diagnosis",
+    "diagnosisText": "Rehavelis gives general guidance from published sources. It cannot examine you and does not replace a doctor or physiotherapist.",
+    "diagnosisLink": "What Rehavelis can and cannot do"
+  },
+  "about": {
+    "title": "About Rehavelis",
+    "lead": "A visual self-assessment for pain from the muscles and tendons, such as pain linked to exercise, posture, or work.",
+    "sections": [
+      {
+        "heading": "How it works",
+        "paragraphs": [
+          "You point to where it hurts, answer a few safety questions, and try simple movements. Rehavelis then shows what your answers may fit and, when it can, exercises to try.",
+          "If your answers point to something that needs a professional, the assessment stops and tells you so."
+        ]
+      },
+      {
+        "heading": "Your answers",
+        "paragraphs": [
+          "You do not need an account. Your answers stay in your browser while you go through the assessment and are cleared when you finish. If you log in, you can choose to save a finished result."
+        ]
+      },
+      {
+        "heading": "Where the content comes from",
+        "paragraphs": [
+          "The content is based on published guidelines and studies, listed on the sources page. It is a draft that has not yet been reviewed by a professional."
+        ]
+      },
+      {
+        "heading": "Languages",
+        "paragraphs": [
+          "The site is available in English and Korean. An assessment or learning page whose Korean translation is not ready yet is shown in English, with a note."
+        ]
+      }
+    ]
+  },
+  "disclaimer": {
+    "title": "Not a diagnosis",
+    "lead": "Rehavelis gives general information about muscle and tendon pain. It is not a medical diagnosis and does not replace a professional.",
+    "sections": [
+      {
+        "heading": "What a result means",
+        "paragraphs": [
+          "A result describes what your answers may fit. It is a possibility, not a diagnosis. Only a professional who examines you can tell what is causing your pain."
+        ]
+      },
+      {
+        "heading": "When to get help",
+        "paragraphs": [
+          "If you are worried about your pain, if it started with an injury, or if you feel generally unwell, contact a doctor or a physiotherapist instead of using this site. In an emergency, call your local emergency number.",
+          "Stop any movement or exercise that makes your pain strong."
+        ]
+      },
+      {
+        "heading": "Draft content",
+        "paragraphs": [
+          "The content is a draft based on published sources and has not yet been reviewed by a professional."
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "title": "Sources",
+    "lead": "Rehavelis content is written in our own words from these published sources.",
+    "groups": {
+      "guideline": "Clinical guidelines and care pathways",
+      "systematic_review": "Systematic reviews",
+      "study": "Studies",
+      "reference": "Reference books"
+    },
+    "licensesNote": "How each source may be used is listed on the {link}.",
+    "licensesLink": "licenses page"
+  },
+  "licenses": {
+    "title": "Licenses",
+    "lead": "How Rehavelis uses the published sources behind its content.",
+    "adaptedTitle": "Adapted under an open license",
+    "adaptedText": "Parts of the content, such as exercise descriptions, are adapted from these open-access sources under the license named. The text was shortened and reworded. The authors do not endorse Rehavelis.",
+    "factsTitle": "Used for facts only",
+    "factsText": "From these sources, Rehavelis uses facts only, written in its own words. No text, tables, figures, or images are copied. Copyright stays with the authors and publishers.",
+    "mediaTitle": "Drawings and videos",
+    "mediaText": "All drawings and videos of movement tests and exercises are made by Rehavelis."
+  },
+  "learn": {
+    "readMore": "Read more",
+    "backTo": "Back to {title}",
+    "notADiagnosis": "This page is general information, not a diagnosis, and does not replace a professional. The content is a draft that has not yet been reviewed by a professional.",
+    "englishOnly": "This page is shown in English because its translation is not ready yet."
+  },
+  "assessment": {
+    "headings": {
+      "region": {
+        "title": "Where does it hurt?",
+        "intro": "Choose the area where you feel pain."
+      },
+      "location": {
+        "title": "Where on the {region}?",
+        "intro": "Choose the one area where it hurts most. This is a starting point, not a diagnosis."
+      },
+      "question": {
+        "title": "Before any movement",
+        "intro": "A few safety questions come first. If you have or have had cancer, check with your doctor before using this assessment."
+      },
+      "test": {
+        "title": "Movement test",
+        "intro": "Follow the instructions, then tell us what you felt."
+      },
+      "result": {
+        "title": "Your result",
+        "intro": "What your answers suggest, and its limits."
+      },
+      "safety_stop": {
+        "title": "Assessment stopped",
+        "intro": "Your safety comes first."
+      }
+    },
+    "onlyRegion": "Right now only the {region} can be assessed.",
+    "unfinished": "You have an unfinished assessment on this device ({location}).",
+    "continueIt": "Continue it",
+    "startOver": "Start over",
+    "noneAvailable": "No assessment is available right now. Please try again later.",
+    "progressNotice": "Your progress is kept only on this device and is deleted after 24 hours.",
+    "progressLabel": "Assessment progress",
+    "stages": [
+      "Where it hurts",
+      "Questions",
+      "Movements",
+      "Result"
+    ],
+    "stageStatus": "Step {current} of {total}: {stage}",
+    "answer": "Answer",
+    "whatDidYouFeel": "What did you feel?",
+    "positionsAlt": "{title}: start and end position",
+    "videoLater": "Demonstration video comes later.",
+    "hardToDoAlone": "This test is hard to do on your own. Please ask a health professional to do it with you. You can skip it here.",
+    "skipTest": "Skip this test",
+    "limitsTitle": "Limits of this result",
+    "stopTitle": "Please stop here",
+    "serviceUnavailable": "The assessment service is not available.",
+    "startAgain": "Start again",
+    "errors": {
+      "version_disabled": "This assessment was updated for safety reasons. Please start again; your earlier answers were not kept.",
+      "assessment_not_found": "This assessment is no longer available. Please start again.",
+      "invalid_responses": "Your answers could not be used. Please start the assessment again.",
+      "rate_limited": "Too many requests right now. Wait a moment, then try again.",
+      "network_error": "Could not reach the server. Check your connection, then try again.",
+      "server_error": "Something went wrong on our side. Your answers are kept; try again."
+    },
+    "englishOnly": "This assessment is shown in English because its translation is not ready yet."
+  },
+  "bodyMap": {
+    "label": "Body map, front and back",
+    "selected": "{region} selected.",
+    "select": "Select {region}",
+    "notCovered": "This part of the body is not covered yet. Choose one of the lighter areas.",
+    "tapOne": "Tap or click the {region} to choose it.",
+    "tapAny": "Tap or click one of the lighter areas to choose it."
+  },
+  "painLocation": {
+    "viewLabel": "{region}, {view} view",
+    "pendingReview": "The lighter areas can be chosen. They follow the drawing and are still pending clinical review.",
+    "selectArea": "Select this area",
+    "tapArea": "Tap or click the area where it hurts most.",
+    "backToMap": "Back to the body map"
+  },
+  "exercises": {
+    "title": "Exercises for this result",
+    "intro": "Suggested from your result. Follow each exercise as it is described.",
+    "sets": "Sets",
+    "repetitions": "Repetitions",
+    "hold": "Hold",
+    "holdSeconds": "{seconds} seconds",
+    "howOften": "How often",
+    "demoAlt": "{title}: demonstration",
+    "demoLater": "A demonstration comes later."
+  },
+  "account": {
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "show": "Show",
+    "hide": "Hide",
+    "passwordHint": "At least 8 characters.",
+    "yourAccountPrefix": "Your account: ",
+    "login": {
+      "title": "Log in",
+      "intro": "Save your results and see them later. You can use everything without an account.",
+      "busy": "Logging in…",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account?",
+      "createOne": "Create one",
+      "verifyTitle": "Verify your email first",
+      "verifyText": "Open the link we sent to {email}. If you can’t find it, check your spam folder. A new link is sent when you log in again after a few minutes."
+    },
+    "signup": {
+      "title": "Create an account",
+      "intro": "We only ask for your email. You can use everything without an account.",
+      "submit": "Create account",
+      "busy": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "checkTitle": "Check your email",
+      "checkText": "We sent a link to {email}. Open it in this browser to finish and log in. If you can’t find it, check your spam folder.",
+      "wrongEmail": "Wrong email? Start again"
+    },
+    "google": {
+      "continue": "Continue with Google",
+      "opening": "Opening Google…",
+      "orEmail": "Or use your email:",
+      "signingIn": "Signing you in",
+      "failedTitle": "Google sign-in did not finish",
+      "cancelled": "You cancelled the Google sign-in.",
+      "failed": "Something went wrong with Google. Try again, or log in with your email."
+    },
+    "verify": {
+      "verifying": "Verifying your email",
+      "verifiedTitle": "Your email is verified",
+      "loggedIn": "You are logged in.",
+      "logInToContinue": "Log in to continue.",
+      "brokenTitle": "This link no longer works",
+      "brokenText": "The link is incomplete, already used, or expired. Log in with your email and password to get a new link."
+    },
+    "reset": {
+      "title": "Reset your password",
+      "intro": "We will email you a link to choose a new password.",
+      "send": "Send reset link",
+      "sending": "Sending…",
+      "checkTitle": "Check your email",
+      "sentText": "If an account exists for {email}, we sent a link to reset your password.",
+      "changedTitle": "Your password is changed",
+      "changedText": "Log in with your new password.",
+      "brokenTitle": "This link no longer works",
+      "brokenText": "The link is incomplete, already used, or expired. Ask for a new one.",
+      "sendNew": "Send a new link",
+      "chooseTitle": "Choose a new password",
+      "change": "Change password",
+      "changing": "Changing password…"
+    },
+    "overview": {
+      "title": "Your account",
+      "deletedTitle": "Account deleted",
+      "deletedText": "Your account and all your saved results were deleted.",
+      "withoutAccount": "You can keep using everything without an account.",
+      "loggedOutTitle": "Logged out",
+      "notLoggedIn": "You are not logged in. You can use everything without an account.",
+      "loggedInAs": "Logged in as {email}",
+      "logOut": "Log out",
+      "loggingOut": "Logging out…"
+    },
+    "delete": {
+      "title": "Delete account",
+      "text": "This deletes your account and all your saved results. It can’t be undone.",
+      "open": "Delete account…",
+      "confirmWord": "delete",
+      "confirmLabel": "Type {word} to confirm",
+      "submit": "Delete my account",
+      "busy": "Deleting…",
+      "staff": "Staff accounts can only be deleted by an administrator.",
+      "failed": "Your account could not be deleted. Try again."
+    }
+  },
+  "savedResults": {
+    "label": "{region} assessment v{version}, {date}",
+    "saveRegion": "Save this result",
+    "wantToKeep": "Want to keep this result? Log in or create an account to save it for one year.",
+    "logInToSave": "Log in to save",
+    "pendingTitle": "Save your result",
+    "nothingTitle": "Nothing to save",
+    "nothingText": "A finished result waits here for one hour, in the browser tab where you finished the assessment. Start a new assessment to get a result you can save.",
+    "yourAccount": "Your account",
+    "pendingLogIn": "Log in or create an account to save the result you just finished.",
+    "pendingQuestion": "You finished a {region} assessment at {time}. Do you want to save its result?",
+    "seeSaved": "See your saved results",
+    "saved": "Saved to your account.",
+    "declined": "Not saved. You can still use everything without saving.",
+    "saveAfterAll": "Save after all",
+    "consentTitle": "Save results to your account?",
+    "consentText": "A saved result describes your pain, so it is health information. We need your consent to keep it.",
+    "consentPoints": [
+      "We keep only the result, not your answers, and use it only to show it to you.",
+      "We do not share it with anyone or use it for advertising.",
+      "We keep it for one year, then delete it.",
+      "You can delete a result, or your whole account with all its results, at any time."
+    ],
+    "consentOnce": "You are asked once. Later results are saved directly.",
+    "agree": "Agree and save",
+    "notNow": "Not now",
+    "loggedOut": "You were logged out. Log in again to save this result.",
+    "save": "Save this result",
+    "saving": "Saving…",
+    "keptOneYear": "Saved results are kept for one year.",
+    "errors": {
+      "not_saveable": "Only a finished assessment can be saved.",
+      "invalid_responses": "This result can no longer be saved. Start a new assessment to save one.",
+      "assessment_not_found": "This result can no longer be saved. Start a new assessment to save one.",
+      "version_disabled": "This assessment version was withdrawn for safety reasons, so this result can’t be saved.",
+      "forbidden": "The request was refused. Reload the page, then try again.",
+      "network_error": "Could not reach the server. Check your connection, then try again.",
+      "fallback": "Something went wrong on our side. Try again."
+    },
+    "listTitle": "Saved results",
+    "listFailed": "Your saved results could not be loaded.",
+    "listEmpty": "No saved results yet. Finish an assessment, then save its result.",
+    "autoDelete": "Saved results are deleted automatically one year after you saved them.",
+    "deleteQuestion": "Delete this result?",
+    "deleteFailed": "The result could not be deleted. Try again.",
+    "deleteThis": "Delete this result",
+    "back": "Back to your account",
+    "logInToSee": "Log in to see this result",
+    "notFound": "Result not found",
+    "notFoundText": "It may have been deleted, or it is older than one year.",
+    "loadFailed": "The result could not be loaded. Try again later.",
+    "withdrawn": "This assessment version was later withdrawn for safety reasons. This result may no longer be reliable. Start a new assessment for an up-to-date result.",
+    "noAnswers": "Saved results don’t include your answers, so the limits listed at the end of the assessment are not shown here."
+  }
+}

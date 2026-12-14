@@ -8,6 +8,7 @@ import { quietLink } from "@/shared/ui/styles";
 import { loginHref } from "@/features/account/return-path";
 import { ExerciseList } from "@/features/rehabilitation/exercise-list";
 import { resultLabel } from "./format";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
 
 // One saved result, shown again from the assessment version it was made with
 // (D-52, D-83). The answers were not saved, so the limits listed at the end of
@@ -21,6 +22,8 @@ type State =
 export function SavedResultView({ locale }: { locale: string }) {
   const router = useRouter();
   const id = useSearchParams().get("id");
+  const t = useDictionary();
+  const s = t.savedResults;
   const [state, setState] = useState<State>({ kind: "loading" });
   const [confirming, setConfirming] = useState(false);
   const [deleteFailed, setDeleteFailed] = useState(false);
@@ -57,14 +60,14 @@ export function SavedResultView({ locale }: { locale: string }) {
 
   const back = (
     <Link href={accountHref} className={quietLink + " self-start"}>
-      Back to your account
+      {s.back}
     </Link>
   );
 
   if (state.kind === "loading") {
     return (
       <p aria-live="polite" className="text-ink-muted">
-        Loading…
+        {t.common.loading}
       </p>
     );
   }
@@ -73,17 +76,17 @@ export function SavedResultView({ locale }: { locale: string }) {
     return (
       <section className="flex max-w-xl flex-col gap-4">
         <h1 className="text-h1 text-primary">
-          {state.code === "not_authenticated" ? "Log in to see this result" : "Result not found"}
+          {state.code === "not_authenticated" ? s.logInToSee : s.notFound}
         </h1>
         {state.code === "not_authenticated" ? (
           <Link href={loginHref(locale, `/${locale}/account/`)} className={quietLink + " self-start"}>
-            Log in
+            {t.common.logIn}
           </Link>
         ) : (
           <p>
             {state.code === "result_not_found"
-              ? "It may have been deleted, or it is older than one year."
-              : "The result could not be loaded. Try again later."}
+              ? s.notFoundText
+              : s.loadFailed}
           </p>
         )}
         {back}
@@ -95,14 +98,13 @@ export function SavedResultView({ locale }: { locale: string }) {
   return (
     <section className="flex max-w-xl flex-col gap-5">
       <header className="flex flex-col gap-2">
-        <p className="text-sm text-ink-muted">{resultLabel(result)}</p>
+        <p className="text-sm text-ink-muted">{resultLabel(result, s.label)}</p>
         <h1 className="text-h1 text-primary">{result.title}</h1>
       </header>
 
       {result.versionDisabled && (
         <p role="note" className="rounded-md border border-line bg-surface-subtle p-4">
-          This assessment version was later withdrawn for safety reasons. This result may no longer
-          be reliable. Start a new assessment for an up-to-date result.
+          {s.withdrawn}
         </p>
       )}
 
@@ -110,33 +112,32 @@ export function SavedResultView({ locale }: { locale: string }) {
 
       <ExerciseList exercises={result.exercises} />
       <p className="text-sm text-ink-muted">
-        Saved results don’t include your answers, so the limits listed at the end of the assessment
-        are not shown here.
+        {s.noAnswers}
       </p>
       <p className="text-sm text-ink-muted">
-        This is not a medical diagnosis. A professional opinion may still be needed.
+        {t.common.notDiagnosis}
       </p>
 
       {confirming ? (
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-4 text-sm">
-            <span>Delete this result?</span>
+            <span>{s.deleteQuestion}</span>
             <button type="button" className={quietLink} onClick={() => void remove(result.id)}>
-              Delete
+              {t.common.delete}
             </button>
             <button type="button" className={quietLink} onClick={() => setConfirming(false)}>
-              Keep
+              {t.common.keep}
             </button>
           </div>
           {deleteFailed && (
             <p role="alert" className="text-sm">
-              The result could not be deleted. Try again.
+              {s.deleteFailed}
             </p>
           )}
         </div>
       ) : (
         <button type="button" className={quietLink + " self-start"} onClick={() => setConfirming(true)}>
-          Delete this result
+          {s.deleteThis}
         </button>
       )}
       {back}

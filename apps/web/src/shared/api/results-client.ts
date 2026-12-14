@@ -1,5 +1,6 @@
 import type { ExerciseItem, StepResponse } from "./assessment-contract";
 import { ensureCsrfToken } from "./csrf";
+import { languageHeader } from "./language";
 
 // Client for saved results and account deletion (D-83). Logged-in users only:
 // the session cookie and the CSRF token go with every request. The server
@@ -58,7 +59,10 @@ function url(path: string) {
 async function call<T>(path: string, method = "GET", body?: unknown): Promise<T> {
   let response: Response;
   try {
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+      ...languageHeader(),
+    };
     if (method !== "GET") headers["X-CSRFToken"] = await ensureCsrfToken();
     response = await fetch(url(path), {
       method,

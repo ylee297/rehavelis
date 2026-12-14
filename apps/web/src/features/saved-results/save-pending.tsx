@@ -12,10 +12,14 @@ import { AccountScreen } from "@/features/account/form-parts";
 import { loginHref } from "@/features/account/return-path";
 import { useSession } from "@/features/account/session";
 import { SaveResultPanel } from "./save-result-panel";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
+import { format } from "@/shared/i18n/format";
 
 // After logging in, offer to save the result the user finished before (D-83).
 export function SavePending({ locale }: { locale: string }) {
   const session = useSession();
+  const t = useDictionary();
+  const s = t.savedResults;
   const [pending, setPending] = useState<PendingResult | null | undefined>(undefined);
 
   useEffect(() => {
@@ -26,9 +30,9 @@ export function SavePending({ locale }: { locale: string }) {
 
   if (session.status === "loading" || pending === undefined) {
     return (
-      <AccountScreen title="Save your result">
+      <AccountScreen title={s.pendingTitle}>
         <p aria-live="polite" className="text-ink-muted">
-          Loading…
+          {t.common.loading}
         </p>
       </AccountScreen>
     );
@@ -36,17 +40,14 @@ export function SavePending({ locale }: { locale: string }) {
 
   if (!pending) {
     return (
-      <AccountScreen title="Nothing to save">
-        <p>
-          A finished result waits here for one hour, in the browser tab where you finished the
-          assessment. Start a new assessment to get a result you can save.
-        </p>
+      <AccountScreen title={s.nothingTitle}>
+        <p>{s.nothingText}</p>
         <div className="flex items-center gap-5">
           <Link href={`/${locale}/assess/`} className={primaryButton}>
-            Start an assessment
+            {t.common.startAssessment}
           </Link>
           <Link href={`/${locale}/account/`} className={quietLink}>
-            Your account
+            {s.yourAccount}
           </Link>
         </div>
       </AccountScreen>
@@ -55,22 +56,22 @@ export function SavePending({ locale }: { locale: string }) {
 
   if (session.status === "anonymous") {
     return (
-      <AccountScreen title="Save your result">
-        <p>Log in or create an account to save the result you just finished.</p>
+      <AccountScreen title={s.pendingTitle}>
+        <p>{s.pendingLogIn}</p>
         <Link href={loginHref(locale, `/${locale}/account/save-result/`)} className={primaryButton + " self-start"}>
-          Log in
+          {t.common.logIn}
         </Link>
       </AccountScreen>
     );
   }
 
-  const finished = new Date(pending.finishedAt).toLocaleTimeString(undefined, {
+  const finished = new Date(pending.finishedAt).toLocaleTimeString(locale, {
     hour: "2-digit",
     minute: "2-digit",
   });
   return (
-    <AccountScreen title="Save your result">
-      <p>You finished a {pending.region} assessment at {finished}. Do you want to save its result?</p>
+    <AccountScreen title={s.pendingTitle}>
+      <p>{format(s.pendingQuestion, { region: pending.region, time: finished })}</p>
       <SaveResultPanel input={pending} locale={locale} onSaved={clearPendingResult} />
     </AccountScreen>
   );

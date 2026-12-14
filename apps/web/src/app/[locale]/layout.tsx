@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Fraunces, Manrope } from "next/font/google";
+import { Fraunces, Manrope, Noto_Sans_KR } from "next/font/google";
 import { SiteFooter, SkipLink } from "@/features/public-pages/site-nav";
+import { getDictionary } from "@/shared/i18n/dictionaries";
+import { DictionaryProvider } from "@/shared/i18n/dictionary-context";
 import { isLocale, locales } from "@/shared/i18n/locales";
 import "../globals.css";
 
@@ -18,12 +20,22 @@ const manrope = Manrope({
   weight: ["500", "700", "800"],
 });
 
-export const metadata: Metadata = {
-  title: "Rehavelis",
-  description:
-    "Visual-first self-assessment for muscle and tendon pain. Not a medical diagnosis.",
-  icons: { icon: "/brand/favicon.svg" },
-};
+// Korean text (D-97, design-system § 3). Not preloaded: the browser downloads
+// only the parts of the font that a page's Korean characters need.
+const notoSansKr = Noto_Sans_KR({
+  variable: "--font-noto-kr",
+  weight: ["400", "500", "700"],
+  preload: false,
+});
+
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: "Rehavelis",
+    description: getDictionary(locale).meta.description,
+    icons: { icon: "/brand/favicon.svg" },
+  };
+}
 
 // Browser UI color matches the page surface (docs/design-system.md).
 export const viewport: Viewport = {
@@ -42,16 +54,19 @@ export default async function LocaleLayout({
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const dictionary = getDictionary(locale);
 
   return (
     <html
       lang={locale}
-      className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${manrope.variable} ${notoSansKr.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SkipLink />
-        {children}
-        <SiteFooter locale={locale} />
+        <DictionaryProvider dictionary={dictionary}>
+          <SkipLink label={dictionary.nav.skipToContent} />
+          {children}
+          <SiteFooter locale={locale} />
+        </DictionaryProvider>
       </body>
     </html>
   );

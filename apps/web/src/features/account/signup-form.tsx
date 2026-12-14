@@ -8,7 +8,6 @@ import { primaryButton, quietLink } from "@/shared/ui/styles";
 import {
   AccountScreen,
   EmailField,
-  FAILED_MESSAGE,
   FormMessages,
   PasswordField,
   errorsFor,
@@ -17,10 +16,13 @@ import {
 import { GoogleButton } from "./google-button";
 import { loginHref, rememberReturnPath, safeReturnPath } from "./return-path";
 import { applyOutcome } from "./session";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
+import { format } from "@/shared/i18n/format";
 
 export function SignupForm({ locale }: { locale: string }) {
   const router = useRouter();
   const next = useSearchParams().get("next");
+  const t = useDictionary();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<FieldError[]>([]);
@@ -43,17 +45,14 @@ export function SignupForm({ locale }: { locale: string }) {
     } else if (outcome.kind === "invalid") {
       setErrors(outcome.errors);
     } else {
-      setErrors([{ message: FAILED_MESSAGE }]);
+      setErrors([{ message: t.common.cannotReachServer }]);
     }
   }
 
   if (sentTo) {
     return (
-      <AccountScreen title="Check your email">
-        <p>
-          We sent a link to {sentTo}. Open it in this browser to finish and log in. If you can’t
-          find it, check your spam folder.
-        </p>
+      <AccountScreen title={t.account.signup.checkTitle}>
+        <p>{format(t.account.signup.checkText, { email: sentTo })}</p>
         <button
           type="button"
           className={quietLink + " self-start"}
@@ -62,7 +61,7 @@ export function SignupForm({ locale }: { locale: string }) {
             setPassword("");
           }}
         >
-          Wrong email? Start again
+          {t.account.signup.wrongEmail}
         </button>
       </AccountScreen>
     );
@@ -70,8 +69,8 @@ export function SignupForm({ locale }: { locale: string }) {
 
   return (
     <AccountScreen
-      title="Create an account"
-      intro="We only ask for your email. You can use everything without an account."
+      title={t.account.signup.title}
+      intro={t.account.signup.intro}
     >
       <GoogleButton locale={locale} next={next} />
       <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
@@ -80,18 +79,18 @@ export function SignupForm({ locale }: { locale: string }) {
           value={password}
           onChange={setPassword}
           errors={errorsFor(errors, "password")}
-          hint="At least 8 characters."
+          hint={t.account.passwordHint}
           newPassword
         />
         <FormMessages messages={formErrors(errors, ["email", "password"])} />
         <button type="submit" className={primaryButton + " self-start"} disabled={busy}>
-          {busy ? "Creating account…" : "Create account"}
+          {busy ? t.account.signup.busy : t.account.signup.submit}
         </button>
       </form>
       <p className="text-sm text-ink-muted">
-        Already have an account?{" "}
+        {t.account.signup.haveAccount}{" "}
         <Link href={loginHref(locale, next ?? undefined)} className={quietLink}>
-          Log in
+          {t.common.logIn}
         </Link>
       </p>
     </AccountScreen>

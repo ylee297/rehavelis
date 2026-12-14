@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { primaryButton } from "@/shared/ui/styles";
 import { usePreviewSelect } from "@/shared/ui/use-preview-select";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
+import { format, formatNodes } from "@/shared/i18n/format";
 import { ANATOMY_CANVAS } from "./anatomy/male-shapes";
 import { anatomyShapes } from "./anatomy/shapes";
 import { AnatomyArtwork, ShapePath } from "./figure";
@@ -25,6 +27,7 @@ interface Props {
 }
 
 export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
+  const t = useDictionary();
   const { active, selected, setSelected, handlersFor } =
     usePreviewSelect<BodyRegionKey>(initialRegion);
   const [outsideTapped, setOutsideTapped] = useState(false);
@@ -46,7 +49,7 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
       <svg
         viewBox={`0 20 ${ANATOMY_CANVAS} ${ANATOMY_CANVAS - 40}`}
         role="group"
-        aria-label="Body map, front and back"
+        aria-label={t.bodyMap.label}
         className="w-full max-w-[640px] select-none"
       >
         <AnatomyArtwork views={["front", "back"]} selectable={selectable} only={selectable} />
@@ -104,8 +107,8 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
         aria-hidden="true"
         className="grid w-full max-w-[640px] grid-cols-2 text-center text-sm text-on-stage"
       >
-        <span>Front</span>
-        <span>Back</span>
+        <span>{t.common.front}</span>
+        <span>{t.common.back}</span>
       </div>
       </div>
 
@@ -113,14 +116,16 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
         {selectedRegion ? (
           <>
             <p>
-              <span className="font-medium">{selectedRegion.label}</span> selected.
+              {formatNodes(t.bodyMap.selected, {
+                region: <span className="font-medium">{selectedRegion.label}</span>,
+              })}
             </p>
             <button
               type="button"
               onClick={() => onContinue(selectedRegion)}
               className={primaryButton}
             >
-              Continue
+              {t.common.continue}
             </button>
           </>
         ) : activeRegion ? (
@@ -131,18 +136,18 @@ export function BodyMap({ regions, initialRegion = null, onContinue }: Props) {
               onClick={() => setSelected(activeRegion.key)}
               className={primaryButton}
             >
-              Select {activeRegion.label.toLowerCase()}
+              {format(t.bodyMap.select, { region: activeRegion.label.toLowerCase() })}
             </button>
           </>
         ) : outsideTapped ? (
           <p role="status">
-            This part of the body is not covered yet. Choose one of the lighter areas.
+            {t.bodyMap.notCovered}
           </p>
         ) : (
           <p className="text-ink-muted">
             {regions.length === 1
-              ? `Tap or click the ${regions[0].label.toLowerCase()} to choose it.`
-              : "Tap or click one of the lighter areas to choose it."}
+              ? format(t.bodyMap.tapOne, { region: regions[0].label.toLowerCase() })
+              : t.bodyMap.tapAny}
           </p>
         )}
       </div>

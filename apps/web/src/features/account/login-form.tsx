@@ -8,7 +8,6 @@ import { primaryButton, quietLink } from "@/shared/ui/styles";
 import {
   AccountScreen,
   EmailField,
-  FAILED_MESSAGE,
   FormMessages,
   PasswordField,
   errorsFor,
@@ -17,10 +16,13 @@ import {
 import { GoogleButton } from "./google-button";
 import { safeReturnPath } from "./return-path";
 import { applyOutcome } from "./session";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
+import { format } from "@/shared/i18n/format";
 
 export function LoginForm({ locale }: { locale: string }) {
   const router = useRouter();
   const next = useSearchParams().get("next");
+  const t = useDictionary();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<FieldError[]>([]);
@@ -37,18 +39,15 @@ export function LoginForm({ locale }: { locale: string }) {
     if (outcome.kind === "authenticated") router.push(safeReturnPath(next, locale));
     else if (outcome.kind === "verify_email") setNeedsVerification(true);
     else if (outcome.kind === "invalid") setErrors(outcome.errors);
-    else setErrors([{ message: FAILED_MESSAGE }]);
+    else setErrors([{ message: t.common.cannotReachServer }]);
   }
 
   if (needsVerification) {
     return (
-      <AccountScreen title="Verify your email first">
-        <p>
-          Open the link we sent to {email}. If you can’t find it, check your spam folder. A new
-          link is sent when you log in again after a few minutes.
-        </p>
+      <AccountScreen title={t.account.login.verifyTitle}>
+        <p>{format(t.account.login.verifyText, { email })}</p>
         <button type="button" className={quietLink + " self-start"} onClick={() => setNeedsVerification(false)}>
-          Back to log in
+          {t.common.backToLogin}
         </button>
       </AccountScreen>
     );
@@ -58,8 +57,8 @@ export function LoginForm({ locale }: { locale: string }) {
 
   return (
     <AccountScreen
-      title="Log in"
-      intro="Save your results and see them later. You can use everything without an account."
+      title={t.account.login.title}
+      intro={t.account.login.intro}
     >
       <GoogleButton locale={locale} next={next} />
       <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
@@ -67,17 +66,17 @@ export function LoginForm({ locale }: { locale: string }) {
         <PasswordField value={password} onChange={setPassword} errors={errorsFor(errors, "password")} />
         <FormMessages messages={formErrors(errors, ["email", "password"])} />
         <button type="submit" className={primaryButton + " self-start"} disabled={busy}>
-          {busy ? "Logging in…" : "Log in"}
+          {busy ? t.account.login.busy : t.common.logIn}
         </button>
       </form>
       <div className="flex flex-col gap-2">
         <Link href={`/${locale}/account/reset-password/`} className={quietLink + " self-start"}>
-          Forgot your password?
+          {t.account.login.forgot}
         </Link>
         <p className="text-sm text-ink-muted">
-          No account?{" "}
+          {t.account.login.noAccount}{" "}
           <Link href={signupHref} className={quietLink}>
-            Create one
+            {t.account.login.createOne}
           </Link>
         </p>
       </div>

@@ -17,6 +17,7 @@ const VERSION = "0.0.0-mock";
 
 const CURRENT: CurrentAssessment = {
   version: VERSION,
+  language: "en",
   painLocations: [
     { key: "shoulder-front", label: "Front of the shoulder" },
     { key: "shoulder-outer", label: "Outer shoulder" },

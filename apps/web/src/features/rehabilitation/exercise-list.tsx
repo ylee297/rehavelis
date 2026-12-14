@@ -1,18 +1,23 @@
+"use client";
+
 import type { ExerciseItem } from "@/shared/api/assessment-contract";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
+import { format } from "@/shared/i18n/format";
 
 // Rehabilitation exercises for a finished result (D-39). The backend chooses
 // them from the result; this component only shows them. Exercises are never
 // shown from the pain location alone and there is no public exercise library.
 export function ExerciseList({ exercises }: { exercises: ExerciseItem[] }) {
+  const t = useDictionary().exercises;
   if (exercises.length === 0) return null;
   return (
     <section aria-labelledby="exercises-title" className="flex flex-col gap-6 border-t border-line pt-8">
       <header className="flex flex-col gap-1">
         <h3 id="exercises-title" className="font-display text-h2 font-semibold text-primary">
-          Exercises for this result
+          {t.title}
         </h3>
         <p className="text-sm text-ink-muted">
-          Suggested from your result. Follow each exercise as it is described.
+          {t.intro}
         </p>
       </header>
       <ol className="flex flex-col gap-6">
@@ -34,11 +39,12 @@ export function ExerciseList({ exercises }: { exercises: ExerciseItem[] }) {
 
 /** Sets, repetitions, hold, and how often, as sent by the backend (T-58). */
 function Dose({ exercise }: { exercise: ExerciseItem }) {
+  const t = useDictionary().exercises;
   const rows = [
-    ["Sets", exercise.sets ? String(exercise.sets) : null],
-    ["Repetitions", exercise.repetitions],
-    ["Hold", exercise.holdSeconds ? `${exercise.holdSeconds} seconds` : null],
-    ["How often", exercise.frequency],
+    [t.sets, exercise.sets ? String(exercise.sets) : null],
+    [t.repetitions, exercise.repetitions],
+    [t.hold, exercise.holdSeconds ? format(t.holdSeconds, { seconds: exercise.holdSeconds }) : null],
+    [t.howOften, exercise.frequency],
   ].filter((row): row is [string, string] => Boolean(row[1]));
   if (rows.length === 0) return null;
   return (
@@ -54,6 +60,7 @@ function Dose({ exercise }: { exercise: ExerciseItem }) {
 }
 
 function ExerciseMedia({ exercise }: { exercise: ExerciseItem }) {
+  const t = useDictionary();
   if (exercise.videoUrl) {
     return (
       <video
@@ -61,7 +68,7 @@ function ExerciseMedia({ exercise }: { exercise: ExerciseItem }) {
         controls
         playsInline
         className="w-full rounded-md bg-surface-subtle"
-        aria-label={`${exercise.title}: demonstration`}
+        aria-label={format(t.exercises.demoAlt, { title: exercise.title })}
       />
     );
   }
@@ -72,11 +79,11 @@ function ExerciseMedia({ exercise }: { exercise: ExerciseItem }) {
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={exercise.imageUrl}
-        alt={`${exercise.title}: start and end position`}
+        alt={format(t.assessment.positionsAlt, { title: exercise.title })}
         loading="lazy"
         className="w-full rounded-md border border-line bg-surface-raised"
       />
     );
   }
-  return <p className="text-sm text-ink-muted">A demonstration comes later.</p>;
+  return <p className="text-sm text-ink-muted">{t.exercises.demoLater}</p>;
 }

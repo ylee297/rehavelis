@@ -14,6 +14,8 @@ export interface RegionRef {
 
 export interface PageSummary {
   key: string;
+  /** "en" when the page has no complete translation in the requested language (D-98). */
+  language: "en" | "ko";
   region: RegionRef;
   /** Condition key, or null for the region's overview page. */
   condition: string | null;
@@ -57,12 +59,15 @@ function apiUrl(path: string): string {
   return `${base.replace(/\/$/, "")}/api/v1/public${path}`;
 }
 
-async function get<T>(path: string): Promise<T> {
+async function get<T>(path: string, locale = "en"): Promise<T> {
   const url = apiUrl(path);
   // Default caching: fetched once per build and never kept between builds, so a
-  // rebuild always shows the current content (no `force-cache`).
+  // rebuild always shows the current content (no `force-cache`). The language
+  // header is part of the request, so each locale gets its own response (D-98).
+  const headers: Record<string, string> = { "Accept-Language": locale };
   const authorization = process.env.CONTENT_API_AUTHORIZATION;
-  const response = await fetch(url, authorization ? { headers: { authorization } } : undefined);
+  if (authorization) headers.authorization = authorization;
+  const response = await fetch(url, { headers });
   if (!response.ok) {
     throw new Error(`Public content request failed: ${response.status} ${url}`);
   }
@@ -70,7 +75,8 @@ async function get<T>(path: string): Promise<T> {
 }
 
 export const publicContent = {
-  pages: () => get<PageSummary[]>("/pages"),
-  page: (key: string) => get<PublicPage>(`/pages/${encodeURIComponent(key)}`),
+  pages: (locale: string) => get<PageSummary[]>("/pages", locale),
+  page: (key: string, locale: string) =>
+    get<PublicPage>(`/pages/${encodeURIComponent(key)}`, locale),
   sources: () => get<PublicSource[]>("/sources"),
 };

@@ -15,6 +15,8 @@ export interface PainLocationOption {
 export interface CurrentAssessment {
   /** Published assessment version, MAJOR.MINOR.PATCH (D-49, D-52). */
   version: string;
+  /** The whole assessment's language: "en" when a translation is missing (D-98). */
+  language: "en" | "ko";
   painLocations: PainLocationOption[];
 }
 

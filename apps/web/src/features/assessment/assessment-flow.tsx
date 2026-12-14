@@ -21,6 +21,8 @@ import { clearPendingResult } from "@/shared/storage/pending-result";
 import { primaryButton, quietLink } from "@/shared/ui/styles";
 import { ResultSave } from "@/features/saved-results/result-save";
 import { accountsEnabled } from "@/shared/config/features";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
+import { format } from "@/shared/i18n/format";
 import { StageProgress } from "./stage-progress";
 import { ErrorPanel, QuestionStep, ResultStep, SafetyStopStep, TestStep } from "./steps";
 
@@ -31,13 +33,17 @@ import { ErrorPanel, QuestionStep, ResultStep, SafetyStopStep, TestStep } from "
 // - Every step adds a browser history entry (?step=N). The Previous button
 //   calls history.back(), so it behaves exactly like the browser back button.
 
+// The language is unknown when stored progress is continued.
+type Current = Pick<CurrentAssessment, "version" | "painLocations"> &
+  Partial<Pick<CurrentAssessment, "language">>;
+
 type Phase =
   | { kind: "region" }
-  | { kind: "location"; region: BodyRegion; current: Pick<CurrentAssessment, "version" | "painLocations"> }
+  | { kind: "location"; region: BodyRegion; current: Current }
   | {
       kind: "engine";
       region: BodyRegion;
-      current: Pick<CurrentAssessment, "version" | "painLocations">;
+      current: Current;
       painLocation: PainLocationOption;
       responses: StepResponse[];
       step: NextStep;
@@ -50,26 +56,6 @@ interface Failure {
   error: unknown;
   retry: () => void;
 }
-
-const HEADINGS: Record<string, { title: string; intro: string }> = {
-  region: {
-    title: "Where does it hurt?",
-    intro: "Choose the area where you feel pain.",
-  },
-  location: {
-    title: "Where exactly?",
-    intro: "Choose the one area where it hurts most. This is a starting point, not a diagnosis.",
-  },
-  question: {
-    title: "Before any movement",
-    // Replaces the cancer-history question, without a stop (owner, 2026-12-02).
-    intro:
-      "A few safety questions come first. If you have or have had cancer, check with your doctor before using this assessment.",
-  },
-  test: { title: "Movement test", intro: "Follow the instructions, then tell us what you felt." },
-  result: { title: "Your result", intro: "What your answers suggest, and its limits." },
-  safety_stop: { title: "Assessment stopped", intro: "Your safety comes first." },
-};
 
 function depthOf(phase: Phase) {
   if (phase.kind === "region") return 0;
@@ -99,14 +85,22 @@ export function AssessmentFlow({ locale }: { locale: string }) {
     phaseRef.current = phase;
   }, [phase]);
 
+  const t = useDictionary();
+  // Headings per screen. The "question" intro replaces the cancer-history
+  // question, without a stop (owner, 2026-12-02).
   const headingKey = phase.kind === "engine" ? phase.step.type : phase.kind;
   const heading =
     phase.kind === "location"
-      ? { ...HEADINGS.location, title: `Where on the ${phase.region.label.toLowerCase()}?` }
-      : HEADINGS[headingKey];
+      ? {
+          ...t.assessment.headings.location,
+          title: format(t.assessment.headings.location.title, {
+            region: phase.region.label.toLowerCase(),
+          }),
+        }
+      : t.assessment.headings[headingKey];
   const intro =
     phase.kind === "region" && regions?.length === 1
-      ? `${heading.intro} Right now only the ${regions[0].label.toLowerCase()} can be assessed.`
+      ? `${heading.intro} ${format(t.assessment.onlyRegion, { region: regions[0].label.toLowerCase() })}`
       : heading.intro;
 
   async function run(action: () => Promise<void>) {
@@ -244,6 +238,10 @@ export function AssessmentFlow({ locale }: { locale: string }) {
           ? 2
           : 3;
 
+  // The backend shows a whole assessment in English until it is fully translated (D-98).
+  const inEnglish =
+    phase.kind !== "region" && phase.current.language !== undefined && phase.current.language !== locale;
+
   const showsNotice = phase.kind !== "region" && !(phase.kind === "engine" && (phase.step.type === "result" || phase.step.type === "safety_stop"));
 
   return (
@@ -262,15 +260,13 @@ export function AssessmentFlow({ locale }: { locale: string }) {
         <>
           {phase.kind === "region" && resumable && (
             <section className="flex max-w-xl flex-col gap-3 rounded-md border border-line bg-surface-subtle p-4">
-              <p>
-                You have an unfinished assessment on this device ({resumable.painLocation.label}).
-              </p>
+              <p>{format(t.assessment.unfinished, { location: resumable.painLocation.label })}</p>
               <div className="flex items-center gap-5">
                 <button type="button" className={primaryButton} onClick={() => resume(resumable)}>
-                  Continue it
+                  {t.assessment.continueIt}
                 </button>
                 <button type="button" className={quietLink} onClick={restart}>
-                  Start over
+                  {t.assessment.startOver}
                 </button>
               </div>
             </section>
@@ -280,7 +276,13 @@ export function AssessmentFlow({ locale }: { locale: string }) {
             <BodyMap regions={regions} onContinue={chooseRegion} />
           )}
           {phase.kind === "region" && regions && regions.length === 0 && (
-            <p>No assessment is available right now. Please try again later.</p>
+            <p>{t.assessment.noneAvailable}</p>
+          )}
+
+          {inEnglish && (
+            <p className="max-w-xl rounded-md border border-line bg-surface-subtle px-4 py-3 text-sm">
+              {t.assessment.englishOnly}
+            </p>
           )}
 
           {phase.kind === "location" && (
@@ -313,13 +315,13 @@ export function AssessmentFlow({ locale }: { locale: string }) {
 
       {busy && (
         <p role="status" aria-live="polite" className="text-sm text-ink-muted">
-          Loading…
+          {t.common.loading}
         </p>
       )}
 
       {showsNotice && (
         <p className="text-sm text-ink-muted">
-          Your progress is kept only on this device and is deleted after 24 hours.
+          {t.assessment.progressNotice}
         </p>
       )}
     </div>

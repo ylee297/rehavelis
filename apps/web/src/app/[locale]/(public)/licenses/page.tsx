@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import { Article } from "@/features/public-pages/prose";
 import { SourceLink } from "@/features/public-pages/source-link";
 import { publicContent, type PublicSource } from "@/shared/api/public-content";
+import { getDictionary } from "@/shared/i18n/dictionaries";
+import { pageTitle } from "@/shared/i18n/metadata";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/licenses">): Promise<Metadata> {
+  const { locale } = await params;
+  const meta = getDictionary(locale).meta.licenses;
+  return { title: pageTitle(meta.title), description: meta.description };
+}
 
 // How each source may be used, built from the recorded sources (D-82, D-84).
-export const metadata: Metadata = {
-  title: "Licenses | Rehavelis",
-  description: "How Rehavelis uses the published sources its content is based on.",
-};
 
 // Creative Commons deeds for the license notes the sources state.
 const CC_DEEDS: Record<string, string> = {
@@ -41,43 +45,35 @@ function SourceList({ sources, showDeed }: { sources: PublicSource[]; showDeed: 
   );
 }
 
-export default async function Page() {
+export default async function Page({ params }: PageProps<"/[locale]/licenses">) {
+  const { locale } = await params;
+  const t = getDictionary(locale).licenses;
   const sources = await publicContent.sources();
   const reused = sources.filter((s) => s.reuse === "attribution");
   const factsOnly = sources.filter((s) => s.reuse === "facts_only");
 
   return (
     <Article
-      title="Licenses"
-      lead="How Rehavelis uses the published sources behind its content."
+      title={t.title}
+      lead={t.lead}
     >
       {reused.length > 0 && (
         <section className="flex flex-col gap-4">
-          <h2 className="text-h2 text-primary">Adapted under an open license</h2>
-          <p className="leading-relaxed">
-            Parts of the content, such as exercise descriptions, are adapted from these
-            open-access sources under the license named. The text was shortened and reworded.
-            The authors do not endorse Rehavelis.
-          </p>
+          <h2 className="text-h2 text-primary">{t.adaptedTitle}</h2>
+          <p className="leading-relaxed">{t.adaptedText}</p>
           <SourceList sources={reused} showDeed />
         </section>
       )}
       {factsOnly.length > 0 && (
         <section className="flex flex-col gap-4">
-          <h2 className="text-h2 text-primary">Used for facts only</h2>
-          <p className="leading-relaxed">
-            From these sources, Rehavelis uses facts only, written in its own words. No text,
-            tables, figures, or images are copied. Copyright stays with the authors and
-            publishers.
-          </p>
+          <h2 className="text-h2 text-primary">{t.factsTitle}</h2>
+          <p className="leading-relaxed">{t.factsText}</p>
           <SourceList sources={factsOnly} showDeed={false} />
         </section>
       )}
       <section className="flex flex-col gap-3">
-        <h2 className="text-h2 text-primary">Drawings and videos</h2>
-        <p className="leading-relaxed">
-          All drawings and videos of movement tests and exercises are made by Rehavelis.
-        </p>
+        <h2 className="text-h2 text-primary">{t.mediaTitle}</h2>
+        <p className="leading-relaxed">{t.mediaText}</p>
       </section>
     </Article>
   );

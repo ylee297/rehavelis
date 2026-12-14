@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { getDictionary } from "@/shared/i18n/dictionaries";
+import { appPageMetadata } from "@/shared/i18n/metadata";
 import { ResetPasswordRequest } from "@/features/account/reset-password";
 
-// Account pages are not indexed by search engines (D-41, D-61).
-export const metadata: Metadata = {
-  title: "Reset your password | Rehavelis",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/account/reset-password">): Promise<Metadata> {
+  const { locale } = await params;
+  return appPageMetadata(getDictionary(locale).meta.resetPassword);
+}
 
 export default async function Page({ params }: PageProps<"/[locale]/account/reset-password">) {
   const { locale } = await params;

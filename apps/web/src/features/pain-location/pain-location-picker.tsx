@@ -6,6 +6,8 @@ import { painAreaShapes, regionConfig } from "@/features/regions";
 import type { PainLocationOption } from "@/shared/api/assessment-contract";
 import { primaryButton, quietLink } from "@/shared/ui/styles";
 import { usePreviewSelect } from "@/shared/ui/use-preview-select";
+import { useDictionary } from "@/shared/i18n/dictionary-context";
+import { format, formatNodes } from "@/shared/i18n/format";
 
 // Closer view of one region (FR-BM-5, D-28, D-91): the same artwork, cropped
 // around the region, front and back side by side. Clickable areas follow the
@@ -28,6 +30,7 @@ interface Props {
 }
 
 export function PainLocationPicker({ region, locations, onBack, onContinue }: Props) {
+  const t = useDictionary();
   const { active, selected, setSelected, handlersFor } = usePreviewSelect<string>();
   const activeArea = locations.find((l) => l.key === active);
   const selectedArea = locations.find((l) => l.key === selected);
@@ -58,7 +61,7 @@ export function PainLocationPicker({ region, locations, onBack, onContinue }: Pr
         <svg
           viewBox={`${crop.x} ${crop.y} ${crop.width} ${crop.height}`}
           role="group"
-          aria-label={`${region.label}, ${title.toLowerCase()} view`}
+          aria-label={format(t.painLocation.viewLabel, { region: region.label, view: title.toLowerCase() })}
           className="w-full max-w-[300px] select-none"
         >
           {/* Only this region's pain areas show detail; the rest is outline. */}
@@ -104,27 +107,28 @@ export function PainLocationPicker({ region, locations, onBack, onContinue }: Pr
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <div className="grid w-full max-w-[680px] grid-cols-2 gap-4 rounded-xl bg-stage p-3 sm:p-5">
-        {renderView("front", "Front")}
-        {renderView("back", "Back")}
+        {renderView("front", t.common.front)}
+        {renderView("back", t.common.back)}
       </div>
 
       <p className="max-w-md text-center text-sm text-ink-muted">
-        The lighter areas can be chosen. They follow the drawing and are still pending clinical
-        review.
+        {t.painLocation.pendingReview}
       </p>
 
       <div className="flex min-h-[88px] w-full max-w-md flex-col items-center gap-3 text-center">
         {selectedArea ? (
           <>
             <p>
-              <span className="font-medium">{selectedArea.label}</span> selected.
+              {formatNodes(t.bodyMap.selected, {
+                region: <span className="font-medium">{selectedArea.label}</span>,
+              })}
             </p>
             <button
               type="button"
               onClick={() => onContinue(selectedArea)}
               className={primaryButton}
             >
-              Continue
+              {t.common.continue}
             </button>
           </>
         ) : activeArea ? (
@@ -135,18 +139,18 @@ export function PainLocationPicker({ region, locations, onBack, onContinue }: Pr
               onClick={() => setSelected(activeArea.key)}
               className={primaryButton}
             >
-              Select this area
+              {t.painLocation.selectArea}
             </button>
           </>
         ) : (
-          <p className="text-ink-muted">Tap or click the area where it hurts most.</p>
+          <p className="text-ink-muted">{t.painLocation.tapArea}</p>
         )}
         <button
           type="button"
           onClick={onBack}
           className={quietLink}
         >
-          Back to the body map
+          {t.painLocation.backToMap}
         </button>
       </div>
     </div>

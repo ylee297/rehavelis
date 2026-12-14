@@ -1,4 +1,5 @@
 import { ensureCsrfToken, readCsrfToken } from "./csrf";
+import { languageHeader } from "./language";
 
 // Client for django-allauth's headless API in browser mode (D-79).
 // Session cookie plus CSRF token: every state-changing request sends the
@@ -45,6 +46,7 @@ async function call(path: string, method: string, body?: unknown): Promise<AuthO
       headers: {
         "Content-Type": "application/json",
         "X-CSRFToken": readCsrfToken() ?? "",
+        ...languageHeader(),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
