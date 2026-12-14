@@ -143,7 +143,7 @@ apps/
     └── Dockerfile          # production image (later)
 ```
 
-- Next.js App Router, Static Export compatible. Routes start with a `[locale]` segment: English now, Korean next (D-97). UI text comes from per-language JSON dictionaries, with no i18n library.
+- Next.js App Router, Static Export compatible. Routes start with a `[locale]` segment: English and Korean (D-97). UI text comes from per-language JSON dictionaries, with no i18n library. Content from the API is requested in the page's language with the `Accept-Language` header (D-98).
 - Each backend app has `models.py`, `admin.py`, `api.py` (Django Ninja router), `schemas.py`, `services.py`, `migrations/`, and `tests/`. Models may reference other apps' models with foreign keys; business logic calls other apps only through their `services.py` (D-72).
 
 ## 5. Frontend Architecture

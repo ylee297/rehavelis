@@ -15,6 +15,7 @@ class MediaAsset(models.Model):
     kind = models.CharField(max_length=8, choices=Kind.choices)
     url = models.URLField(max_length=500)
     alt_text = models.CharField(max_length=300, blank=True)
+    alt_text_ko = models.CharField(max_length=300, blank=True)
 
     def __str__(self) -> str:
         return self.key
@@ -72,10 +73,16 @@ class EducationPageVersion(VersionedContent):
     title = models.CharField(max_length=200)
     summary = models.TextField(help_text="One or two sentences, also used as the search snippet.")
     sections = models.JSONField(validators=[validate_sections])
+    # Korean text (D-98). Blank until translated; a page is shown in one language.
+    title_ko = models.CharField(max_length=200, blank=True)
+    summary_ko = models.TextField(blank=True)
+    sections_ko = models.JSONField(default=list, blank=True)
 
     class Meta(VersionedContent.Meta):
         constraints = [version_unique_constraint("educationpageversion")]
 
     def save(self, *args, **kwargs):
         validate_sections(self.sections)
+        if self.sections_ko:
+            validate_sections(self.sections_ko)
         super().save(*args, **kwargs)

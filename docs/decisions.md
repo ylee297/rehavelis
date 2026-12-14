@@ -396,7 +396,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **Decision:**
   - The default supported language is English.
   - The architecture must allow more languages to be added later without a redesign. This applies to the frontend UI text and to the assessment and educational content stored in the database.
-- **Not decided here:** Which other languages are added and when, the frontend internationalization approach and library (a new dependency needs approval), and how translated content is represented and versioned (T-44). *Update 2026-12-13: D-97 adds Korean, with dictionaries for the UI and per-language fields for content.*
+- **Not decided here:** Which other languages are added and when, the frontend internationalization approach and library (a new dependency needs approval), and how translated content is represented and versioned (T-44). *Update 2026-12-13: D-97 adds Korean, with dictionaries for the UI and per-language fields for content. D-98 (2026-12-14) sets how the API serves translated content.*
 - **Reason:** The audience is global (see requirements § 2).
 
 ### D-38: No left/right distinction; both sides highlight together
@@ -897,7 +897,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Rules and links point to identities**, not versions. The assessment version pins the exact knowledge versions it uses with many-to-many relations (D-48, D-49), which also gives the impact lookup.
   - **Anatomy** (`BodyRegion`, `PainLocation`) has no versions; keys are stable.
   - **Stage flow (D-57), MVP form:** an ordered step list with a stage (safety or test) plus safety stop rules, instead of generic decision tree tables. Tree tables are added if branching becomes more complex.
-  - **Later:** evidence sources (added by D-84), educational content (D-41), translations (T-44), and account tables (D-52, D-53).
+  - **Later:** evidence sources (added by D-84), educational content (D-41), translations (D-97, D-98), and account tables (D-52, D-53).
 - **Tables:**
   - `anatomy`: BodyRegion, PainLocation.
   - `clinical_knowledge`: Condition, MovementTest, ObservationType (no versions), InterpretationRule, PainLocationLink, AlternativeSourceLink, Contraindication, Exercise, each with a version table except ObservationType.
@@ -960,7 +960,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - **Screens:** The Next.js frontend draws every end-user account screen (login, sign-up, email verification, password reset). It calls **django-allauth's headless API**, which is part of the installed django-allauth package (no new dependency). allauth's own HTML pages are turned off (`HEADLESS_ONLY`). Django Admin keeps its own login.
   - **Browser mode only:** session cookie plus CSRF token, no JWT. The frontend reads the `csrftoken` cookie and sends it in the `X-CSRFToken` header on every state-changing request. The assessment API (D-70) does not use the session and needs no token.
   - **Path:** `/api/auth/browser/v1/...`, inside the `/api/*` route (D-78).
-  - **Email links** open frontend pages, with the key as a query parameter because Static Export cannot prerender a page per key: `/en/account/verify-email/?key=…`, `/en/account/reset-password/`, `/en/account/reset-password/key/?key=…`, `/en/account/signup/`. In production the links use the request's domain; in development `DJANGO_FRONTEND_URL` (default `http://localhost:3000`). English only until T-44.
+  - **Email links** open frontend pages, with the key as a query parameter because Static Export cannot prerender a page per key: `/en/account/verify-email/?key=…`, `/en/account/reset-password/`, `/en/account/reset-password/key/?key=…`, `/en/account/signup/`. In production the links use the request's domain; in development `DJANGO_FRONTEND_URL` (default `http://localhost:3000`). Links use the locale of the request (D-98).
   - **Development:** the frontend runs on another port, so CORS allows credentials and `http://localhost:3000` is a trusted CSRF origin by default (D-75).
   - **Email verification** is mandatory (D-73). Verifying logs the user in automatically, but only in the browser session that signed up (owner's choice); a link opened elsewhere verifies the email without logging in.
 - **Frontend screens (2026-11-30, owner's choices):**
@@ -1055,7 +1055,7 @@ Where no reason or trade-off was given in the original discussion, the entry say
 - **API (additive to D-85):** each exercise also has `sets`, `repetitions`, `frequency`, and `holdSeconds`.
 - **Frontend:** the dose is shown as a short labeled list next to the instructions. The hold time is shown in writing; the countdown timer was removed (owner, 2026-12-02, D-92).
 - **Reason:** A timer needs the hold time as data, not inside the instruction text, and an explicit order keeps a progression (for example weeks 1-5, 6-10, 11-16) in the right order.
-- **Later:** `repetitions` and `frequency` are free text, so they are translated as text (T-44).
+- **Later:** `repetitions` and `frequency` are free text, so they are translated as text (D-98).
 
 ### D-87: Body regions come from the API
 
@@ -1188,7 +1188,27 @@ Where no reason or trade-off was given in the original discussion, the entry say
   - next-intl was checked on 2026-12-13: version 4.17.2, MIT, about 10 million weekly downloads, supports Next.js 16 and React 19, and works with Static Export. It was not chosen because it adds many packages, including native binaries (`@swc/core`, `@parcel/watcher`), and its new `@eloqnt/*` packages (first published 2026-11-15, version 0.1.x) are still settling. The dictionaries can move to next-intl later if more languages or translation tools are needed.
   - Per-language fields are simple to query and to edit in Django Admin, and they suit a small, fixed number of languages.
 - **Trade-offs:** Adding a third language needs a migration on every translatable model. Plurals and ICU formatting are handled by hand (Korean has no plural forms).
-- **Still open (T-44):** how the API receives the language (for example a `lang` query parameter or the `Accept-Language` header), whether a missing Korean text falls back to English, and the Korean versions of email links (D-73).
+- **Still open (T-44):** how the API receives the language (for example a `lang` query parameter or the `Accept-Language` header), whether a missing Korean text falls back to English, and the Korean versions of email links (D-73). *Resolved by D-98.*
+
+### D-98: Translated content in the backend
+
+- **Status:** Confirmed (resolves T-44; details D-97). Date: 2026-12-14. Claude Code proposed it and the owner accepted the recommendation. The code is a draft for the owner to review.
+- **Decision:**
+  - **Fields:** the existing text fields stay and hold the English source. Each translatable field gets a Korean field with the suffix `_ko` (for example `title_ko`), which may be blank. Existing fields are not renamed to `_en`.
+  - **Which fields:** text shown to users. Body region names, pain location labels, observation labels, media alt text, safety questions and their option labels, result texts, condition display names and descriptions, movement test titles and instructions, exercise titles, instructions, repetitions, and frequency, contraindication descriptions, alternative source notes, and education page titles, summaries, and sections. Not translated: clinical names, citations, and internal notes.
+  - **JSON fields:** a question option holds `label_ko` beside `label`. An education page has a separate `sections_ko` with the same shape as `sections`. Keys stay language-neutral, so the engine logic does not change.
+  - **Content files:** each region file carries the Korean text beside the English, with the same `Ko` suffix (`title` and `titleKo`). `load_content` loads both.
+  - **How the API receives the language:** the `Accept-Language` header. The frontend sets it from the page's locale (`/ko/` sends `ko`), never from the browser default. Django's `LocaleMiddleware` reads it, with `LANGUAGES` limited to `en` and `ko`. The same header gives Korean allauth messages and emails.
+  - **Fallback:** a whole unit, never a single field. An assessment is shown in Korean only when every text it uses has Korean; otherwise the whole assessment is in English and the response says so (`language: "en"`), so the frontend can show a notice. The same holds for one education page. Lists of names outside an assessment (the body map's regions) fall back per name.
+  - **Engine sentences:** the few fixed sentences the engine writes into a result ("Possible conditions: …", "… was not performed") come from a small table per language in the engine module. They are presentation text, not clinical rules.
+  - **Versions:** adding or changing Korean text in a versioned item (knowledge, assessment, page) creates a new version (D-49). Unversioned labels (regions, pain locations, observations, media alt text) may get their Korean text added or corrected in place, because they change no behavior; the loader reports it as an update.
+  - **Email links:** the links in allauth emails use the locale of the request that sent them (`/ko/account/...` for a Korean request).
+  - **Who writes the Korean text:** Claude Code writes the first draft in the content files, as for the English text (P-21, D-82). It is marked as unreviewed and needs professional review before public release (D-82, D-89, T-06).
+- **Reason:**
+  - Keeping the English fields avoids renaming every field and rewriting the loader, tests, and admin.
+  - One header covers both the content API and allauth, with no extra code in allauth. The API is not cached by CloudFront, so the header cannot mix languages in a cache.
+  - A safety question in English in the middle of a Korean assessment is confusing for a health check. A whole assessment in one language is clearer.
+- **Trade-offs:** an assessment stays in English until all of its text is translated. Django Admin also follows the browser's language.
 
 ---
 
@@ -1314,7 +1334,7 @@ This is the single consolidated list of open decisions. Existing IDs are kept so
 
 The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 
-**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65. T-21 is resolved by D-84. T-58 is resolved by D-86. T-46 and T-57 are resolved by D-90. T-42 is resolved by D-96. Most of T-44 is resolved by D-97.
+**Resolved items:** D-72 replaces FastAPI with Django; T-49 is resolved by D-73. T-28 is resolved by D-34. T-43 is resolved by D-35. T-38 is resolved by D-36. T-40 is resolved by D-37. T-37 is resolved by D-38. T-01 is resolved by D-39. T-13 is resolved by D-40. T-35 is resolved by D-41. T-27 is resolved by D-42. T-26 is resolved by D-44. The structure parts of T-25 and T-24 are resolved by D-43 and D-45. T-29 is resolved by D-46. T-30 is resolved by D-47. T-31 is resolved by D-48. T-11 is resolved by D-49. D-50 supersedes D-12. The method part of T-49 is resolved by D-51. T-51 is resolved by D-52 and D-53. T-50 is resolved by D-53. T-19 is resolved by D-54. T-18 is resolved by D-55. T-20 is resolved by D-56. T-16, T-17, T-05, and T-10 are resolved by D-57. D-58 supersedes D-16. T-52 is resolved by D-59. T-41 is resolved by D-60. T-08 is resolved by D-61. T-22 is resolved by D-63. T-36 is resolved by D-65. T-21 is resolved by D-84. T-58 is resolved by D-86. T-46 and T-57 are resolved by D-90. T-42 is resolved by D-96. Most of T-44 is resolved by D-97, and the rest by D-98.
 
 ### Clinical Knowledge
 
@@ -1350,7 +1370,6 @@ The stateless assessment approach is now confirmed by D-40 (W-01 is superseded).
 | ID | Decision |
 |---|---|
 | T-23 | Detailed UI design and individual assessment screens |
-| T-44 | Internationalization details left by D-97 (Korean, dictionaries, per-language fields): how the API receives the language, fallback to English when Korean text is missing, and Korean email links |
 
 ### Infrastructure and Other
 

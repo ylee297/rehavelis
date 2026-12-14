@@ -42,6 +42,8 @@ class ConditionVersion(VersionedContent):
     display_name = models.CharField(max_length=200, help_text="Plain-language name shown to users.")
     clinical_name = models.CharField(max_length=200)
     description = models.TextField(blank=True)
+    display_name_ko = models.CharField(max_length=200, blank=True)
+    description_ko = models.TextField(blank=True)
     criteria_type = models.CharField(
         max_length=32, choices=CriteriaType.choices, default=CriteriaType.MIN_SUPPORTING_TESTS
     )
@@ -62,6 +64,8 @@ class MovementTestVersion(VersionedContent):
     item = models.ForeignKey(MovementTest, on_delete=models.PROTECT, related_name="versions")
     title = models.CharField(max_length=200)
     instructions = models.TextField()
+    title_ko = models.CharField(max_length=200, blank=True)
+    instructions_ko = models.TextField(blank=True)
     video = models.ForeignKey(
         MediaAsset, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
@@ -78,6 +82,7 @@ class ObservationType(models.Model):
 
     key = models.SlugField(unique=True)
     label = models.CharField(max_length=100)
+    label_ko = models.CharField(max_length=100, blank=True)
 
     def __str__(self) -> str:
         return self.label
@@ -149,6 +154,7 @@ class AlternativeSourceLinkVersion(VersionedContent):
         Condition, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
     note = models.TextField(blank=True)
+    note_ko = models.TextField(blank=True)
 
     class Meta(VersionedContent.Meta):
         constraints = [
@@ -172,6 +178,8 @@ class ExerciseVersion(VersionedContent):
     item = models.ForeignKey(Exercise, on_delete=models.PROTECT, related_name="versions")
     title = models.CharField(max_length=200)
     instructions = models.TextField()
+    title_ko = models.CharField(max_length=200, blank=True)
+    instructions_ko = models.TextField(blank=True)
     video = models.ForeignKey(
         MediaAsset, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
@@ -184,6 +192,8 @@ class ExerciseVersion(VersionedContent):
         max_length=60, blank=True, help_text='For example "10-15" or "Until tired (about 15-20)".'
     )
     frequency = models.CharField(max_length=60, blank=True, help_text='For example "Every day".')
+    repetitions_ko = models.CharField(max_length=60, blank=True)
+    frequency_ko = models.CharField(max_length=60, blank=True)
     hold_seconds = models.PositiveSmallIntegerField(
         null=True, blank=True, help_text="Seconds to hold the end position; the app offers a timer."
     )
@@ -199,6 +209,7 @@ class Contraindication(KnowledgeIdentity):
 class ContraindicationVersion(VersionedContent):
     item = models.ForeignKey(Contraindication, on_delete=models.PROTECT, related_name="versions")
     description = models.TextField()
+    description_ko = models.TextField(blank=True)
     tests = models.ManyToManyField(MovementTest, blank=True, related_name="+")
     exercises = models.ManyToManyField(Exercise, blank=True, related_name="+")
 

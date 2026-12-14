@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 from clinical_knowledge.models import ConditionVersion, ObservationType
+from core.i18n import DEFAULT, Localizer, text
 from core.versioning import VersionStatus
 
 from . import engine
@@ -55,21 +56,25 @@ def current_version(region_key: str) -> AssessmentVersion:
     raise AssessmentNotFound
 
 
-def assessable_regions() -> list[dict[str, str]]:
-    """Regions that have a current assessment, in name order (body map, D-63)."""
-    keys = (
-        AssessmentVersion.objects.filter(status=VersionStatus.PUBLISHED)
-        .values_list("item__region__key", "item__region__name")
-        .distinct()
-    )
+def assessable_regions(language: str = DEFAULT) -> list[dict[str, str]]:
+    """Regions that have a current assessment, in name order (body map, D-63).
+
+    Each name falls back to English on its own (D-98).
+    """
+    found = {
+        version.item.region
+        for version in AssessmentVersion.objects.filter(
+            status=VersionStatus.PUBLISHED
+        ).select_related("item__region")
+    }
     regions = []
-    for key, name in sorted(set(keys), key=lambda kn: kn[1]):
+    for region in found:
         try:
-            current_version(key)
+            current_version(region.key)
         except AssessmentNotFound:
             continue
-        regions.append({"key": key, "name": name})
-    return regions
+        regions.append({"key": region.key, "name": text(region, "name", language)})
+    return sorted(regions, key=lambda r: r["name"])
 
 
 def pinned_version(region_key: str, version: str) -> AssessmentVersion:
@@ -99,18 +104,36 @@ def disabled_knowledge(version: AssessmentVersion) -> list[str]:
     ]
 
 
-def pain_location_options(version: AssessmentVersion) -> list[dict[str, str]]:
-    return [{"key": p.key, "label": p.label} for p in version.pain_locations.order_by("id")]
+def pain_location_options(
+    version: AssessmentVersion, localizer: Localizer | None = None
+) -> list[dict[str, str]]:
+    loc = localizer or Localizer(DEFAULT)
+    return [
+        {"key": p.key, "label": loc.text(p, "label")} for p in version.pain_locations.order_by("id")
+    ]
 
 
-def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
+def build_snapshot(version: AssessmentVersion, language: str = DEFAULT) -> engine.Snapshot:
+    """The engine's input in one language (D-98).
+
+    The whole assessment is in the requested language only when every text it
+    uses is translated; otherwise it is built again in English.
+    """
+    localizer = Localizer(language)
+    snapshot = _build_snapshot(version, localizer)
+    if localizer.language != DEFAULT and not localizer.complete:
+        return _build_snapshot(version, Localizer(DEFAULT))
+    return snapshot
+
+
+def _build_snapshot(version: AssessmentVersion, loc: Localizer) -> engine.Snapshot:
     region_id = version.item.region_id
 
     tests = {
         v.item.key: engine.Test(
             key=v.item.key,
-            title=v.title,
-            instructions=v.instructions,
+            title=loc.text(v, "title"),
+            instructions=loc.text(v, "instructions"),
             video_url=v.video.url if v.video and v.video.kind == "video" else None,
             hard_to_do_alone=v.hard_to_do_alone,
             image_url=v.video.url if v.video and v.video.kind == "image" else None,
@@ -120,14 +143,16 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
     conditions = {
         v.item.key: engine.Condition(
             key=v.item.key,
-            display_name=v.display_name,
-            description=v.description,
+            display_name=loc.text(v, "display_name"),
+            description=loc.text(v, "description"),
             min_tests=_min_tests(v),
         )
         for v in version.conditions.select_related("item")
     }
     questions = {
-        q.key: engine.Question(key=q.key, text=q.text, options=_options(q.options, q.key))
+        q.key: engine.Question(
+            key=q.key, text=loc.text(q, "text"), options=_options(q.options, q.key, loc)
+        )
         for q in version.questions.all()
     }
 
@@ -167,7 +192,7 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
 
     alternative_links: dict[str, list[str]] = {}
     for link in version.alternative_links.select_related("pain_location"):
-        alternative_links.setdefault(link.pain_location.key, []).append(link.note)
+        alternative_links.setdefault(link.pain_location.key, []).append(loc.text(link, "note"))
 
     # Ordered by the exercise's sequence, then its key (T-58).
     exercises: dict[str, list[engine.Exercise]] = {}
@@ -178,13 +203,13 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
     ):
         shown = engine.Exercise(
             key=exercise.item.key,
-            title=exercise.title,
-            instructions=exercise.instructions,
+            title=loc.text(exercise, "title"),
+            instructions=loc.text(exercise, "instructions"),
             media_url=exercise.video.url if exercise.video else None,
             media_kind=exercise.video.kind if exercise.video else None,
             sets=exercise.sets,
-            repetitions=exercise.repetitions,
-            frequency=exercise.frequency,
+            repetitions=loc.text(exercise, "repetitions"),
+            frequency=loc.text(exercise, "frequency"),
             hold_seconds=exercise.hold_seconds,
         )
         for condition in exercise.conditions.all():
@@ -196,7 +221,9 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
         if key not in conditions:
             raise ContentError(f"condition {key}: version is not pinned")
 
-    result_texts = {t.outcome: (t.title, t.text) for t in version.result_texts.all()}
+    result_texts = {
+        t.outcome: (loc.text(t, "title"), loc.text(t, "text")) for t in version.result_texts.all()
+    }
     missing = {o.value for o in version.result_texts.model.Outcome} - result_texts.keys()
     if missing:
         raise ContentError(f"missing result texts: {sorted(missing)}")
@@ -204,12 +231,13 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
     return engine.Snapshot(
         version=version.version,
         pain_locations=tuple(
-            engine.Option(o["key"], o["label"]) for o in pain_location_options(version)
+            engine.Option(o["key"], o["label"]) for o in pain_location_options(version, loc)
         ),
         questions=questions,
         tests=tests,
         test_options=tuple(
-            engine.Option(o.key, o.label) for o in ObservationType.objects.order_by("id")
+            engine.Option(o.key, loc.text(o, "label"))
+            for o in ObservationType.objects.order_by("id")
         ),
         steps=tuple(steps),
         rules=rules,
@@ -223,10 +251,11 @@ def build_snapshot(version: AssessmentVersion) -> engine.Snapshot:
         ),
         result_texts=result_texts,
         max_tests=version.max_tests,
+        language=loc.language,
     )
 
 
-def _options(raw, question_key: str) -> tuple[engine.Option, ...]:
+def _options(raw, question_key: str, loc: Localizer) -> tuple[engine.Option, ...]:
     if not isinstance(raw, list) or not raw:
         raise ContentError(f"question {question_key}: options must be a non-empty list")
     options = []
@@ -237,7 +266,7 @@ def _options(raw, question_key: str) -> tuple[engine.Option, ...]:
             and isinstance(item.get("label"), str)
         ):
             raise ContentError(f"question {question_key}: each option needs a key and a label")
-        options.append(engine.Option(item["key"], item["label"]))
+        options.append(engine.Option(item["key"], loc.option(item, f"question {question_key}")))
     return tuple(options)
 
 
@@ -283,11 +312,14 @@ def completed_result(
 
 
 def show_saved_result(
-    version: AssessmentVersion, pain_location: str, condition_keys: set[str]
+    version: AssessmentVersion,
+    pain_location: str,
+    condition_keys: set[str],
+    language: str = DEFAULT,
 ) -> dict:
     """The result again, from the version it was made with (D-52)."""
     try:
-        return engine.saved_result(build_snapshot(version), pain_location, condition_keys)
+        return engine.saved_result(build_snapshot(version, language), pain_location, condition_keys)
     except ValueError as error:
         raise ContentError(f"saved result does not match version {version.version}") from error
 

@@ -4,6 +4,8 @@ from typing import Literal
 
 from ninja import Field, Router, Schema
 
+from core.i18n import request_language
+
 from . import engine, services
 
 router = Router(tags=["assessment"])
@@ -21,6 +23,8 @@ class RegionOut(Schema):
 
 class CurrentOut(Schema):
     version: str
+    # The language of the whole assessment: English when a translation is missing (D-98).
+    language: Literal["en", "ko"]
     painLocations: list[OptionOut]
 
 
@@ -85,14 +89,23 @@ class SafetyStopOut(Schema):
 @router.get("/regions", response=list[RegionOut])
 def regions(request):
     """Body regions that can be assessed now. The body map shows only these."""
-    return services.assessable_regions()
+    return services.assessable_regions(request_language())
 
 
 @router.get("/assessments/{region}/current", response=CurrentOut)
 def current(request, region: str):
     """The published assessment version and its selectable pain locations."""
     version = services.current_version(region)
-    return {"version": version.version, "painLocations": services.pain_location_options(version)}
+    snapshot = services.build_snapshot(version, request_language())
+    return {
+        "version": version.version,
+        "language": snapshot.language,
+        "painLocations": [_option(o) for o in snapshot.pain_locations],
+    }
+
+
+def _option(option: engine.Option) -> dict[str, str]:
+    return {"key": option.key, "label": option.label}
 
 
 @router.post(
@@ -101,7 +114,7 @@ def current(request, region: str):
 )
 def next_step(request, region: str, version: str, payload: NextIn):
     """Exactly one next step for the responses so far, from the pinned version."""
-    snapshot = services.build_snapshot(services.pinned_version(region, version))
+    snapshot = services.build_snapshot(services.pinned_version(region, version), request_language())
     responses = [
         engine.Response(r.itemKey, r.answer, r.attributes or {}) for r in payload.responses
     ]

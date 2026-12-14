@@ -4,9 +4,12 @@ The Static Export reads these at `next build`; browsers never call them.
 Only published content is returned, and nothing here depends on the user.
 """
 
+from typing import Literal
+
 from ninja import Router, Schema
 
 from clinical_knowledge import services as knowledge
+from core.i18n import request_language
 
 from . import services
 
@@ -20,6 +23,8 @@ class RegionRef(Schema):
 
 class PageSummaryOut(Schema):
     key: str
+    # English when the page has no complete Korean text (D-98).
+    language: Literal["en", "ko"]
     region: RegionRef
     condition: str | None
     title: str
@@ -53,12 +58,12 @@ class SourceOut(Schema):
 
 @router.get("/public/pages", response=list[PageSummaryOut])
 def pages(request):
-    return services.public_pages()
+    return services.public_pages(request_language())
 
 
 @router.get("/public/pages/{key}", response=PageOut)
 def page(request, key: str):
-    return services.public_page(key)
+    return services.public_page(key, request_language())
 
 
 @router.get("/public/sources", response=list[SourceOut])

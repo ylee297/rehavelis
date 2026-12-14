@@ -11,6 +11,7 @@ from ninja.security import SessionAuth
 
 from assessment import engine
 from assessment.api import ExerciseOut, ResponseIn
+from core.i18n import request_language, text
 
 from . import services
 from .models import SavedResult
@@ -52,7 +53,7 @@ def _summary(saved: SavedResult, shown: dict) -> dict:
     version = saved.assessment_version
     return {
         "id": saved.id,
-        "regionName": version.item.region.name,
+        "regionName": text(version.item.region, "name", request_language()),
         "version": version.version,
         "savedAt": saved.saved_at,
         "outcome": saved.outcome,

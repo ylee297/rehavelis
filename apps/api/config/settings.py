@@ -74,6 +74,8 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    # Content and allauth messages follow the Accept-Language header (D-98).
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -149,8 +151,10 @@ HEADLESS_CLIENTS = ("browser",)
 # Links in account emails open frontend pages. Static Export cannot prerender a
 # page per key, so the key is a query parameter. In production the paths stay
 # relative and use the request's domain (D-78); in development the frontend
-# runs on another port. English only for now (D-37, T-44).
+# runs on another port. The locale follows the request (D-98).
 FRONTEND_URL = os.environ.get("DJANGO_FRONTEND_URL", "http://localhost:3000" if DEBUG else "")
+# The links are written for English; the adapter swaps in the request's locale (D-98).
+HEADLESS_ADAPTER = "accounts.adapters.HeadlessAdapter"
 HEADLESS_FRONTEND_URLS = {
     "account_confirm_email": f"{FRONTEND_URL}/en/account/verify-email/?key={{key}}",
     "account_reset_password": f"{FRONTEND_URL}/en/account/reset-password/",
@@ -200,9 +204,11 @@ if DEBUG:
     MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
 
 
-# Internationalization: English first (D-37).
+# Internationalization: English and Korean (D-37, D-97, D-98). The frontend sends
+# the page's language in Accept-Language; anything else falls back to English.
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("ko", "Korean")]
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True

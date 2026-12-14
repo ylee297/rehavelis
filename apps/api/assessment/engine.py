@@ -23,6 +23,29 @@ UNCONFIRMED_ANSWERS = {NOT_SURE, CANNOT_PERFORM, NOT_PERFORMED}
 # The engine never supports a condition on fewer than two different tests (D-54).
 MIN_SUPPORTING_TESTS = 2
 
+# The few sentences the engine writes into a result itself (D-98). Presentation
+# text only; the clinical texts come from the snapshot.
+# PENDING REVIEW: the Korean sentences are a draft and need professional review.
+PHRASES = {
+    "en": {
+        "possible_conditions": "Possible conditions: {names}.",
+        "name_separator": ", ",
+        "not_performed": "{test} was not performed. A professional is recommended.",
+        "not_confirmed": "{test} could not be confirmed.",
+    },
+    "ko": {
+        "possible_conditions": "가능성이 있는 상태: {names}.",
+        "name_separator": ", ",
+        "not_performed": "하지 않은 검사: {test}. 전문가에게 확인받는 것을 권합니다.",
+        "not_confirmed": "확인하지 못한 검사: {test}.",
+    },
+}
+
+
+def _phrase(snapshot: Snapshot, name: str, **values: str) -> str:
+    table = PHRASES.get(snapshot.language, PHRASES["en"])
+    return table[name].format(**values)
+
 
 class InvalidResponses(Exception):
     """The request does not match what the engine would ask (D-70: 422)."""
@@ -124,6 +147,8 @@ class Snapshot:
     # Outcome -> (title, text) for the special outcomes (D-45).
     result_texts: dict[str, tuple[str, str]]
     max_tests: int
+    # Language of every text above, and of the engine's own sentences (D-98).
+    language: str = "en"
 
 
 @dataclass(frozen=True)
@@ -338,8 +363,10 @@ def _result(
 
     if len(supported) >= 2:
         outcome = "multiple"
-        names = ", ".join(snapshot.conditions[key].display_name for key in supported)
-        extra = [f"Possible conditions: {names}."]
+        names = _phrase(snapshot, "name_separator").join(
+            snapshot.conditions[key].display_name for key in supported
+        )
+        extra = [_phrase(snapshot, "possible_conditions", names=names)]
     elif snapshot.alternative_links.get(pain_location):
         outcome = "elsewhere"
         extra = [note for note in snapshot.alternative_links[pain_location] if note]
@@ -381,7 +408,7 @@ def _limitations(snapshot: Snapshot, responses: list[Response]) -> list[str]:
         if test is None or response.answer not in UNCONFIRMED_ANSWERS:
             continue
         if response.answer == NOT_PERFORMED:
-            notes.append(f"{test.title} was not performed. A professional is recommended.")
+            notes.append(_phrase(snapshot, "not_performed", test=test.title))
         else:
-            notes.append(f"{test.title} could not be confirmed.")
+            notes.append(_phrase(snapshot, "not_confirmed", test=test.title))
     return notes

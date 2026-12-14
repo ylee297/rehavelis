@@ -10,6 +10,11 @@ Files live in `content_files/`: `sources.json`, `observations.json`, and one
   goes through the normal publication checks (`publication.publish`).
 
 Sources are metadata only (D-84) and are updated in place.
+
+Korean text sits beside the English with the suffix `Ko` (`title`, `titleKo`)
+and is optional (D-98). In versioned items it is part of the version. On
+unversioned labels (regions, pain locations, observations, media) it may be
+added or corrected in place, because it changes no behavior.
 """
 
 from __future__ import annotations
@@ -171,12 +176,19 @@ def validate(data: Any, region_key: str, observations: set[str]) -> list[str]:
             check(f"exercise {exercise.get('key')}: condition", key, conditions)
     for page in data["pages"]:
         check(f"page {page.get('key')}: condition", page.get("condition"), conditions, True)
-        try:
-            validate_sections(page.get("sections"))
-        except Exception as error:  # Django ValidationError
-            problems.append(f"page {page.get('key')}: {getattr(error, 'messages', error)}")
+        for name in ("sections", "sectionsKo"):
+            if name == "sectionsKo" and not page.get(name):
+                continue
+            try:
+                validate_sections(page.get(name))
+            except Exception as error:  # Django ValidationError
+                detail = getattr(error, "messages", error)
+                problems.append(f"page {page.get('key')} {name}: {detail}")
     for question in data["safetyQuestions"]:
         options = {o.get("key") for o in question.get("options", []) if isinstance(o, dict)}
+        for option in question.get("options", []):
+            if isinstance(option, dict) and not isinstance(option.get("labelKo", ""), str):
+                problems.append(f"safety question {question.get('key')}: labelKo must be text")
         if question.get("stopOn") not in options:
             problems.append(f"safety question {question.get('key')}: stopOn must be an option")
     missing = {o.value for o in ResultText.Outcome} - set(data["resultTexts"])
@@ -193,15 +205,28 @@ class _Loader:
         self.report = report
         self.problems: list[str] = []
 
-    def same_or_create(self, model, lookup: dict, fields: dict, label: str):
-        """Unversioned rows (regions, locations, media, observations): never changed."""
+    def same_or_create(self, model, lookup: dict, fields: dict, label: str, korean=None):
+        """Unversioned rows (regions, locations, media, observations): never changed.
+
+        Only their Korean text (`korean`) may be added or corrected in place (D-98).
+        """
+        korean = korean or {}
         found = model.objects.filter(**lookup).first()
         if found is None:
             self.report.created.append(label)
-            return model.objects.create(**lookup, **fields)
+            return model.objects.create(**lookup, **fields, **korean)
         differs = [name for name, value in fields.items() if getattr(found, name) != value]
         if differs:
             self.problems.append(f"{label}: exists with different {', '.join(differs)}")
+            return found
+        translated = {
+            name: value for name, value in korean.items() if getattr(found, name) != value
+        }
+        if translated:
+            for name, value in translated.items():
+                setattr(found, name, value)
+            found.save(update_fields=list(translated))
+            self.report.updated.append(f"{label} (Korean)")
         else:
             self.report.reused += 1
         return found
@@ -264,6 +289,22 @@ def load_sources(report: Report) -> None:
             report.reused += 1
 
 
+def _ko(item: dict, name: str) -> str:
+    """Optional Korean text beside an English field (D-98)."""
+    return item.get(f"{name}Ko", "")
+
+
+def _options(options: list[dict]) -> list[dict]:
+    """File options use `labelKo`; stored options use `label_ko` (D-98)."""
+    stored = []
+    for option in options:
+        converted = {k: v for k, v in option.items() if k != "labelKo"}
+        if option.get("labelKo"):
+            converted["label_ko"] = option["labelKo"]
+        stored.append(converted)
+    return stored
+
+
 def load_region(region_key: str) -> Report:
     """Load one region file. Raises ContentFileError and changes nothing on any problem."""
     observations_data = _read(CONTENT_DIR / "observations.json")
@@ -280,16 +321,28 @@ def load_region(region_key: str) -> Report:
         load_sources(report)
         observations = {
             o["key"]: load.same_or_create(
-                ObservationType, {"key": o["key"]}, {"label": o["label"]}, f"observation {o['key']}"
+                ObservationType,
+                {"key": o["key"]},
+                {"label": o["label"]},
+                f"observation {o['key']}",
+                {"label_ko": _ko(o, "label")},
             )
             for o in observations_data
         }
         region = load.same_or_create(
-            BodyRegion, {"key": region_key}, {"name": data["region"]["name"]}, "region"
+            BodyRegion,
+            {"key": region_key},
+            {"name": data["region"]["name"]},
+            "region",
+            {"name_ko": _ko(data["region"], "name")},
         )
         regions = {region_key: region} | {
             r["key"]: load.same_or_create(
-                BodyRegion, {"key": r["key"]}, {"name": r["name"]}, f"region {r['key']}"
+                BodyRegion,
+                {"key": r["key"]},
+                {"name": r["name"]},
+                f"region {r['key']}",
+                {"name_ko": _ko(r, "name")},
             )
             for r in data["otherRegions"]
         }
@@ -299,6 +352,7 @@ def load_region(region_key: str) -> Report:
                 {"key": p["key"]},
                 {"label": p["label"], "region": region},
                 f"pain location {p['key']}",
+                {"label_ko": _ko(p, "label")},
             )
             for p in data["painLocations"]
         }
@@ -308,6 +362,7 @@ def load_region(region_key: str) -> Report:
                 {"key": m["key"]},
                 {"kind": m["kind"], "url": m["url"], "alt_text": m.get("altText", "")},
                 f"media {m['key']}",
+                {"alt_text_ko": _ko(m, "altText")},
             )
             for m in data["media"]
         }
@@ -327,6 +382,8 @@ def load_region(region_key: str) -> Report:
                     "display_name": c["displayName"],
                     "clinical_name": c["clinicalName"],
                     "description": c["description"],
+                    "display_name_ko": _ko(c, "displayName"),
+                    "description_ko": _ko(c, "description"),
                     "criteria_params": {"min_tests": c["minTests"]},
                 },
             )
@@ -343,6 +400,8 @@ def load_region(region_key: str) -> Report:
                 {
                     "title": t["title"],
                     "instructions": t["instructions"],
+                    "title_ko": _ko(t, "title"),
+                    "instructions_ko": _ko(t, "instructions"),
                     "video": media.get(t.get("media")),
                     "hard_to_do_alone": t.get("hardToDoAlone", False),
                 },
@@ -392,6 +451,7 @@ def load_region(region_key: str) -> Report:
                     "pain_location": locations[link["location"]],
                     "target_region": regions[link["targetRegion"]],
                     "note": link["note"],
+                    "note_ko": _ko(link, "note"),
                 },
             )[1]
             for link in data["alternativeLinks"]
@@ -406,6 +466,10 @@ def load_region(region_key: str) -> Report:
                 {
                     "title": e["title"],
                     "instructions": e["instructions"],
+                    "title_ko": _ko(e, "title"),
+                    "instructions_ko": _ko(e, "instructions"),
+                    "repetitions_ko": _ko(e, "repetitions"),
+                    "frequency_ko": _ko(e, "frequency"),
                     "video": media.get(e.get("media")),
                     "sequence": e.get("sequence", 0),
                     "sets": e.get("sets"),
@@ -458,6 +522,9 @@ def load_region(region_key: str) -> Report:
                 "title": page["title"],
                 "summary": page["summary"],
                 "sections": page["sections"],
+                "title_ko": _ko(page, "title"),
+                "summary_ko": _ko(page, "summary"),
+                "sections_ko": page.get("sectionsKo", []),
             }
             if found is None:
                 EducationPageVersion.objects.create(
@@ -487,8 +554,9 @@ def _create_assessment(definition, number, data, locations, tests, pinned) -> No
             assessment_version=version,
             key=q["key"],
             text=q["text"],
+            text_ko=_ko(q, "text"),
             purpose=AssessmentQuestion.Purpose.SAFETY,
-            options=q["options"],
+            options=_options(q["options"]),
         )
         order += 1
         AssessmentStep.objects.create(
@@ -513,7 +581,12 @@ def _create_assessment(definition, number, data, locations, tests, pinned) -> No
         )
     for outcome, text in data["resultTexts"].items():
         ResultText.objects.create(
-            assessment_version=version, outcome=outcome, title=text["title"], text=text["text"]
+            assessment_version=version,
+            outcome=outcome,
+            title=text["title"],
+            text=text["text"],
+            title_ko=_ko(text, "title"),
+            text_ko=_ko(text, "text"),
         )
     publication.publish(version)
 
@@ -524,10 +597,14 @@ def _wanted_shape(data, locations, pinned) -> dict:
         "pain_locations": sorted(p.pk for p in locations.values()),
         "pinned": {name: sorted(v.pk for v in values) for name, values in pinned.items()},
         "questions": [
-            (q["key"], q["text"], q["options"], q["stopOn"]) for q in data["safetyQuestions"]
+            (q["key"], q["text"], _ko(q, "text"), _options(q["options"]), q["stopOn"])
+            for q in data["safetyQuestions"]
         ],
         "steps": [q["key"] for q in data["safetyQuestions"]] + [t["key"] for t in data["tests"]],
-        "result_texts": {k: (v["title"], v["text"]) for k, v in data["resultTexts"].items()},
+        "result_texts": {
+            k: (v["title"], v["text"], _ko(v, "title"), _ko(v, "text"))
+            for k, v in data["resultTexts"].items()
+        },
     }
 
 
@@ -542,11 +619,14 @@ def _assessment_shape(version: AssessmentVersion) -> dict:
             + ("alternative_links", "exercises")
         },
         "questions": [
-            (q.key, q.text, q.options, stops.get(q.pk)) for q in version.questions.order_by("id")
+            (q.key, q.text, q.text_ko, q.options, stops.get(q.pk))
+            for q in version.questions.order_by("id")
         ],
         "steps": [
             s.question.key if s.question_id else s.test.key
             for s in version.steps.select_related("question", "test").order_by("order")
         ],
-        "result_texts": {t.outcome: (t.title, t.text) for t in version.result_texts.all()},
+        "result_texts": {
+            t.outcome: (t.title, t.text, t.title_ko, t.text_ko) for t in version.result_texts.all()
+        },
     }

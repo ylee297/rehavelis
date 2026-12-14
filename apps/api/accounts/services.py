@@ -10,6 +10,7 @@ from django.utils import timezone
 from assessment import engine
 from assessment import services as assessment
 from clinical_knowledge.models import Condition
+from core.i18n import request_language
 
 from .models import RETENTION_DAYS, ResultConsent, SavedResult
 
@@ -73,10 +74,12 @@ def get_result(user, result_id) -> SavedResult:
 
 
 def show_result(saved: SavedResult) -> dict:
+    """The saved result in the request's language (D-98)."""
     return assessment.show_saved_result(
         saved.assessment_version,
         saved.pain_location.key,
         set(saved.conditions.values_list("key", flat=True)),
+        request_language(),
     )
 
 

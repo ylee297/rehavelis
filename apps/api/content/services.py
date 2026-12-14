@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from core.i18n import DEFAULT, Localizer, text
 from core.versioning import VersionStatus
 
 from .models import EducationPage, EducationPageVersion
@@ -20,30 +21,40 @@ def _current(page: EducationPage) -> EducationPageVersion | None:
     )
 
 
-def _summary(page: EducationPage, version: EducationPageVersion) -> dict:
+def _localized(page: EducationPage, version: EducationPageVersion, language: str) -> dict:
+    """The page in one language: Korean only when all of its text is translated (D-98)."""
+    loc = Localizer(language)
+    texts = {name: loc.text(version, name) for name in ("title", "summary", "sections")}
+    if not loc.complete:
+        loc = Localizer(DEFAULT)
+        texts = {name: loc.text(version, name) for name in ("title", "summary", "sections")}
     return {
         "key": page.key,
-        "region": {"key": page.region.key, "name": page.region.name},
+        "language": loc.language,
+        "region": {"key": page.region.key, "name": text(page.region, "name", loc.language)},
         "condition": page.condition.key if page.condition else None,
-        "title": version.title,
-        "summary": version.summary,
+        "title": texts["title"],
+        "summary": texts["summary"],
         "version": version.version,
+        "sections": texts["sections"],
     }
 
 
-def public_pages() -> list[dict]:
+def public_pages(language: str = DEFAULT) -> list[dict]:
     """Every page with a published version: overview pages first, then by key."""
     pages = []
     for page in EducationPage.objects.select_related("region", "condition"):
         version = _current(page)
         if version is not None:
-            pages.append(_summary(page, version))
+            shown = _localized(page, version, language)
+            del shown["sections"]
+            pages.append(shown)
     return sorted(pages, key=lambda p: (p["region"]["key"], p["condition"] is not None, p["key"]))
 
 
-def public_page(key: str) -> dict:
+def public_page(key: str, language: str = DEFAULT) -> dict:
     page = EducationPage.objects.select_related("region", "condition").filter(key=key).first()
     version = _current(page) if page else None
     if version is None:
         raise PageNotFound
-    return {**_summary(page, version), "sections": version.sections}
+    return _localized(page, version, language)

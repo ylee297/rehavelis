@@ -76,8 +76,10 @@ class AssessmentQuestion(models.Model):
     )
     key = models.SlugField()
     text = models.TextField()
+    text_ko = models.TextField(blank=True)
     purpose = models.CharField(max_length=8, choices=Purpose.choices)
     # Small list of {"key", "label"} answer options, validated by the backend (D-57).
+    # Each option may also hold "label_ko" (D-98).
     options = models.JSONField(default=list)
 
     class Meta:
@@ -161,6 +163,8 @@ class ResultText(models.Model):
     outcome = models.CharField(max_length=16, choices=Outcome.choices)
     title = models.CharField(max_length=200)
     text = models.TextField()
+    title_ko = models.CharField(max_length=200, blank=True)
+    text_ko = models.TextField(blank=True)
 
     class Meta:
         constraints = [
